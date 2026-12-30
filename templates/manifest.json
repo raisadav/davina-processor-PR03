@@ -1,0 +1,13 @@
+{
+  "wbs_id": "REPLACE",
+  "status": "OPEN",
+  "source_commit": "",
+  "commands": [],
+  "environment": "",
+  "prediction": "",
+  "actual": "",
+  "failure_or_limit": "",
+  "artifacts": [],
+  "reviewer": "",
+  "assessment_status": "NOT_APPLICABLE"
+}
