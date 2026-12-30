@@ -1,0 +1,5 @@
+siklus,PC sebelum,kejadian,PC sesudah
+0,0x00000000,reset aktif,0x00000000
+1,0x00000000,maju biasa,0x00000004
+2,0x00000004,maju biasa,0x00000008
+3,0x00000008,branch terpilih,0x00000020

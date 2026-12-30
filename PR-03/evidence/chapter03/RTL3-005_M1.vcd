@@ -1,0 +1,445 @@
+$date
+	Tue Dec 29 19:23:43 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_fsm3 $end
+$var wire 2 ! state_o [1:0] $end
+$var wire 1 " done_o $end
+$var wire 1 # busy_o $end
+$var reg 1 $ ack_i $end
+$var reg 1 % clk_i $end
+$var reg 1 & complete_i $end
+$var reg 1 ' reset_i $end
+$var reg 32 ( rng [31:0] $end
+$var reg 1 ) start_i $end
+$var reg 32 * n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope function berikut $end
+$upscope $end
+$scope module dut $end
+$var wire 1 $ ack_i $end
+$var wire 1 % clk_i $end
+$var wire 1 & complete_i $end
+$var wire 1 ' reset_i $end
+$var wire 1 ) start_i $end
+$var parameter 2 + DONE $end
+$var parameter 2 , IDLE $end
+$var parameter 2 - WORK $end
+$var reg 1 # busy_o $end
+$var reg 1 " done_o $end
+$var reg 2 . state_d [1:0] $end
+$var reg 2 / state_o [1:0] $end
+$var reg 2 0 state_q [1:0] $end
+$upscope $end
+$scope begin $ivl_foreach0 $end
+$var integer 32 1 i [31:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 2 m [31:0] $end
+$upscope $end
+$upscope $end
+$scope task cek $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task menuju $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$scope task siklus $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1 -
+b0 ,
+b10 +
+$end
+#0
+$dumpvars
+b0 2
+b0 1
+bx 0
+bx /
+b0 .
+b0 *
+0)
+b1 (
+1'
+0&
+0%
+0$
+x#
+x"
+bx !
+$end
+#5
+b0 !
+b0 /
+0"
+0#
+b0 0
+1%
+#10
+0%
+#11
+b1 *
+#15
+1%
+#16
+b10 *
+#20
+0'
+0%
+#21
+b11 *
+#25
+1%
+#26
+b1 2
+b100 *
+#30
+1'
+0%
+#31
+b101 *
+#35
+1%
+#36
+b110 *
+#40
+1$
+0'
+0%
+#41
+b111 *
+#45
+1%
+#46
+b10 2
+b1000 *
+#50
+0$
+1'
+0%
+#51
+b1001 *
+#55
+1%
+#56
+b1010 *
+#60
+1&
+0'
+0%
+#61
+b1011 *
+#65
+1%
+#66
+b11 2
+b1100 *
+#70
+0&
+1'
+0%
+#71
+b1101 *
+#75
+1%
+#76
+b1110 *
+#80
+1&
+1$
+0'
+0%
+#81
+b1111 *
+#85
+1%
+#86
+b100 2
+b10000 *
+#90
+0&
+0$
+1'
+0%
+#91
+b10001 *
+#95
+1%
+#96
+b10010 *
+#100
+b1 .
+1)
+0'
+0%
+#101
+b10011 *
+#105
+b1 !
+b1 /
+1#
+b1 0
+1%
+#106
+b101 2
+b10100 *
+#110
+0)
+1'
+0%
+#111
+b10101 *
+#115
+b0 !
+b0 /
+0#
+b0 .
+b0 0
+1%
+#116
+b10110 *
+#120
+b1 .
+1)
+1$
+0'
+0%
+#121
+b10111 *
+#125
+b1 !
+b1 /
+1#
+b1 0
+1%
+#126
+b110 2
+b11000 *
+#130
+0)
+0$
+1'
+0%
+#131
+b11001 *
+#135
+b0 !
+b0 /
+0#
+b0 .
+b0 0
+1%
+#136
+b11010 *
+#140
+b1 .
+1)
+1&
+0'
+0%
+#141
+b11011 *
+#145
+b1 !
+b1 /
+1#
+b1 0
+1%
+#146
+b111 2
+b11100 *
+#150
+0)
+0&
+1'
+0%
+#151
+b11101 *
+#155
+b0 !
+b0 /
+0#
+b0 .
+b0 0
+1%
+#156
+b11110 *
+#160
+b1 .
+1)
+1&
+1$
+0'
+0%
+#161
+b11111 *
+#165
+b1 !
+b1 /
+1#
+b1 0
+1%
+#166
+b1000 2
+b100000 *
+#170
+0)
+0&
+0$
+1'
+0%
+#171
+b100001 *
+#175
+b0 !
+b0 /
+0#
+b0 .
+b0 0
+1%
+#176
+b100010 *
+#180
+b1 .
+1)
+1&
+1$
+0%
+#181
+b100011 *
+#185
+1%
+#186
+b0 2
+b1 1
+b100100 *
+#190
+b0 .
+0)
+0&
+0$
+0%
+#191
+b100101 *
+#195
+1%
+#196
+b100110 *
+#200
+b1 .
+1)
+0'
+0%
+#201
+b100111 *
+#205
+b1 !
+b1 /
+1#
+b1 0
+1%
+#206
+b101000 *
+#210
+0)
+0%
+#211
+b101001 *
+#215
+1%
+#216
+b1 2
+b101010 *
+#220
+1'
+0%
+#221
+b101011 *
+#225
+b0 !
+b0 /
+0#
+b0 .
+b0 0
+1%
+#226
+b101100 *
+#230
+b1 .
+1)
+0'
+0%
+#231
+b101101 *
+#235
+b1 !
+b1 /
+1#
+b1 0
+1%
+#236
+b101110 *
+#240
+0)
+1$
+0%
+#241
+b101111 *
+#245
+1%
+#246
+b10 2
+b110000 *
+#250
+0$
+1'
+0%
+#251
+b110001 *
+#255
+b0 !
+b0 /
+0#
+b0 .
+b0 0
+1%
+#256
+b110010 *
+#260
+b1 .
+1)
+0'
+0%
+#261
+b110011 *
+#265
+b1 !
+b1 /
+1#
+b1 0
+1%
+#266
+b110100 *
+#270
+0)
+1&
+0%
+#271
+b110101 *
+#275
+1%
+#276
+b110110 *

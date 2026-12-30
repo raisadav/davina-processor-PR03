@@ -1,0 +1,194 @@
+LATIHAN  : LIB02 - Pustaka: mux 2:1, decoder 2-ke-4, comparator unsigned
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 200
+SHA256   : 28443071b9841f3558ca4e8a6d15b829334dbe00ea982c8fbea594518603c26b  CH02/rtl/edurv32_mux2_32.sv
+SHA256   : ce86096f1351702661aac414b7a15bbd7472163f59f0464c62cb1770b8e3e4b9  CH02/rtl/edurv32_decoder.sv
+SHA256   : 6f0aa138e1887bd0595996977659cc7ab0eec1336386889d0dd35a5b62e58e26  CH02/rtl/edurv32_compare_u32.sv
+SHA256   : 2922438349d7043c9886190d2c82ec38bc630221a38ed44673a6684cfbcf577d  CH02/rtl/edurv32_lib2_top.sv
+SHA256   : c9d78aec796175a85d966f3fe9f95c598f6d8e4b85d6a40d315ac5e15ce44b59  CH02/tb/tb_combinational.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS LIB02: 1018 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> dua masukan mux tertukar | FAIL t=9 mux sel=0 dapat=00000001 harap=00000000
+  [OK   ] mutan M2 FAIL -> default dihapus sehingga muncul latch | FAIL t=1 decoder index=0 dapat=xxx1 harap=0001
+  [OK   ] mutan M2 ditolak Yosys -> -- Running command `read_verilog -sv CH02/rtl/edurv32_mux2_32.sv build/CH02/LIB02/M2/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv; hierarchy -check -top edurv32_lib2_top; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_lib2_top; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/LIB02/M2.stat stat' --
+  [OK   ] mutan M3 FAIL -> keluaran decoder 1 dan 2 tertukar | FAIL t=3 decoder index=1 dapat=0100 harap=0010
+  [OK   ] mutan M4 FAIL -> umpan balik kombinasional pada mux | FAIL t=9 mux sel=0 dapat=xxxxxxxx harap=00000000
+  [OK   ] mutan M4 ditolak Yosys -> Warning: found logic loop in module edurv32_mux2_32:
+  [OK   ] PASS setelah repair -> PASS LIB02: 1018 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_combinational -o build/CH02/LIB02/bersih.vvp CH02/rtl/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv CH02/tb/tb_combinational.sv
+$ vvp -n build/CH02/LIB02/bersih.vvp +seed=200
+PASS LIB02: 1018 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1018 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_lib2_top CH02/rtl/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv; hierarchy -check -top edurv32_lib2_top; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_lib2_top; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/LIB02/sintesis.stat stat'
+10. Printing statistics.
+
+=== edurv32_lib2_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      107 wire bits
+       10 public wires
+      107 public wire bits
+       10 ports
+      107 port bits
+        3 submodules
+        1   $paramod\edurv32_decoder\N=s32'00000000000000000000000000000010
+        1   edurv32_compare_u32
+        1   edurv32_mux2_32
+
+=== edurv32_compare_u32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      172 wires
+      234 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+      170 cells
+        9   $_ANDNOT_
+       69   $_AND_
+       30   $_NAND_
+        1   $_NOR_
+       51   $_ORNOT_
+       10   $_XNOR_
+
+=== $paramod\edurv32_decoder\N=s32'00000000000000000000000000000010 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+        9 wire bits
+        3 public wires
+        7 public wire bits
+        3 ports
+        7 port bits
+        6 cells
+        3   $_ANDNOT_
+        3   $_AND_
+
+=== edurv32_mux2_32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       97 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       32 cells
+       32   $_MUX_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      208 edurv32_lib2_top
+        6 $paramod\edurv32_decoder\N=s32'00000000000000000000000000000010
+      170 edurv32_compare_u32
+       32 edurv32_mux2_32
+
+        +----------Count including submodules.
+        | 
+      191 wires
+      447 wire bits
+       22 public wires
+      278 public wire bits
+       22 ports
+      278 port bits
+        - memories
+        - memory bits
+        - processes
+      208 cells
+       12   $_ANDNOT_
+       72   $_AND_
+       32   $_MUX_
+       30   $_NAND_
+        1   $_NOR_
+       51   $_ORNOT_
+       10   $_XNOR_
+        3 submodules
+        1   $paramod\edurv32_decoder\N=s32'00000000000000000000000000000010
+        1   edurv32_compare_u32
+        1   edurv32_mux2_32
+
+== MUTAN M1: dua masukan mux tertukar ==
+berkas  : edurv32_mux2_32.sv
+semula  : sel_i ? d1_i : d0_i
+menjadi : sel_i ? d0_i : d1_i
+$ iverilog -g2012 -Wall -Itools -s tb_combinational -o build/CH02/LIB02/M1.vvp build/CH02/LIB02/M1/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv CH02/tb/tb_combinational.sv
+$ vvp -n build/CH02/LIB02/M1.vvp +seed=200
+FAIL t=9 mux sel=0 dapat=00000001 harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 9  Scope: tb_combinational.gagal
+[kode keluar 1]
+
+== MUTAN M2: default dihapus sehingga muncul latch ==
+berkas  : edurv32_decoder.sv
+semula  : onehot_o = '0;
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_combinational -o build/CH02/LIB02/M2.vvp CH02/rtl/edurv32_mux2_32.sv build/CH02/LIB02/M2/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv CH02/tb/tb_combinational.sv
+$ vvp -n build/CH02/LIB02/M2.vvp +seed=200
+FAIL t=1 decoder index=0 dapat=xxx1 harap=0001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_combinational.gagal
+[kode keluar 1]
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_mux2_32.sv build/CH02/LIB02/M2/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv; hierarchy -check -top edurv32_lib2_top; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_lib2_top; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/LIB02/M2.stat stat'
+-- Running command `read_verilog -sv CH02/rtl/edurv32_mux2_32.sv build/CH02/LIB02/M2/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv; hierarchy -check -top edurv32_lib2_top; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_lib2_top; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/LIB02/M2.stat stat' --
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+ERROR: Latch inferred for signal `$paramod\edurv32_decoder\N=s32'00000000000000000000000000000010.\onehot_o [0]' from always_comb process `$paramod\edurv32_decoder\N=s32'00000000000000000000000000000010.$build/CH02/LIB02/M2/edurv32_decoder.sv:10$proc$10'.
+
+== MUTAN M3: keluaran decoder 1 dan 2 tertukar ==
+berkas  : edurv32_decoder.sv
+semula  : onehot_o[index_i]
+menjadi : onehot_o[{index_i[0], index_i[N-1:1]}]
+$ iverilog -g2012 -Wall -Itools -s tb_combinational -o build/CH02/LIB02/M3.vvp CH02/rtl/edurv32_mux2_32.sv build/CH02/LIB02/M3/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv CH02/tb/tb_combinational.sv
+build/CH02/LIB02/M3/edurv32_decoder.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'index_i[1:0]').
+build/CH02/LIB02/M3/edurv32_decoder.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'index_i[1:0]').
+$ vvp -n build/CH02/LIB02/M3.vvp +seed=200
+FAIL t=3 decoder index=1 dapat=0100 harap=0010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 3  Scope: tb_combinational.gagal
+[kode keluar 1]
+
+== MUTAN M4: umpan balik kombinasional pada mux ==
+berkas  : edurv32_mux2_32.sv
+semula  : sel_i ? d1_i : d0_i
+menjadi : sel_i ? d1_i : y_o
+$ iverilog -g2012 -Wall -Itools -s tb_combinational -o build/CH02/LIB02/M4.vvp build/CH02/LIB02/M4/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv CH02/tb/tb_combinational.sv
+$ vvp -n build/CH02/LIB02/M4.vvp +seed=200
+FAIL t=9 mux sel=0 dapat=xxxxxxxx harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 9  Scope: tb_combinational.gagal
+[kode keluar 1]
+$ yosys -p 'read_verilog -sv build/CH02/LIB02/M4/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv; hierarchy -check -top edurv32_lib2_top; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_lib2_top; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/LIB02/M4.stat stat'
+Warning: found logic loop in module edurv32_mux2_32:
+Warning: found logic loop in module edurv32_mux2_32:
+Warning: found logic loop in module edurv32_mux2_32:
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_combinational -o build/CH02/LIB02/repair.vvp CH02/rtl/edurv32_mux2_32.sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv CH02/tb/tb_combinational.sv
+$ vvp -n build/CH02/LIB02/repair.vvp +seed=200
+PASS LIB02: 1018 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1018 (1s)
+[kode keluar 0]

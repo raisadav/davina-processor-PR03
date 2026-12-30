@@ -1,0 +1,84 @@
+LATIHAN  : RTL4-003 - Penjumlah/pengurang bersama
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 403
+SHA256   : 56c17ee7e8f87e037e94eef3fd3d5fd4c6d1efbc7fa57225cedb1574ddb30e35  CH04/rtl/edurv32_addsub.sv
+SHA256   : d38b264dd808fd49d7d4d70b3ff84d3f97375ffd4656c8965396417f3dab5abd  CH04/tb/tb_addsub.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> lupa +1 pada pengurangan | FAIL t=1606 W=5 SUB a=0 b=0 dapat r=31 c=0 v=0 harap r=0 c=1 v=0
+  [OK   ] gelombang -> evidence/chapter04/RTL4-003_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> carry dipakai sebagai overflow | FAIL t=48 W=5 ADD a=1 b=15 dapat r=16 c=0 v=0 harap r=16 c=0 v=1
+  [OK   ] PASS setelah repair -> PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_addsub -o build/CH04/RTL4-003/bersih.vvp CH04/rtl/edurv32_addsub.sv CH04/tb/tb_addsub.sv
+$ vvp -n build/CH04/RTL4-003/bersih.vvp +seed=403
+PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 3210 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_addsub CH04/rtl/edurv32_addsub.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH04/rtl/edurv32_addsub.sv; hierarchy -check -top edurv32_addsub; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_addsub; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH04/RTL4-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_addsub ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      179 wires
+      304 wire bits
+        7 public wires
+      132 public wire bits
+        6 ports
+       99 port bits
+      206 cells
+        1   $_ANDNOT_
+       26   $_AND_
+        2   $_MUX_
+       80   $_NAND_
+        4   $_NOR_
+        9   $_OR_
+       10   $_XNOR_
+       74   $_XOR_
+
+== MUTAN M1: lupa +1 pada pengurangan ==
+berkas  : edurv32_addsub.sv
+semula  : + {{WIDTH{1'b0}}, subtract_i}
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_addsub -o build/CH04/RTL4-003/M1.vvp build/CH04/RTL4-003/M1/edurv32_addsub.sv CH04/tb/tb_addsub.sv
+$ vvp -n build/CH04/RTL4-003/M1.vvp +seed=403  +vcd=build/CH04/RTL4-003/M1.vcd
+FAIL t=1606 W=5 SUB a=0 b=0 dapat r=31 c=0 v=0 harap r=0 c=1 v=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1606  Scope: tb_addsub.gagal
+[kode keluar 1]
+gelombang: evidence/chapter04/RTL4-003_M1_gelombang.svg
+
+== MUTAN M2: carry dipakai sebagai overflow ==
+berkas  : edurv32_addsub.sv
+semula  : ~(a_i[WIDTH-1] ^ b_efektif[WIDTH-1]) & (a_i[WIDTH-1] ^ jumlah[WIDTH-1])
+menjadi : jumlah[WIDTH]
+$ iverilog -g2012 -Wall -Itools -s tb_addsub -o build/CH04/RTL4-003/M2.vvp build/CH04/RTL4-003/M2/edurv32_addsub.sv CH04/tb/tb_addsub.sv
+$ vvp -n build/CH04/RTL4-003/M2.vvp +seed=403
+FAIL t=48 W=5 ADD a=1 b=15 dapat r=16 c=0 v=0 harap r=16 c=0 v=1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 48  Scope: tb_addsub.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_addsub -o build/CH04/RTL4-003/repair.vvp CH04/rtl/edurv32_addsub.sv CH04/tb/tb_addsub.sv
+$ vvp -n build/CH04/RTL4-003/repair.vvp +seed=403
+PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 3210 (1s)
+[kode keluar 0]

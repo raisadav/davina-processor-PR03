@@ -1,0 +1,67 @@
+LATIHAN  : RTL4-001 - Full adder satu bit
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 468c3bf52f528809844dc5f7c1bece72a9a9169417791c70e66c3ba3cf334349  CH04/rtl/edurv32_full_adder.sv
+SHA256   : 4b63b677aae4c57fbca7d2dff528feb49522ef55cba20dc9857bc650769447d1  CH04/tb/tb_full_adder.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL4-001: 8 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> suku b dan carry hilang dari carry-out | FAIL t=4 a=0 b=1 cin=1 dapat=00 harap=2
+  [OK   ] gelombang -> evidence/chapter04/RTL4-001_M1_gelombang.svg
+  [OK   ] PASS setelah repair -> PASS RTL4-001: 8 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_full_adder -o build/CH04/RTL4-001/bersih.vvp CH04/rtl/edurv32_full_adder.sv CH04/tb/tb_full_adder.sv
+$ vvp -n build/CH04/RTL4-001/bersih.vvp
+PASS RTL4-001: 8 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 8 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_full_adder CH04/rtl/edurv32_full_adder.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH04/rtl/edurv32_full_adder.sv; hierarchy -check -top edurv32_full_adder; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_full_adder; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH04/RTL4-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_full_adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+        9 wire bits
+        5 public wires
+        5 public wire bits
+        5 ports
+        5 port bits
+        6 cells
+        4   $_NAND_
+        1   $_OR_
+        1   $_XNOR_
+
+== MUTAN M1: suku b dan carry hilang dari carry-out ==
+berkas  : edurv32_full_adder.sv
+semula  : | (b_i & carry_i)
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_full_adder -o build/CH04/RTL4-001/M1.vvp build/CH04/RTL4-001/M1/edurv32_full_adder.sv CH04/tb/tb_full_adder.sv
+$ vvp -n build/CH04/RTL4-001/M1.vvp   +vcd=build/CH04/RTL4-001/M1.vcd
+FAIL t=4 a=0 b=1 cin=1 dapat=00 harap=2
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_full_adder.gagal
+[kode keluar 1]
+gelombang: evidence/chapter04/RTL4-001_M1_gelombang.svg
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_full_adder -o build/CH04/RTL4-001/repair.vvp CH04/rtl/edurv32_full_adder.sv CH04/tb/tb_full_adder.sv
+$ vvp -n build/CH04/RTL4-001/repair.vvp
+PASS RTL4-001: 8 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 8 (1s)
+[kode keluar 0]

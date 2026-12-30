@@ -1,0 +1,11 @@
+Model acuan Bab 0 terhadap waveform mentah
+
+a b | model | RTL benar
+0 0 |   0   |   0
+0 1 |   0   |   0
+1 0 |   0   |   0
+1 1 |   1   |   1
+
+RTL benar : 4 dari 4 kombinasi, 0 perbedaan
+Mutan OR  : perbedaan pertama a=0 b=1 y=1, model=0
+PASS MODEL-CH00

@@ -1,0 +1,101 @@
+LATIHAN  : RTL3-002 - Register berparameter dengan enable dan reset
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 302
+SHA256   : 3beb56d3a1d16eec612cd94af1184752a3ed57b97ee20468d70c9cd278889c6f  CH03/rtl/edurv32_reg_en.sv
+SHA256   : a919e77248895320a26a0b9d950327b8d6cad62706047af3461146a1a73492cb  CH03/tb/tb_reg_en.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL3-002: 614 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> enable hilang | FAIL t=46 tahan: r=0 e=0 d=deadbeef q32=deadbeef q8=ef q1=1 harap=12345678
+  [OK   ] gelombang -> evidence/chapter03/RTL3-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> polaritas reset terbalik | FAIL t=21 reset: berubah sebelum tepi naik q=xxxxxxxx harap=00000000
+  [OK   ] mutan M3 FAIL -> enable mengalahkan reset | FAIL t=76 reset+enable: r=1 e=1 d=ffffffff q32=ffffffff q8=ff q1=1 harap=00000000
+  [OK   ] mutan M9 FAIL -> memakai tepi turun | FAIL t=31 tangkap: berubah sebelum tepi naik q=12345678 harap=00000000
+  [OK   ] PASS setelah repair -> PASS RTL3-002: 614 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_reg_en -o build/CH03/RTL3-002/bersih.vvp CH03/rtl/edurv32_reg_en.sv CH03/tb/tb_reg_en.sv
+$ vvp -n build/CH03/RTL3-002/bersih.vvp +seed=302
+PASS RTL3-002: 614 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 3086 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_reg_en CH03/rtl/edurv32_reg_en.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH03/rtl/edurv32_reg_en.sv; hierarchy -check -top edurv32_reg_en; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_reg_en; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH03/RTL3-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_reg_en ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+       32 cells
+       32   $_SDFFE_PP0P_
+
+== MUTAN M1: enable hilang ==
+berkas  : edurv32_reg_en.sv
+semula  : else if (enable_i) q_o <= d_i;
+menjadi : else               q_o <= d_i;
+$ iverilog -g2012 -Wall -Itools -s tb_reg_en -o build/CH03/RTL3-002/M1.vvp build/CH03/RTL3-002/M1/edurv32_reg_en.sv CH03/tb/tb_reg_en.sv
+$ vvp -n build/CH03/RTL3-002/M1.vvp +seed=302  +vcd=build/CH03/RTL3-002/M1.vcd
+FAIL t=46 tahan: r=0 e=0 d=deadbeef q32=deadbeef q8=ef q1=1 harap=12345678
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 46  Scope: tb_reg_en.gagal
+[kode keluar 1]
+gelombang: evidence/chapter03/RTL3-002_M1_gelombang.svg
+
+== MUTAN M2: polaritas reset terbalik ==
+berkas  : edurv32_reg_en.sv
+semula  : if (reset_i)       q_o
+menjadi : if (!reset_i)      q_o
+$ iverilog -g2012 -Wall -Itools -s tb_reg_en -o build/CH03/RTL3-002/M2.vvp build/CH03/RTL3-002/M2/edurv32_reg_en.sv CH03/tb/tb_reg_en.sv
+$ vvp -n build/CH03/RTL3-002/M2.vvp +seed=302
+FAIL t=21 reset: berubah sebelum tepi naik q=xxxxxxxx harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 21  Scope: tb_reg_en.gagal
+[kode keluar 1]
+
+== MUTAN M3: enable mengalahkan reset ==
+berkas  : edurv32_reg_en.sv
+semula  : if (reset_i)       q_o
+menjadi : if (reset_i && !enable_i) q_o
+$ iverilog -g2012 -Wall -Itools -s tb_reg_en -o build/CH03/RTL3-002/M3.vvp build/CH03/RTL3-002/M3/edurv32_reg_en.sv CH03/tb/tb_reg_en.sv
+$ vvp -n build/CH03/RTL3-002/M3.vvp +seed=302
+FAIL t=76 reset+enable: r=1 e=1 d=ffffffff q32=ffffffff q8=ff q1=1 harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 76  Scope: tb_reg_en.gagal
+[kode keluar 1]
+
+== MUTAN M9: memakai tepi turun ==
+berkas  : edurv32_reg_en.sv
+semula  : @(posedge clk_i)
+menjadi : @(negedge clk_i)
+$ iverilog -g2012 -Wall -Itools -s tb_reg_en -o build/CH03/RTL3-002/M9.vvp build/CH03/RTL3-002/M9/edurv32_reg_en.sv CH03/tb/tb_reg_en.sv
+$ vvp -n build/CH03/RTL3-002/M9.vvp +seed=302
+FAIL t=31 tangkap: berubah sebelum tepi naik q=12345678 harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 31  Scope: tb_reg_en.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_reg_en -o build/CH03/RTL3-002/repair.vvp CH03/rtl/edurv32_reg_en.sv CH03/tb/tb_reg_en.sv
+$ vvp -n build/CH03/RTL3-002/repair.vvp +seed=302
+PASS RTL3-002: 614 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 3086 (1s)
+[kode keluar 0]

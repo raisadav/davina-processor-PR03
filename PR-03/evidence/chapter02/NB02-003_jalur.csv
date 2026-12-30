@@ -1,0 +1,4 @@
+jaringan,delay (ps),sumber,tujuan,jalur
+seri,75,a,g3,a -> g1 -> g2 -> g3
+pohon,50,a,g3,a -> g1 -> g3
+field ke adder,285,sel,adder,sel -> dekoder -> mux -> adder

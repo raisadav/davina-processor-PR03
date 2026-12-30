@@ -1,0 +1,29 @@
+latihan,pemeriksaan,hasil,rincian
+RTL01-001,PASS awal,OK,"PASS RTL01-001: 28 pemeriksaan, 0 kegagalan"
+RTL01-001,lint,OK,
+RTL01-001,sintesis,OK,
+RTL01-001,mutan M1 FAIL,OK,XOR ditulis sebagai OR | FAIL t=4 XOR a=1 b=1 dapat=1 harap=0
+RTL01-001,gelombang,OK,evidence/chapter01/RTL01-001_M1_gelombang.svg
+RTL01-001,mutan M2 FAIL,OK,XNOR lupa inversi | FAIL t=1 XNOR a=0 b=0 dapat=0 harap=1
+RTL01-001,PASS setelah repair,OK,"PASS RTL01-001: 28 pemeriksaan, 0 kegagalan"
+RTL01-002,PASS awal,OK,"PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan"
+RTL01-002,lint,OK,
+RTL01-002,sintesis,OK,
+RTL01-002,mutan M1 FAIL,OK,pilihan operasi salah: op=10 memberi OR | FAIL t=7 op=10 a=ffffffff b=ffffffff dapat=ffffffff harap=00000000
+RTL01-002,PASS setelah repair,OK,"PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan"
+RTL01-003,PASS awal,OK,"PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan"
+RTL01-003,lint,OK,
+RTL01-003,sintesis,OK,
+RTL01-003,mutan F1 FAIL,OK,carry hilang di dalam concat | FAIL t=512 F1 sum: 1 + 255 dapat=0 harap=256
+RTL01-003,mutan F2 FAIL,OK,nilai signed diperluas dengan nol | FAIL t=32769 F2 ext: pola 80 dapat=128 harap=-128
+RTL01-003,mutan F3 FAIL,OK,satu operand unsigned membuat seluruh perbandingan unsigned | FAIL t=129 F3 less: 0 < -128 dapat=1 harap=0
+RTL01-003,mutan F4 FAIL,OK,"konstanta 1 selebar 32 bit, wrap tidak terdeteksi | FAIL t=3841 F4 wrap: count=15 dapat=0 harap=1"
+RTL01-003,mutan F5 FAIL,OK,hasil antara 8 bit untuk perkalian 16 bit | FAIL t=641 F5 prod: 2 x 128 dapat=0 harap=256
+RTL01-003,PASS setelah repair,OK,"PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan"
+MP01-BITFIELD,vektor,OK,
+MP01-BITFIELD,PASS awal,OK,"PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan"
+MP01-BITFIELD,lint,OK,
+MP01-BITFIELD,sintesis,OK,
+MP01-BITFIELD,mutan M1 FAIL,OK,mask hanya selebar 16 bit | FAIL t=25 vektor 25 word=ffffffff mask=00010000 dapat=00000000/0 harap=00010000/1
+MP01-BITFIELD,mutan M2 FAIL,OK,nonzero melewatkan bit 31 | FAIL t=40 vektor 40 word=ffffffff mask=80000000 dapat=80000000/0 harap=80000000/1
+MP01-BITFIELD,PASS setelah repair,OK,"PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan"

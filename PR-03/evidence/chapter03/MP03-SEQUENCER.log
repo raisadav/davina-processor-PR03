@@ -1,0 +1,138 @@
+LATIHAN  : MP03-SEQUENCER - Mini-project Verified Control Sequencer
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 3703
+SHA256   : ff0a0ca397222ce9ee099d75756de5b18985fbcec413f860debd79e180f0a4b1  CH03/rtl/edurv32_ctrl_seq.sv
+SHA256   : e756a91fdc1d781610a9971c95dc07cef8ba6adc25a93d621d77f94da3989a0a  CH03/tb/tb_ctrl_seq.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> transisi LOAD ke EXECUTE dihapus | FAIL t=76 siklus 7: r=0 start=0 load=1 exec=0 state=1 l/x/d=100 harap=2 010
+  [OK   ] gelombang -> evidence/chapter03/MP03-SEQUENCER_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> satu kondisi keluaran dibalik | FAIL t=16 siklus 1: r=1 start=0 load=0 exec=0 state=0 l/x/d=001 harap=0 000
+  [OK   ] mutan M3 FAIL -> pemulihan kode ilegal dihapus | FAIL t=4226 kode ilegal 4 tidak pulih: state=4 harap=0
+  [OK   ] mutan M9 FAIL -> memakai tepi turun | FAIL t=46 siklus 4: r=0 start=1 load=0 exec=0 state=0 l/x/d=000 harap=1 100
+  [OK   ] mutan M5 FAIL -> reset diabaikan | FAIL t=136 siklus 13: r=1 start=1 load=1 exec=1 state=2 l/x/d=010 harap=0 000
+  [OK   ] PASS setelah repair -> PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH03/model/sequential.py evidence/chapter03/MP03_jejak.txt 3703 400
+420 siklus -> evidence/chapter03/MP03_jejak.txt (seed 3703); 11 pasangan transisi berbeda
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/bersih.vvp CH03/rtl/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+CH03/rtl/edurv32_ctrl_seq.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/bersih.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt
+PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 4286 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_ctrl_seq CH03/rtl/edurv32_ctrl_seq.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH03/rtl/edurv32_ctrl_seq.sv; hierarchy -check -top edurv32_ctrl_seq; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_ctrl_seq; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH03/MP03-SEQUENCER/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_ctrl_seq ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       19 wires
+       25 wire bits
+       11 public wires
+       17 public wire bits
+        9 ports
+       11 port bits
+       15 cells
+        3   $_AND_
+        1   $_NAND_
+        3   $_NOT_
+        2   $_ORNOT_
+        4   $_OR_
+        2   $_SDFFE_PP0P_
+
+== MUTAN M1: transisi LOAD ke EXECUTE dihapus ==
+berkas  : edurv32_ctrl_seq.sv
+semula  : LOAD:    if (load_complete_i)    state_d = EXECUTE;
+menjadi : LOAD:    state_d = LOAD;
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/M1.vvp build/CH03/MP03-SEQUENCER/M1/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+build/CH03/MP03-SEQUENCER/M1/edurv32_ctrl_seq.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/M1.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt +vcd=build/CH03/MP03-SEQUENCER/M1.vcd
+FAIL t=76 siklus 7: r=0 start=0 load=1 exec=0 state=1 l/x/d=100 harap=2 010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 76  Scope: tb_ctrl_seq.gagal
+[kode keluar 1]
+gelombang: evidence/chapter03/MP03-SEQUENCER_M1_gelombang.svg
+
+== MUTAN M2: satu kondisi keluaran dibalik ==
+berkas  : edurv32_ctrl_seq.sv
+semula  : done_o           = (state_q == DONE)
+menjadi : done_o           = (state_q != DONE)
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/M2.vvp build/CH03/MP03-SEQUENCER/M2/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+build/CH03/MP03-SEQUENCER/M2/edurv32_ctrl_seq.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/M2.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt
+FAIL t=16 siklus 1: r=1 start=0 load=0 exec=0 state=0 l/x/d=001 harap=0 000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 16  Scope: tb_ctrl_seq.gagal
+[kode keluar 1]
+
+== MUTAN M3: pemulihan kode ilegal dihapus ==
+berkas  : edurv32_ctrl_seq.sv
+semula  : default: state_d = IDLE;
+menjadi : default: state_d = state_q;
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/M3.vvp build/CH03/MP03-SEQUENCER/M3/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+build/CH03/MP03-SEQUENCER/M3/edurv32_ctrl_seq.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/M3.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt
+FAIL t=4226 kode ilegal 4 tidak pulih: state=4 harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4226  Scope: tb_ctrl_seq.gagal
+[kode keluar 1]
+
+== MUTAN M9: memakai tepi turun ==
+berkas  : edurv32_ctrl_seq.sv
+semula  : @(posedge clk_i)
+menjadi : @(negedge clk_i)
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/M9.vvp build/CH03/MP03-SEQUENCER/M9/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+build/CH03/MP03-SEQUENCER/M9/edurv32_ctrl_seq.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/M9.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt
+FAIL t=46 siklus 4: r=0 start=1 load=0 exec=0 state=0 l/x/d=000 harap=1 100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 46  Scope: tb_ctrl_seq.gagal
+[kode keluar 1]
+
+== MUTAN M5: reset diabaikan ==
+berkas  : edurv32_ctrl_seq.sv
+semula  : if (reset_i) state_q <= IDLE;
+    else         state_q <= state_d;
+menjadi : state_q <= state_d;
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/M5.vvp build/CH03/MP03-SEQUENCER/M5/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+build/CH03/MP03-SEQUENCER/M5/edurv32_ctrl_seq.sv:24: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/M5.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt
+FAIL t=136 siklus 13: r=1 start=1 load=1 exec=1 state=2 l/x/d=010 harap=0 000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 136  Scope: tb_ctrl_seq.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_ctrl_seq -o build/CH03/MP03-SEQUENCER/repair.vvp CH03/rtl/edurv32_ctrl_seq.sv CH03/tb/tb_ctrl_seq.sv
+CH03/rtl/edurv32_ctrl_seq.sv:25: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH03/tb/tb_ctrl_seq.sv:38: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH03/MP03-SEQUENCER/repair.vvp +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt
+PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 4286 (1s)
+[kode keluar 0]

@@ -1,0 +1,10 @@
+mutasi,kata,status,benar,mutan
+rs1 dari [24:20],00C283B3,GAGAL terdeteksi,5,12
+rs1 dari [24:20],005283B3,tidak aktif,5,5
+imm B: bit 11 dan 12 tertukar,000000E3,GAGAL terdeteksi,2048,-4096
+imm B: bit 11 dan 12 tertukar,00000863,tidak aktif,16,16
+imm B: bit 11 dan 12 tertukar,FE000EE3,tidak aktif,-4,-4
+SUB dianggap ADD,40C283B3,GAGAL terdeteksi,SUB,ADD
+SUB dianggap ADD,00C283B3,tidak aktif,ADD,ADD
+sign extension hilang,FFF00013,GAGAL terdeteksi,-1,4095
+sign extension hilang,7FF00013,tidak aktif,2047,2047

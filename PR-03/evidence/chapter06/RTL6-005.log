@@ -1,0 +1,375 @@
+LATIHAN  : RTL6-005 - Kata mesin ke register file ke ALU (mini-project Bab 6)
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 6005
+SHA256   : 4999884ff5b1c3dba3a64ed5e5bbd392073c90f7e4904fc9a6dd5ae4860cf492  CH04/rtl/edurv32_alu.sv
+SHA256   : 49d147dfacb32b74381b94cf724cf5985bef178b195867fda625c2e5208ea03c  CH05/rtl/edurv32_regfile.sv
+SHA256   : ae4dc3c537a79302d87c57b49c6a3acd3aa29bd7cb0662d0bfcc336bba7f2273  CH05/rtl/edurv32_rf_alu_slice.sv
+SHA256   : 1d7f6b480d407994cefc0f3484efa8bc54dac8b2c969c2e217bc1fa9a216efc6  CH06/rtl/edurv32_instruction_fields.sv
+SHA256   : 478a85a65906f8c65f042f5f37171f95121296733abec921f8ca5875df478e17  CH06/rtl/edurv32_alu_decode.sv
+SHA256   : 4a60b30eec7b405045afdb9fbe0f0f3d4f9a971561a8394105e6d16cd1b3f95c  CH06/rtl/edurv32_decode_rf_alu_slice.sv
+SHA256   : a6eed93deeedbd28622091cc3a1e0dff8bb4bb31bf322f21105c362a953f1240  CH06/tb/tb_decode_rf_alu_slice.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> SUB menjadi ADD, terlihat pada kata jangkar | FAIL t=331 jangkar-sub decode: instr=40c283b3 dapat rd=7 op=0 imm/v/i/r=0101 harap rd=7 op=1 0101
+  [OK   ] gelombang -> evidence/chapter06/RTL6-005_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> rs1 dan rs2 tertukar | FAIL t=321 jangkar-add operand: instr=00c283b3 dapat a=0000000b b=00000007 harap a=00000007 b=0000000b
+  [OK   ] mutan M3 FAIL -> OP-IMM dianggap hasil tipe R yang sah | FAIL t=471 op-imm decode: instr=fff28293 dapat rd=5 op=0 imm/v/i/r=1101 harap rd=5 op=0 1100
+  [OK   ] PASS setelah repair -> PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH06/model/decode_model.py slice evidence/chapter06/RTL6-005_vektor.txt 6005 1000
+1051 vektor -> evidence/chapter06/RTL6-005_vektor.txt (seed 6005)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_decode_rf_alu_slice -o build/CH06/RTL6-005/bersih.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH06/rtl/edurv32_decode_rf_alu_slice.sv CH06/tb/tb_decode_rf_alu_slice.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-005/bersih.vvp +seed=6005 +vec=evidence/chapter06/RTL6-005_vektor.txt
+JEJAK jangkar-add    00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK jangkar-sub    40c283b3 rd=x7 rs1=x5 rs2=x12 op=1 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=fffffffc (harap fffffffc)
+JEJAK add            00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK sub            40b283b3 rd=x7 rs1=x5 rs2=x11 op=1 r-valid=1 ilegal=0 a=00000007 b=00000004 hasil=00000003 (harap 00000003)
+JEJAK and            00c2f3b3 rd=x7 rs1=x5 rs2=x12 op=2 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000003 (harap 00000003)
+JEJAK or             00c2e3b3 rd=x7 rs1=x5 rs2=x12 op=3 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=0000000f (harap 0000000f)
+JEJAK xor            00c2c3b3 rd=x7 rs1=x5 rs2=x12 op=4 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=0000000c (harap 0000000c)
+JEJAK sll            00b293b3 rd=x7 rs1=x5 rs2=x11 op=5 r-valid=1 ilegal=0 a=00000007 b=00000004 hasil=00000070 (harap 00000070)
+JEJAK srl            00b253b3 rd=x7 rs1=x4 rs2=x11 op=6 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=08000000 (harap 08000000)
+JEJAK sra            40b253b3 rd=x7 rs1=x4 rs2=x11 op=7 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=f8000000 (harap f8000000)
+JEJAK slt            00b223b3 rd=x7 rs1=x4 rs2=x11 op=8 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=00000001 (harap 00000001)
+JEJAK sltu           00b233b3 rd=x7 rs1=x4 rs2=x11 op=9 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=00000000 (harap 00000000)
+JEJAK x0-rs1         003004b3 rd=x9 rs1=x0 rs2=x3 op=0 r-valid=1 ilegal=0 a=00000000 b=ffffffff hasil=ffffffff (harap ffffffff)
+JEJAK rd-x0          40028033 rd=x0 rs1=x5 rs2=x0 op=1 r-valid=1 ilegal=0 a=00000007 b=00000000 hasil=00000007 (harap 00000007)
+JEJAK geser-32=0     00a09333 rd=x6 rs1=x1 rs2=x10 op=5 r-valid=1 ilegal=0 a=00000005 b=00000020 hasil=00000005 (harap 00000005)
+JEJAK op-imm         fff28293 rd=x5 rs1=x5 rs2=x31 op=0 r-valid=0 ilegal=0 a=00000007 b=47bb479f hasil=47bb47a6 (harap 47bb47a6)
+JEJAK load           00012083 rd=x1 rs1=x2 rs2=x0 op=0 r-valid=0 ilegal=0 a=00000003 b=00000000 hasil=00000003 (harap 00000003)
+JEJAK store          00112223 rd=x4 rs1=x2 rs2=x1 op=0 r-valid=0 ilegal=0 a=00000003 b=00000005 hasil=00000008 (harap 00000008)
+JEJAK f7-ilegal      02c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=0 ilegal=1 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK slli-ilegal    20129393 rd=x7 rs1=x5 rs2=x1 op=0 r-valid=0 ilegal=1 a=00000007 b=00000005 hasil=0000000c (harap 0000000c)
+PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10511 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_decode_rf_alu_slice CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH06/rtl/edurv32_decode_rf_alu_slice.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH06/rtl/edurv32_decode_rf_alu_slice.sv; hierarchy -check -top edurv32_decode_rf_alu_slice; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_decode_rf_alu_slice; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH06/RTL6-005/sintesis.stat stat'
+12. Printing statistics.
+
+=== edurv32_decode_rf_alu_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+      212 wire bits
+       24 public wires
+      212 public wire bits
+       21 ports
+      195 port bits
+        1 cells
+        1   $_ANDNOT_
+        3 submodules
+        1   edurv32_alu_decode
+        1   edurv32_instruction_fields
+        1   edurv32_rf_alu_slice
+
+=== edurv32_alu_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       62 wires
+       79 wire bits
+        7 public wires
+       24 public wire bits
+        7 ports
+       24 port bits
+       62 cells
+        8   $_ANDNOT_
+       16   $_AND_
+        1   $_MUX_
+       21   $_NAND_
+        5   $_NOR_
+        1   $_NOT_
+       10   $_ORNOT_
+
+=== edurv32_instruction_fields ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+=== edurv32_rf_alu_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       15 wires
+      154 wire bits
+       15 public wires
+      154 public wire bits
+       15 ports
+      154 port bits
+        2 submodules
+        1   edurv32_alu
+        1   edurv32_regfile
+
+=== edurv32_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3443 wires
+     4633 wire bits
+       40 public wires
+     1137 public wire bits
+        8 ports
+      113 port bits
+     4553 cells
+      260   $_ANDNOT_
+      501   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      707   $_NAND_
+      391   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       65   $_OR_
+
+=== edurv32_alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1313 wires
+     1409 wire bits
+        9 public wires
+      105 public wire bits
+        9 ports
+      105 port bits
+     1340 cells
+       68   $_ANDNOT_
+      300   $_AND_
+      211   $_MUX_
+      460   $_NAND_
+       10   $_NOR_
+        4   $_NOT_
+       86   $_ORNOT_
+      128   $_OR_
+       64   $_XNOR_
+        9   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     5956 edurv32_decode_rf_alu_slice
+       62 edurv32_alu_decode
+     1340   edurv32_alu
+     4553   edurv32_regfile
+
+        +----------Count including submodules.
+        | 
+     4864 wires
+     6551 wire bits
+      102 public wires
+     1696 public wire bits
+       67 ports
+      655 port bits
+        - memories
+        - memory bits
+        - processes
+     5956 cells
+      337   $_ANDNOT_
+      817   $_AND_
+     1024   $_DFFE_PP_
+     1492   $_MUX_
+     1188   $_NAND_
+      406   $_NOR_
+       10   $_NOT_
+      416   $_ORNOT_
+      193   $_OR_
+       64   $_XNOR_
+        9   $_XOR_
+        3 submodules
+        1   edurv32_alu_decode
+        1   edurv32_instruction_fields
+        1   edurv32_rf_alu_slice
+
+== MUTAN M1: SUB menjadi ADD, terlihat pada kata jangkar ==
+berkas  : edurv32_alu_decode.sv
+semula  : {F7_ALT,   3'b000}: begin valid_o = 1'b1; alu_operation_o = ALU_SUB;
+menjadi : {F7_ALT,   3'b000}: begin valid_o = 1'b1; alu_operation_o = ALU_ADD;
+$ iverilog -g2012 -Wall -Itools -s tb_decode_rf_alu_slice -o build/CH06/RTL6-005/M1.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_instruction_fields.sv build/CH06/RTL6-005/M1/edurv32_alu_decode.sv CH06/rtl/edurv32_decode_rf_alu_slice.sv CH06/tb/tb_decode_rf_alu_slice.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH06/RTL6-005/M1/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH06/RTL6-005/M1/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-005/M1.vvp +seed=6005 +vec=evidence/chapter06/RTL6-005_vektor.txt +vcd=build/CH06/RTL6-005/M1.vcd
+JEJAK jangkar-add    00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+FAIL t=331 jangkar-sub decode: instr=40c283b3 dapat rd=7 op=0 imm/v/i/r=0101 harap rd=7 op=1 0101
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 331  Scope: tb_decode_rf_alu_slice.gagal
+[kode keluar 1]
+gelombang: evidence/chapter06/RTL6-005_M1_gelombang.svg
+
+== MUTAN M2: rs1 dan rs2 tertukar ==
+berkas  : edurv32_instruction_fields.sv
+semula  : instruction_i[19:15];
+  assign rs2_o    = instruction_i[24:20]
+menjadi : instruction_i[24:20];
+  assign rs2_o    = instruction_i[19:15]
+$ iverilog -g2012 -Wall -Itools -s tb_decode_rf_alu_slice -o build/CH06/RTL6-005/M2.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv build/CH06/RTL6-005/M2/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH06/rtl/edurv32_decode_rf_alu_slice.sv CH06/tb/tb_decode_rf_alu_slice.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-005/M2.vvp +seed=6005 +vec=evidence/chapter06/RTL6-005_vektor.txt
+FAIL t=321 jangkar-add operand: instr=00c283b3 dapat a=0000000b b=00000007 harap a=00000007 b=0000000b
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 321  Scope: tb_decode_rf_alu_slice.gagal
+[kode keluar 1]
+
+== MUTAN M3: OP-IMM dianggap hasil tipe R yang sah ==
+berkas  : edurv32_decode_rf_alu_slice.sv
+semula  : decode_valid_o && !operand_b_is_imm_o
+menjadi : decode_valid_o
+$ iverilog -g2012 -Wall -Itools -s tb_decode_rf_alu_slice -o build/CH06/RTL6-005/M3.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv build/CH06/RTL6-005/M3/edurv32_decode_rf_alu_slice.sv CH06/tb/tb_decode_rf_alu_slice.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-005/M3.vvp +seed=6005 +vec=evidence/chapter06/RTL6-005_vektor.txt
+JEJAK jangkar-add    00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK jangkar-sub    40c283b3 rd=x7 rs1=x5 rs2=x12 op=1 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=fffffffc (harap fffffffc)
+JEJAK add            00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK sub            40b283b3 rd=x7 rs1=x5 rs2=x11 op=1 r-valid=1 ilegal=0 a=00000007 b=00000004 hasil=00000003 (harap 00000003)
+JEJAK and            00c2f3b3 rd=x7 rs1=x5 rs2=x12 op=2 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000003 (harap 00000003)
+JEJAK or             00c2e3b3 rd=x7 rs1=x5 rs2=x12 op=3 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=0000000f (harap 0000000f)
+JEJAK xor            00c2c3b3 rd=x7 rs1=x5 rs2=x12 op=4 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=0000000c (harap 0000000c)
+JEJAK sll            00b293b3 rd=x7 rs1=x5 rs2=x11 op=5 r-valid=1 ilegal=0 a=00000007 b=00000004 hasil=00000070 (harap 00000070)
+JEJAK srl            00b253b3 rd=x7 rs1=x4 rs2=x11 op=6 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=08000000 (harap 08000000)
+JEJAK sra            40b253b3 rd=x7 rs1=x4 rs2=x11 op=7 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=f8000000 (harap f8000000)
+JEJAK slt            00b223b3 rd=x7 rs1=x4 rs2=x11 op=8 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=00000001 (harap 00000001)
+JEJAK sltu           00b233b3 rd=x7 rs1=x4 rs2=x11 op=9 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=00000000 (harap 00000000)
+JEJAK x0-rs1         003004b3 rd=x9 rs1=x0 rs2=x3 op=0 r-valid=1 ilegal=0 a=00000000 b=ffffffff hasil=ffffffff (harap ffffffff)
+JEJAK rd-x0          40028033 rd=x0 rs1=x5 rs2=x0 op=1 r-valid=1 ilegal=0 a=00000007 b=00000000 hasil=00000007 (harap 00000007)
+JEJAK geser-32=0     00a09333 rd=x6 rs1=x1 rs2=x10 op=5 r-valid=1 ilegal=0 a=00000005 b=00000020 hasil=00000005 (harap 00000005)
+FAIL t=471 op-imm decode: instr=fff28293 dapat rd=5 op=0 imm/v/i/r=1101 harap rd=5 op=0 1100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 471  Scope: tb_decode_rf_alu_slice.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_decode_rf_alu_slice -o build/CH06/RTL6-005/repair.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH05/rtl/edurv32_rf_alu_slice.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_alu_decode.sv CH06/rtl/edurv32_decode_rf_alu_slice.sv CH06/tb/tb_decode_rf_alu_slice.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-005/repair.vvp +seed=6005 +vec=evidence/chapter06/RTL6-005_vektor.txt
+JEJAK jangkar-add    00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK jangkar-sub    40c283b3 rd=x7 rs1=x5 rs2=x12 op=1 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=fffffffc (harap fffffffc)
+JEJAK add            00c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK sub            40b283b3 rd=x7 rs1=x5 rs2=x11 op=1 r-valid=1 ilegal=0 a=00000007 b=00000004 hasil=00000003 (harap 00000003)
+JEJAK and            00c2f3b3 rd=x7 rs1=x5 rs2=x12 op=2 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=00000003 (harap 00000003)
+JEJAK or             00c2e3b3 rd=x7 rs1=x5 rs2=x12 op=3 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=0000000f (harap 0000000f)
+JEJAK xor            00c2c3b3 rd=x7 rs1=x5 rs2=x12 op=4 r-valid=1 ilegal=0 a=00000007 b=0000000b hasil=0000000c (harap 0000000c)
+JEJAK sll            00b293b3 rd=x7 rs1=x5 rs2=x11 op=5 r-valid=1 ilegal=0 a=00000007 b=00000004 hasil=00000070 (harap 00000070)
+JEJAK srl            00b253b3 rd=x7 rs1=x4 rs2=x11 op=6 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=08000000 (harap 08000000)
+JEJAK sra            40b253b3 rd=x7 rs1=x4 rs2=x11 op=7 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=f8000000 (harap f8000000)
+JEJAK slt            00b223b3 rd=x7 rs1=x4 rs2=x11 op=8 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=00000001 (harap 00000001)
+JEJAK sltu           00b233b3 rd=x7 rs1=x4 rs2=x11 op=9 r-valid=1 ilegal=0 a=80000000 b=00000004 hasil=00000000 (harap 00000000)
+JEJAK x0-rs1         003004b3 rd=x9 rs1=x0 rs2=x3 op=0 r-valid=1 ilegal=0 a=00000000 b=ffffffff hasil=ffffffff (harap ffffffff)
+JEJAK rd-x0          40028033 rd=x0 rs1=x5 rs2=x0 op=1 r-valid=1 ilegal=0 a=00000007 b=00000000 hasil=00000007 (harap 00000007)
+JEJAK geser-32=0     00a09333 rd=x6 rs1=x1 rs2=x10 op=5 r-valid=1 ilegal=0 a=00000005 b=00000020 hasil=00000005 (harap 00000005)
+JEJAK op-imm         fff28293 rd=x5 rs1=x5 rs2=x31 op=0 r-valid=0 ilegal=0 a=00000007 b=47bb479f hasil=47bb47a6 (harap 47bb47a6)
+JEJAK load           00012083 rd=x1 rs1=x2 rs2=x0 op=0 r-valid=0 ilegal=0 a=00000003 b=00000000 hasil=00000003 (harap 00000003)
+JEJAK store          00112223 rd=x4 rs1=x2 rs2=x1 op=0 r-valid=0 ilegal=0 a=00000003 b=00000005 hasil=00000008 (harap 00000008)
+JEJAK f7-ilegal      02c283b3 rd=x7 rs1=x5 rs2=x12 op=0 r-valid=0 ilegal=1 a=00000007 b=0000000b hasil=00000012 (harap 00000012)
+JEJAK slli-ilegal    20129393 rd=x7 rs1=x5 rs2=x1 op=0 r-valid=0 ilegal=1 a=00000007 b=00000005 hasil=0000000c (harap 0000000c)
+PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10511 (1s)
+[kode keluar 0]

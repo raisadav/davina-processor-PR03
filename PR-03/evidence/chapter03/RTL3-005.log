@@ -1,0 +1,111 @@
+LATIHAN  : RTL3-005 - FSM tiga state dengan pemulihan kode ilegal
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 3e553359571f7311422d4d250caefa3216df011975c54c34e24ebd2270f7b48d  CH03/rtl/edurv32_fsm3.sv
+SHA256   : 9d9f38290cee73d56595985ef5f9db277c9383a09b8a9401c6a7d22eea1ee1ce  CH03/tb/tb_fsm3.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL3-005: 172 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> transisi WORK ke DONE hilang | FAIL t=276 WORK masukan=010: state=01 busy=1 done=0 harap=DONE
+  [OK   ] gelombang -> evidence/chapter03/RTL3-005_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> pemulihan kode ilegal dihapus | FAIL t=856 kode ilegal tidak pulih: state=11 harap=IDLE
+  [OK   ] mutan M3 FAIL -> busy aktif di state yang salah | FAIL t=11 reset, sebelum tepi: state=00 busy=1 done=0 harap=IDLE
+  [OK   ] mutan M5 FAIL -> reset diabaikan | FAIL t=116 reset: state=01 busy=1 done=0 harap=IDLE
+  [OK   ] PASS setelah repair -> PASS RTL3-005: 172 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_fsm3 -o build/CH03/RTL3-005/bersih.vvp CH03/rtl/edurv32_fsm3.sv CH03/tb/tb_fsm3.sv
+CH03/rtl/edurv32_fsm3.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH03/RTL3-005/bersih.vvp
+PASS RTL3-005: 172 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 866 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_fsm3 CH03/rtl/edurv32_fsm3.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH03/rtl/edurv32_fsm3.sv; hierarchy -check -top edurv32_fsm3; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_fsm3; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH03/RTL3-005/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_fsm3 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       15 wires
+       18 wire bits
+       10 public wires
+       13 public wire bits
+        8 ports
+        9 port bits
+       10 cells
+        6   $_ANDNOT_
+        1   $_NOR_
+        1   $_ORNOT_
+        2   $_SDFFE_PP0P_
+
+== MUTAN M1: transisi WORK ke DONE hilang ==
+berkas  : edurv32_fsm3.sv
+semula  : WORK:    if (complete_i) state_d = DONE;
+menjadi : WORK:    state_d = WORK;
+$ iverilog -g2012 -Wall -Itools -s tb_fsm3 -o build/CH03/RTL3-005/M1.vvp build/CH03/RTL3-005/M1/edurv32_fsm3.sv CH03/tb/tb_fsm3.sv
+build/CH03/RTL3-005/M1/edurv32_fsm3.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH03/RTL3-005/M1.vvp   +vcd=build/CH03/RTL3-005/M1.vcd
+FAIL t=276 WORK masukan=010: state=01 busy=1 done=0 harap=DONE
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 276  Scope: tb_fsm3.gagal
+[kode keluar 1]
+gelombang: evidence/chapter03/RTL3-005_M1_gelombang.svg
+
+== MUTAN M2: pemulihan kode ilegal dihapus ==
+berkas  : edurv32_fsm3.sv
+semula  : default: state_d = IDLE;
+menjadi : default: state_d = state_q;
+$ iverilog -g2012 -Wall -Itools -s tb_fsm3 -o build/CH03/RTL3-005/M2.vvp build/CH03/RTL3-005/M2/edurv32_fsm3.sv CH03/tb/tb_fsm3.sv
+build/CH03/RTL3-005/M2/edurv32_fsm3.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH03/RTL3-005/M2.vvp
+FAIL t=856 kode ilegal tidak pulih: state=11 harap=IDLE
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 856  Scope: tb_fsm3.gagal
+[kode keluar 1]
+
+== MUTAN M3: busy aktif di state yang salah ==
+berkas  : edurv32_fsm3.sv
+semula  : busy_o  = (state_q == WORK)
+menjadi : busy_o  = (state_q != WORK)
+$ iverilog -g2012 -Wall -Itools -s tb_fsm3 -o build/CH03/RTL3-005/M3.vvp build/CH03/RTL3-005/M3/edurv32_fsm3.sv CH03/tb/tb_fsm3.sv
+build/CH03/RTL3-005/M3/edurv32_fsm3.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH03/RTL3-005/M3.vvp
+FAIL t=11 reset, sebelum tepi: state=00 busy=1 done=0 harap=IDLE
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 11  Scope: tb_fsm3.gagal
+[kode keluar 1]
+
+== MUTAN M5: reset diabaikan ==
+berkas  : edurv32_fsm3.sv
+semula  : if (reset_i) state_q <= IDLE;
+    else         state_q <= state_d;
+menjadi : state_q <= state_d;
+$ iverilog -g2012 -Wall -Itools -s tb_fsm3 -o build/CH03/RTL3-005/M5.vvp build/CH03/RTL3-005/M5/edurv32_fsm3.sv CH03/tb/tb_fsm3.sv
+build/CH03/RTL3-005/M5/edurv32_fsm3.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH03/RTL3-005/M5.vvp
+FAIL t=116 reset: state=01 busy=1 done=0 harap=IDLE
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 116  Scope: tb_fsm3.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_fsm3 -o build/CH03/RTL3-005/repair.vvp CH03/rtl/edurv32_fsm3.sv CH03/tb/tb_fsm3.sv
+CH03/rtl/edurv32_fsm3.sv:22: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH03/RTL3-005/repair.vvp
+PASS RTL3-005: 172 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 866 (1s)
+[kode keluar 0]

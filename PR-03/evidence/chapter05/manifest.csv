@@ -1,0 +1,46 @@
+latihan,pemeriksaan,hasil,rincian
+RTL5-001,vektor,OK,
+RTL5-001,PASS awal,OK,"PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan"
+RTL5-001,lint,OK,
+RTL5-001,sintesis,OK,
+RTL5-001,mutan M1 FAIL,OK,we_i diabaikan | FAIL t=21 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca 00000000
+RTL5-001,gelombang,OK,evidence/chapter05/RTL5-001_M1_gelombang.svg
+RTL5-001,mutan M2 FAIL,OK,tulis pada tepi turun | FAIL t=21 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca a5a50000
+RTL5-001,PASS setelah repair,OK,"PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan"
+RTL5-002,vektor,OK,
+RTL5-002,PASS awal,OK,"PASS RTL5-002: 4296 pemeriksaan, 0 kegagalan"
+RTL5-002,lint,OK,
+RTL5-002,sintesis,OK,
+RTL5-002,mutan M1 FAIL,OK,port 2 memakai alamat port 1 | FAIL t=341 baca-semua port2 sebelum tepi: we=0 wa=0 wd=00000000 ra1=0 ra2=31 dapat=a5a50000 harap=baba1f1f
+RTL5-002,gelombang,OK,evidence/chapter05/RTL5-002_M1_gelombang.svg
+RTL5-002,PASS setelah repair,OK,"PASS RTL5-002: 4296 pemeriksaan, 0 kegagalan"
+RTL5-003,vektor,OK,
+RTL5-003,PASS awal,OK,"PASS RTL5-003: 4296 pemeriksaan, 0 kegagalan"
+RTL5-003,lint,OK,
+RTL5-003,sintesis,OK,
+RTL5-003,mutan M1 FAIL,OK,x0 menjadi penyimpanan biasa (kedua lapis pelindung hilang) | FAIL t=21 inisialisasi port1 sebelum tepi: we=1 wa=0 wd=a5a50000 ra1=0 ra2=0 dapat=xxxxxxxx harap=00000000
+RTL5-003,gelombang,OK,evidence/chapter05/RTL5-003_M1_gelombang.svg
+RTL5-003,PASS setelah repair,OK,"PASS RTL5-003: 4296 pemeriksaan, 0 kegagalan"
+RTL5-004,vektor,OK,
+RTL5-004,PASS awal,OK,"PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan"
+RTL5-004,lint,OK,
+RTL5-004,sintesis,OK,
+RTL5-004,mutan M1 FAIL,OK,x0 menjadi penyimpanan biasa | FAIL t=21 inisialisasi port1 sebelum tepi: we=1 wa=0 wd=a5a50000 ra1=0 ra2=0 dapat=xxxxxxxx harap=00000000
+RTL5-004,gelombang,OK,evidence/chapter05/RTL5-004_M1_gelombang.svg
+RTL5-004,mutan M2 FAIL,OK,port 2 memakai raddr1_i | FAIL t=341 baca-semua port2 sebelum tepi: we=0 wa=0 wd=00000000 ra1=0 ra2=31 dapat=xxxxxxxx harap=baba1f1f
+RTL5-004,mutan M3 FAIL,OK,we_i diabaikan | FAIL t=726 we-mati port1 sesudah tepi: we=0 wa=5 wd=bad0bad0 ra1=5 ra2=6 dapat=bad0bad0 harap=11111111
+RTL5-004,mutan M4 FAIL,OK,indeks tulis bergeser satu | FAIL t=36 inisialisasi port1 sesudah tepi: we=1 wa=1 wd=a4a40101 ra1=1 ra2=1 dapat=xxxxxxxx harap=a4a40101
+RTL5-004,mutan M5 FAIL,OK,semantik tabrakan salah: write-through sebelum tepi | FAIL t=31 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca a4a40101
+RTL5-004,mutan M6 FAIL,OK,alamat tak dikenal disamarkan menjadi nol | FAIL t=10751 alamat baca x disamarkan menjadi 00000000
+RTL5-004,mutan M7 FAIL,OK,baca port 1 menjadi sinkron | FAIL t=11 belum-ditulis port1 sebelum tepi: register belum ditulis tetapi terbaca 00000000
+RTL5-004,injeksi ditolak,OK,FAIL t=1015 kendali tidak dikenal: we=x wa=10111 ra1=00111 ra2=11100
+RTL5-004,PASS setelah repair,OK,"PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan"
+RTL5-005,vektor,OK,
+RTL5-005,PASS awal,OK,"PASS RTL5-005: 1396 pemeriksaan, 0 kegagalan"
+RTL5-005,lint,OK,
+RTL5-005,sintesis,OK,
+RTL5-005,mutan M1 FAIL,OK,defect register file: port 2 memakai raddr1_i | FAIL t=81 aritmetika operand: rs1=x1 rs2=x2 dapat a=00000005 b=00000005 harap a=00000005 b=00000003
+RTL5-005,gelombang,OK,evidence/chapter05/RTL5-005_M1_gelombang.svg
+RTL5-005,mutan M2 FAIL,OK,operand ALU tertukar | FAIL t=441 aritmetika hasil: op=1 a=00000005 b=00000003 dapat=fffffffe zncvi=01000 harap=00000002 00100
+RTL5-005,mutan M3 FAIL,OK,"defect ALU: SLT unsigned, terlihat lewat integrasi | FAIL t=2971 banding hasil: op=8 a=00000005 b=ffffffff dapat=00000001 zncvi=00000 harap=00000000 10000"
+RTL5-005,PASS setelah repair,OK,"PASS RTL5-005: 1396 pemeriksaan, 0 kegagalan"

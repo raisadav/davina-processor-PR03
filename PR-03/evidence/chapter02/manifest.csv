@@ -1,0 +1,45 @@
+latihan,pemeriksaan,hasil,rincian
+LIB02,PASS awal,OK,"PASS LIB02: 1018 pemeriksaan, 0 kegagalan"
+LIB02,lint,OK,
+LIB02,sintesis,OK,
+LIB02,mutan M1 FAIL,OK,dua masukan mux tertukar | FAIL t=9 mux sel=0 dapat=00000001 harap=00000000
+LIB02,mutan M2 FAIL,OK,default dihapus sehingga muncul latch | FAIL t=1 decoder index=0 dapat=xxx1 harap=0001
+LIB02,mutan M2 ditolak Yosys,OK,-- Running command `read_verilog -sv CH02/rtl/edurv32_mux2_32.sv build/CH02/LIB02/M2/edurv32_decoder.sv CH02/rtl/edurv32_compare_u32.sv CH02/rtl/edurv32_lib2_top.sv; hierarchy -check -top edurv32_lib2_top; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_lib2_top; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/LIB02/M2.stat stat' --
+LIB02,mutan M3 FAIL,OK,keluaran decoder 1 dan 2 tertukar | FAIL t=3 decoder index=1 dapat=0100 harap=0010
+LIB02,mutan M4 FAIL,OK,umpan balik kombinasional pada mux | FAIL t=9 mux sel=0 dapat=xxxxxxxx harap=00000000
+LIB02,mutan M4 ditolak Yosys,OK,Warning: found logic loop in module edurv32_mux2_32:
+LIB02,PASS setelah repair,OK,"PASS LIB02: 1018 pemeriksaan, 0 kegagalan"
+RTL02-001,PASS awal,OK,"PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan"
+RTL02-001,lint,OK,
+RTL02-001,sintesis,OK,
+RTL02-001,elaborasi ditolak -DSUMBER=1,OK,
+RTL02-001,elaborasi ditolak -DSUMBER=17,OK,
+RTL02-001,mutan M1 FAIL,OK,kode tak terpakai memilih sumber 0 tanpa error | FAIL t=4 SOURCES=3 sel=3 (kode tak terpakai) dapat=a0/0 harap=00/1
+RTL02-001,mutan M2 FAIL,OK,selektor menunjuk cabang yang salah | FAIL t=1 SOURCES=2 sel=0 dapat=a1/0 harap=a0/0
+RTL02-001,PASS setelah repair,OK,"PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan"
+RTL02-002,PASS awal,OK,"PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan"
+RTL02-002,lint,OK,
+RTL02-002,sintesis,OK,
+RTL02-002,mutan M1 FAIL,OK,indeks 31 dialiaskan ke 30 | FAIL t=63 index=31 bit=30 onehot=40000000
+RTL02-002,mutan M2 FAIL,OK,enable diabaikan | FAIL t=2 nonaktif index=0 onehot=00000001
+RTL02-002,PASS setelah repair,OK,"PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan"
+RTL02-003,PASS awal,OK,"PASS RTL02-003: 256 pemeriksaan, 0 kegagalan"
+RTL02-003,lint,OK,
+RTL02-003,sintesis,OK,
+RTL02-003,mutan M1 FAIL,OK,prioritas dibalik (bit rendah menang) | FAIL t=4 request=00000011 dapat=0/1 harap=1/1
+RTL02-003,PASS setelah repair,OK,"PASS RTL02-003: 256 pemeriksaan, 0 kegagalan"
+RTL02-004,PASS awal,OK,"PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan"
+RTL02-004,lint,OK,
+RTL02-004,sintesis,OK,
+RTL02-004,mutan M1 FAIL,OK,signed less-than memakai perbandingan unsigned | FAIL t=4 a=00000000 b=80000000 eq/ltu/lt dapat=011 harap=010
+RTL02-004,mutan M2 FAIL,OK,equality mengabaikan bit 31 | FAIL t=4 a=00000000 b=80000000 eq/ltu/lt dapat=110 harap=010
+RTL02-004,PASS setelah repair,OK,"PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan"
+MP02-ROUTER,vektor,OK,
+MP02-ROUTER,PASS awal,OK,"PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan"
+MP02-ROUTER,lint,OK,
+MP02-ROUTER,sintesis,OK,
+MP02-ROUTER,mutan M1 FAIL,OK,field rs1 dan rs2 tertukar | FAIL t=1 rs1=2 rs2=3 rd=1 sel=00 dapat=3/00000008/0 harap=2/00000004/0
+MP02-ROUTER,gelombang,OK,evidence/chapter02/MP02-ROUTER_M1_gelombang.svg
+MP02-ROUTER,mutan M2 FAIL,OK,alias decoder 31 ke 30 | FAIL t=67 rs1=10 rs2=21 rd=31 sel=10 dapat=31/40000000/0 harap=31/80000000/0
+MP02-ROUTER,mutan M3 FAIL,OK,selektor ilegal lolos tanpa tanda | FAIL t=4 rs1=2 rs2=3 rd=1 sel=11 dapat=2/00000004/0 harap=0/00000000/1
+MP02-ROUTER,PASS setelah repair,OK,"PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan"

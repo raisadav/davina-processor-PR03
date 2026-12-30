@@ -1,0 +1,299 @@
+$date
+	Tue Dec 29 19:23:56 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_rf_alu_slice $end
+$var wire 1 ! zero_o $end
+$var wire 32 " rs2_data_o [31:0] $end
+$var wire 32 # rs1_data_o [31:0] $end
+$var wire 32 $ result_o [31:0] $end
+$var wire 1 % overflow_o $end
+$var wire 1 & negative_o $end
+$var wire 1 ' illegal_o $end
+$var wire 1 ( carry_o $end
+$var reg 1 ) clk_i $end
+$var reg 32 * ha [31:0] $end
+$var reg 32 + hb [31:0] $end
+$var reg 32 , hr [31:0] $end
+$var reg 5 - hs [4:0] $end
+$var reg 4 . op [3:0] $end
+$var reg 4 / operation_i [3:0] $end
+$var reg 5 0 r1 [4:0] $end
+$var reg 5 1 r2 [4:0] $end
+$var reg 5 2 rf_waddr_i [4:0] $end
+$var reg 32 3 rf_wdata_i [31:0] $end
+$var reg 1 4 rf_we_i $end
+$var reg 32 5 rng [31:0] $end
+$var reg 5 6 rs1_addr_i [4:0] $end
+$var reg 5 7 rs2_addr_i [4:0] $end
+$var reg 5 8 wa [4:0] $end
+$var reg 32 9 wd [31:0] $end
+$var reg 1 : we $end
+$var integer 32 ; fd [31:0] $end
+$var reg 32 < n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 ) clk_i $end
+$var wire 4 = operation_i [3:0] $end
+$var wire 5 > rf_waddr_i [4:0] $end
+$var wire 32 ? rf_wdata_i [31:0] $end
+$var wire 1 4 rf_we_i $end
+$var wire 5 @ rs1_addr_i [4:0] $end
+$var wire 5 A rs2_addr_i [4:0] $end
+$var wire 1 ! zero_o $end
+$var wire 32 B rs2_data_o [31:0] $end
+$var wire 32 C rs1_data_o [31:0] $end
+$var wire 32 D result_o [31:0] $end
+$var wire 1 % overflow_o $end
+$var wire 1 & negative_o $end
+$var wire 1 ' illegal_o $end
+$var wire 1 ( carry_o $end
+$scope module u_alu $end
+$var wire 4 E operation_i [3:0] $end
+$var wire 1 ! zero_o $end
+$var wire 1 & negative_o $end
+$var wire 32 F b_i [31:0] $end
+$var wire 32 G a_i [31:0] $end
+$var parameter 4 H ALU_ADD $end
+$var parameter 4 I ALU_AND $end
+$var parameter 4 J ALU_OR $end
+$var parameter 4 K ALU_SLL $end
+$var parameter 4 L ALU_SLT $end
+$var parameter 4 M ALU_SLTU $end
+$var parameter 4 N ALU_SRA $end
+$var parameter 4 O ALU_SRL $end
+$var parameter 4 P ALU_SUB $end
+$var parameter 4 Q ALU_XOR $end
+$var reg 1 R add_overflow $end
+$var reg 33 S arithmetic [32:0] $end
+$var reg 32 T b_effective [31:0] $end
+$var reg 1 ( carry_o $end
+$var reg 1 ' illegal_o $end
+$var reg 1 % overflow_o $end
+$var reg 32 U result_o [31:0] $end
+$var reg 1 V sub_overflow $end
+$var reg 1 W subtract $end
+$upscope $end
+$scope module u_rf $end
+$var wire 1 ) clk_i $end
+$var wire 5 X raddr1_i [4:0] $end
+$var wire 5 Y raddr2_i [4:0] $end
+$var wire 5 Z waddr_i [4:0] $end
+$var wire 32 [ wdata_i [31:0] $end
+$var wire 1 4 we_i $end
+$var reg 32 \ rdata1_o [31:0] $end
+$var reg 32 ] rdata2_o [31:0] $end
+$upscope $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 Q
+b1 P
+b110 O
+b111 N
+b1001 M
+b1000 L
+b101 K
+b11 J
+b10 I
+b0 H
+$end
+#0
+$dumpvars
+b0 ]
+b0 \
+b0 [
+b0 Z
+b0 Y
+b0 X
+0W
+0V
+b0 U
+b0 T
+b0 S
+0R
+b0 G
+b0 F
+b0 E
+b0 D
+b0 C
+b0 B
+b0 A
+b0 @
+b0 ?
+b0 >
+b0 =
+b0 <
+b10000000000000000000000000000011 ;
+1:
+b101 9
+b1 8
+b0 7
+b0 6
+b1010110000001 5
+04
+b0 3
+b0 2
+b0 1
+b0 0
+b0 /
+b0 .
+b10000 -
+b0 ,
+b0 +
+b0 *
+0)
+0(
+0'
+0&
+0%
+b0 $
+b0 #
+b0 "
+1!
+$end
+#5
+1)
+#10
+b101 3
+b101 ?
+b101 [
+b1 2
+b1 >
+b1 Z
+14
+0)
+#11
+b11 9
+b10 8
+#15
+1)
+#20
+b11 3
+b11 ?
+b11 [
+b10 2
+b10 >
+b10 Z
+0)
+#21
+b11111111111111111111111111111111 9
+b11 8
+#25
+1)
+#30
+b11111111111111111111111111111111 3
+b11111111111111111111111111111111 ?
+b11111111111111111111111111111111 [
+b11 2
+b11 >
+b11 Z
+0)
+#31
+b10000000000000000000000000000000 9
+b100 8
+#35
+1)
+#40
+b10000000000000000000000000000000 3
+b10000000000000000000000000000000 ?
+b10000000000000000000000000000000 [
+b100 2
+b100 >
+b100 Z
+0)
+#41
+b100000 9
+b1010 8
+#45
+1)
+#50
+b100000 3
+b100000 ?
+b100000 [
+b1010 2
+b1010 >
+b1010 Z
+0)
+#51
+b100 9
+b1011 8
+#55
+1)
+#60
+b100 3
+b100 ?
+b100 [
+b1011 2
+b1011 >
+b1011 Z
+0)
+#61
+b0 -
+b1010 ,
+b101 +
+b101 *
+b1 1
+b1 0
+b0 9
+b0 8
+0:
+#65
+1)
+#70
+0!
+b1010 $
+b1010 D
+b1010 U
+b1010 S
+b101 T
+b101 "
+b101 B
+b101 F
+b101 ]
+b101 #
+b101 C
+b101 G
+b101 \
+b1 7
+b1 A
+b1 Y
+b1 6
+b1 @
+b1 X
+b0 3
+b0 ?
+b0 [
+b0 2
+b0 >
+b0 Z
+04
+0)
+#71
+b1000 ,
+b11 +
+b10 1
+b1 <
+#75
+1)
+#80
+b10 7
+b10 A
+b10 Y
+0)
+#81
+b10 <

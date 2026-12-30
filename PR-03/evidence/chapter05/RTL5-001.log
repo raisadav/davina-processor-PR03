@@ -1,0 +1,96 @@
+LATIHAN  : RTL5-001 - Bank satu tulis satu baca
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 501
+SHA256   : c2ab9b677be3564a768ee77a0e66b2f7ab718583a06978d37b7ffe89367ceb3b  CH05/rtl/edurv32_rf_1w1r.sv
+SHA256   : 840e8313d87f9c762c58d00a0fe3437921adf0bb43a5024c9745bf23891eb9dc  CH05/assertions/rf_kendali_dikenal.sv
+SHA256   : 06b3b2086ecc222565495d25580d99c09d4c7a7c6a44520810dc22577b80f85c  CH05/tb/rf_penguji.sv
+SHA256   : 2dd6ce187401cf7ab77b84f3785e10ae9675c9e16a93f0997dcd398a7943ca8f  CH05/tb/tb_rf_1w1r.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> we_i diabaikan | FAIL t=21 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca 00000000
+  [OK   ] gelombang -> evidence/chapter05/RTL5-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> tulis pada tepi turun | FAIL t=21 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca a5a50000
+  [OK   ] PASS setelah repair -> PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH05/model/regfile_model.py satu evidence/chapter05/RTL5-001_vektor.txt 501 1000
+1074 siklus -> evidence/chapter05/RTL5-001_vektor.txt (seed 501): belum-ditulis=1, inisialisasi=32, baca-semua=32, dua-port=2, alamat-sama=1, tulis-x0=1, x0-sesudah-tulis=1, tulis=1, we-mati=1, tabrakan=2, acak=1000
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_rf_1w1r -o build/CH05/RTL5-001/bersih.vvp CH05/rtl/edurv32_rf_1w1r.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_rf_1w1r.sv
+$ vvp -n build/CH05/RTL5-001/bersih.vvp +seed=501 +vec=evidence/chapter05/RTL5-001_vektor.txt
+CAKUPAN ra1 x0/rendah/tinggi=44/504/526 ra2=44/504/526 wa=81/495/498 we 1/0=645/429
+CAKUPAN tabrakan p1/p2=160/160 alamat sama=1074 tulis x0=24 tahan terlihat=100; ditulis=ffffffff dibaca1=ffffffff dibaca2=ffffffff
+PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10750 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_rf_1w1r CH05/rtl/edurv32_rf_1w1r.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH05/rtl/edurv32_rf_1w1r.sv; hierarchy -check -top edurv32_rf_1w1r; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_rf_1w1r; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH05/RTL5-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_rf_1w1r ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1760 wires
+     2822 wire bits
+       38 public wires
+     1100 public wire bits
+        6 ports
+       76 port bits
+     2778 cells
+      131   $_ANDNOT_
+      241   $_AND_
+     1024   $_DFFE_PP_
+      640   $_MUX_
+      352   $_NAND_
+      193   $_NOR_
+        5   $_NOT_
+      160   $_ORNOT_
+       32   $_OR_
+
+== MUTAN M1: we_i diabaikan ==
+berkas  : edurv32_rf_1w1r.sv
+semula  : if (we_i) regs_q
+menjadi : regs_q
+$ iverilog -g2012 -Wall -Itools -s tb_rf_1w1r -o build/CH05/RTL5-001/M1.vvp build/CH05/RTL5-001/M1/edurv32_rf_1w1r.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_rf_1w1r.sv
+$ vvp -n build/CH05/RTL5-001/M1.vvp +seed=501 +vec=evidence/chapter05/RTL5-001_vektor.txt +vcd=build/CH05/RTL5-001/M1.vcd
+FAIL t=21 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca 00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 21  Scope: tb_rf_1w1r.uji.gagal
+[kode keluar 1]
+gelombang: evidence/chapter05/RTL5-001_M1_gelombang.svg
+
+== MUTAN M2: tulis pada tepi turun ==
+berkas  : edurv32_rf_1w1r.sv
+semula  : @(posedge clk_i)
+menjadi : @(negedge clk_i)
+$ iverilog -g2012 -Wall -Itools -s tb_rf_1w1r -o build/CH05/RTL5-001/M2.vvp build/CH05/RTL5-001/M2/edurv32_rf_1w1r.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_rf_1w1r.sv
+$ vvp -n build/CH05/RTL5-001/M2.vvp +seed=501 +vec=evidence/chapter05/RTL5-001_vektor.txt
+FAIL t=21 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca a5a50000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 21  Scope: tb_rf_1w1r.uji.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_rf_1w1r -o build/CH05/RTL5-001/repair.vvp CH05/rtl/edurv32_rf_1w1r.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_rf_1w1r.sv
+$ vvp -n build/CH05/RTL5-001/repair.vvp +seed=501 +vec=evidence/chapter05/RTL5-001_vektor.txt
+CAKUPAN ra1 x0/rendah/tinggi=44/504/526 ra2=44/504/526 wa=81/495/498 we 1/0=645/429
+CAKUPAN tabrakan p1/p2=160/160 alamat sama=1074 tulis x0=24 tahan terlihat=100; ditulis=ffffffff dibaca1=ffffffff dibaca2=ffffffff
+PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10750 (1s)
+[kode keluar 0]

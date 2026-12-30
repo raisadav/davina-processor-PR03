@@ -1,0 +1,50 @@
+$date
+	Tue Dec 29 19:23:41 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_dff $end
+$var wire 1 ! q_o $end
+$var reg 1 " clk_i $end
+$var reg 1 # d_i $end
+$var reg 1 $ harap $end
+$var reg 32 % rng [31:0] $end
+$var reg 32 & n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 " clk_i $end
+$var wire 1 # d_i $end
+$var reg 1 ! q_o $end
+$upscope $end
+$scope task cek $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 &
+b100101101 %
+x$
+0#
+0"
+x!
+$end
+#5
+0$
+1"
+#6
+b1 &

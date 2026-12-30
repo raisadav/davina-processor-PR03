@@ -1,0 +1,3 @@
+kata,rd,rs1,rs2,operasi,kode ALU,a,b,hasil
+00C283B3,7,5,12,ADD,0,7,11,00000012
+40C283B3,7,5,12,SUB,1,7,11,FFFFFFFC

@@ -1,0 +1,83 @@
+LATIHAN  : RTL02-004 - Comparator signed dan unsigned
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 204
+SHA256   : 3ebd77f7f11006acadae900198c9552604ed4bf88263119f593fa26e2266ddb5  CH02/rtl/edurv32_compare32.sv
+SHA256   : 06730f82139468178373791d7f33bf625614e5aa3104c741faa910b50b351556  CH02/tb/tb_compare32.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> signed less-than memakai perbandingan unsigned | FAIL t=4 a=00000000 b=80000000 eq/ltu/lt dapat=011 harap=010
+  [OK   ] mutan M2 FAIL -> equality mengabaikan bit 31 | FAIL t=4 a=00000000 b=80000000 eq/ltu/lt dapat=110 harap=010
+  [OK   ] PASS setelah repair -> PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_compare32 -o build/CH02/RTL02-004/bersih.vvp CH02/rtl/edurv32_compare32.sv CH02/tb/tb_compare32.sv
+$ vvp -n build/CH02/RTL02-004/bersih.vvp +seed=204
+INFO: 12 dari 25 pasangan wajib memberi hasil signed dan unsigned yang berbeda
+PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1025 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_compare32 CH02/rtl/edurv32_compare32.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_compare32.sv; hierarchy -check -top edurv32_compare32; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_compare32; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/RTL02-004/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_compare32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      176 wires
+      238 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+      174 cells
+        6   $_ANDNOT_
+       44   $_AND_
+       53   $_NAND_
+        8   $_NOR_
+       57   $_ORNOT_
+        1   $_OR_
+        5   $_XNOR_
+
+== MUTAN M1: signed less-than memakai perbandingan unsigned ==
+berkas  : edurv32_compare32.sv
+semula  : ($signed(a_i) < $signed(b_i))
+menjadi : (a_i < b_i)
+$ iverilog -g2012 -Wall -Itools -s tb_compare32 -o build/CH02/RTL02-004/M1.vvp build/CH02/RTL02-004/M1/edurv32_compare32.sv CH02/tb/tb_compare32.sv
+$ vvp -n build/CH02/RTL02-004/M1.vvp +seed=204
+FAIL t=4 a=00000000 b=80000000 eq/ltu/lt dapat=011 harap=010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_compare32.gagal
+[kode keluar 1]
+
+== MUTAN M2: equality mengabaikan bit 31 ==
+berkas  : edurv32_compare32.sv
+semula  : (a_i == b_i)
+menjadi : (a_i[30:0] == b_i[30:0])
+$ iverilog -g2012 -Wall -Itools -s tb_compare32 -o build/CH02/RTL02-004/M2.vvp build/CH02/RTL02-004/M2/edurv32_compare32.sv CH02/tb/tb_compare32.sv
+$ vvp -n build/CH02/RTL02-004/M2.vvp +seed=204
+FAIL t=4 a=00000000 b=80000000 eq/ltu/lt dapat=110 harap=010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_compare32.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_compare32 -o build/CH02/RTL02-004/repair.vvp CH02/rtl/edurv32_compare32.sv CH02/tb/tb_compare32.sv
+$ vvp -n build/CH02/RTL02-004/repair.vvp +seed=204
+INFO: 12 dari 25 pasangan wajib memberi hasil signed dan unsigned yang berbeda
+PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1025 (1s)
+[kode keluar 0]

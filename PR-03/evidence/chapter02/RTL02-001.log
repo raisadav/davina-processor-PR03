@@ -1,0 +1,104 @@
+LATIHAN  : RTL02-001 - Multiplexer berparameter dan kebijakan kode tak terpakai
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 201
+SHA256   : 1d3efcd83bc891cb4444b6f49ff6a0370b1a40d65a9426656d6a354bd39bccc3  CH02/rtl/edurv32_mux_n.sv
+SHA256   : ec0762ef47d373586a17badd3802988f59b80b6a84c162c504287832e5cbd19c  CH02/tb/tb_mux_n.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] elaborasi ditolak -DSUMBER=1
+  [OK   ] elaborasi ditolak -DSUMBER=17
+  [OK   ] mutan M1 FAIL -> kode tak terpakai memilih sumber 0 tanpa error | FAIL t=4 SOURCES=3 sel=3 (kode tak terpakai) dapat=a0/0 harap=00/1
+  [OK   ] mutan M2 FAIL -> selektor menunjuk cabang yang salah | FAIL t=1 SOURCES=2 sel=0 dapat=a1/0 harap=a0/0
+  [OK   ] PASS setelah repair -> PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mux_n -o build/CH02/RTL02-001/bersih.vvp CH02/rtl/edurv32_mux_n.sv CH02/tb/tb_mux_n.sv
+$ vvp -n build/CH02/RTL02-001/bersih.vvp +seed=201
+PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 320 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mux_n CH02/rtl/edurv32_mux_n.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_mux_n.sv; hierarchy -check -top edurv32_mux_n; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mux_n; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/RTL02-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mux_n ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      200 wires
+      359 wire bits
+        4 public wires
+      163 public wire bits
+        4 ports
+      163 port bits
+      228 cells
+        2   $_ANDNOT_
+       65   $_AND_
+      160   $_NAND_
+        1   $_NOR_
+
+== KONFIGURASI TERLARANG, elaborasi harus ditolak ==
+$ iverilog -g2012 -DSUMBER=1 -s tb_mux_n_tolak -o build/CH02/RTL02-001/tolak.vvp CH02/rtl/edurv32_mux_n.sv CH02/tb/tb_mux_n_tolak.sv
+FATAL: CH02/rtl/edurv32_mux_n.sv:16: edurv32_mux_n: SOURCES harus 2..16 dan WIDTH minimal 1
+       During elaboration  Scope: g_tolak
+CH02/rtl/edurv32_mux_n.sv:23: error: Cast size expression must be constant and greater than zero.
+CH02/rtl/edurv32_mux_n.sv:23: error: Unable to elaborate condition expression.
+CH02/rtl/edurv32_mux_n.sv:19: warning: always_comb process has no sensitivities.
+3 error(s) during elaboration.
+[kode keluar 3]
+
+== KONFIGURASI TERLARANG, elaborasi harus ditolak ==
+$ iverilog -g2012 -DSUMBER=17 -s tb_mux_n_tolak -o build/CH02/RTL02-001/tolak.vvp CH02/rtl/edurv32_mux_n.sv CH02/tb/tb_mux_n_tolak.sv
+FATAL: CH02/rtl/edurv32_mux_n.sv:16: edurv32_mux_n: SOURCES harus 2..16 dan WIDTH minimal 1
+       During elaboration  Scope: g_tolak
+1 error(s) during elaboration.
+[kode keluar 1]
+
+== MUTAN M1: kode tak terpakai memilih sumber 0 tanpa error ==
+berkas  : edurv32_mux_n.sv
+semula  : y_o     = '0;
+    error_o = 1'b1;
+menjadi : y_o     = data_i[0 +: WIDTH];
+    error_o = 1'b0;
+$ iverilog -g2012 -Wall -Itools -s tb_mux_n -o build/CH02/RTL02-001/M1.vvp build/CH02/RTL02-001/M1/edurv32_mux_n.sv CH02/tb/tb_mux_n.sv
+build/CH02/RTL02-001/M1/edurv32_mux_n.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data_i[15:0]').
+build/CH02/RTL02-001/M1/edurv32_mux_n.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data_i[23:0]').
+build/CH02/RTL02-001/M1/edurv32_mux_n.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data_i[31:0]').
+build/CH02/RTL02-001/M1/edurv32_mux_n.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data_i[39:0]').
+build/CH02/RTL02-001/M1/edurv32_mux_n.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'data_i[127:0]').
+$ vvp -n build/CH02/RTL02-001/M1.vvp +seed=201
+FAIL t=4 SOURCES=3 sel=3 (kode tak terpakai) dapat=a0/0 harap=00/1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_mux_n.gagal
+[kode keluar 1]
+
+== MUTAN M2: selektor menunjuk cabang yang salah ==
+berkas  : edurv32_mux_n.sv
+semula  : = data_i[k*WIDTH +: WIDTH]
+menjadi : = data_i[(SOURCES-1-k)*WIDTH +: WIDTH]
+$ iverilog -g2012 -Wall -Itools -s tb_mux_n -o build/CH02/RTL02-001/M2.vvp build/CH02/RTL02-001/M2/edurv32_mux_n.sv CH02/tb/tb_mux_n.sv
+$ vvp -n build/CH02/RTL02-001/M2.vvp +seed=201
+FAIL t=1 SOURCES=2 sel=0 dapat=a1/0 harap=a0/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_mux_n.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mux_n -o build/CH02/RTL02-001/repair.vvp CH02/rtl/edurv32_mux_n.sv CH02/tb/tb_mux_n.sv
+$ vvp -n build/CH02/RTL02-001/repair.vvp +seed=201
+PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 320 (1s)
+[kode keluar 0]

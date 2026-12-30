@@ -1,0 +1,8 @@
+struktur,kategori,pemilik / alasan
+PC,arsitektural,terlihat program lewat alamat dan auipc/jal
+register file,arsitektural,x1..x31 harus bertahan antar instruksi; x0 bukan penyimpanan
+CSR,arsitektural,didefinisikan ISA privileged; belum ada di Hari 1
+pipeline register,mikroarsitektural,boleh tidak ada tanpa mengubah hasil program
+FSM permintaan memori,antarmuka,mengingat transaksi yang belum selesai di bus
+interrupt pending,belum ditentukan,arsitektural bila tampil di mip; pemilik ditetapkan di bab interrupt
+keluaran decoder kombinasional,bukan state,"dihitung ulang dari instruksi, tidak perlu bertahan"

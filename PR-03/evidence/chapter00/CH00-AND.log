@@ -1,0 +1,65 @@
+LATIHAN  : CH00-AND - Gerbang AND, bukti PASS-FAIL-PASS pertama
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 79456fe4532ca86e3341aa64c5c21c52095c184b8f6d4940c16820622cb99239  CH00/rtl/and_gate.sv
+SHA256   : b647df91a38487a352057439f4b7c09e2714db0859981afe732745248b7a1de1  CH00/tb/and_gate_tb.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS CH00-AND: 4 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> AND diganti OR | FAIL t=2 a=0 b=1 y=1 expected=0
+  [OK   ] gelombang -> evidence/chapter00/CH00-AND_M1_gelombang.svg
+  [OK   ] PASS setelah repair -> PASS CH00-AND: 4 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s and_gate_tb -o build/CH00/CH00-AND/bersih.vvp CH00/rtl/and_gate.sv CH00/tb/and_gate_tb.sv
+$ vvp -n build/CH00/CH00-AND/bersih.vvp
+PASS CH00-AND: 4 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 4 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module and_gate CH00/rtl/and_gate.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH00/rtl/and_gate.sv; hierarchy -check -top and_gate; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top and_gate; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH00/CH00-AND/sintesis.stat stat'
+7. Printing statistics.
+
+=== and_gate ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+        3 wire bits
+        3 public wires
+        3 public wire bits
+        3 ports
+        3 port bits
+        1 cells
+        1   $_AND_
+
+== MUTAN M1: AND diganti OR ==
+berkas  : and_gate.sv
+semula  : a_i & b_i
+menjadi : a_i | b_i
+$ iverilog -g2012 -Wall -Itools -s and_gate_tb -o build/CH00/CH00-AND/M1.vvp build/CH00/CH00-AND/M1/and_gate.sv CH00/tb/and_gate_tb.sv
+$ vvp -n build/CH00/CH00-AND/M1.vvp   +vcd=build/CH00/CH00-AND/M1.vcd
+FAIL t=2 a=0 b=1 y=1 expected=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 2  Scope: and_gate_tb.gagal
+[kode keluar 1]
+gelombang: evidence/chapter00/CH00-AND_M1_gelombang.svg
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s and_gate_tb -o build/CH00/CH00-AND/repair.vvp CH00/rtl/and_gate.sv CH00/tb/and_gate_tb.sv
+$ vvp -n build/CH00/CH00-AND/repair.vvp
+PASS CH00-AND: 4 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 4 (1s)
+[kode keluar 0]

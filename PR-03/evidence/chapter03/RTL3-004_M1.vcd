@@ -1,0 +1,77 @@
+$date
+	Tue Dec 29 19:23:43 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_updown $end
+$var wire 4 ! count_o [3:0] $end
+$var reg 1 " clk_i $end
+$var reg 1 # enable_i $end
+$var reg 1 $ reset_i $end
+$var reg 32 % rng [31:0] $end
+$var reg 1 & up_i $end
+$var integer 32 ' harap [31:0] $end
+$var reg 32 ( n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 " clk_i $end
+$var wire 1 # enable_i $end
+$var wire 1 $ reset_i $end
+$var wire 1 & up_i $end
+$var wire 4 ) langkah [3:0] $end
+$var parameter 32 * WIDTH $end
+$var reg 4 + count_o [3:0] $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$scope task siklus $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100 *
+$end
+#0
+$dumpvars
+bx +
+b1 )
+b0 (
+b0 '
+1&
+b100110000 %
+1$
+0#
+0"
+bx !
+$end
+#5
+b0 !
+b0 +
+1"
+#10
+0"
+#15
+1"
+#16
+b1 (
+#20
+b1111 )
+0&
+1#
+0$
+0"
+#25
+b1111 '
+1"
+#26
+b10 (

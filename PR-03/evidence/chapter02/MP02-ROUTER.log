@@ -1,0 +1,154 @@
+LATIHAN  : MP02-ROUTER - Mini-project Instruction Field Router
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 2702
+SHA256   : ce86096f1351702661aac414b7a15bbd7472163f59f0464c62cb1770b8e3e4b9  CH02/rtl/edurv32_decoder.sv
+SHA256   : e313952e0209e407456906921cdc96e4fe913481c8e275b36c4f8738acd4e038  CH02/rtl/edurv32_field_router.sv
+SHA256   : 225b73bc70d959cab3f873a3b160a4517fa9266899c3e28e79786d0a5e1a96bb  CH02/tb/tb_field_router.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> field rs1 dan rs2 tertukar | FAIL t=1 rs1=2 rs2=3 rd=1 sel=00 dapat=3/00000008/0 harap=2/00000004/0
+  [OK   ] gelombang -> evidence/chapter02/MP02-ROUTER_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> alias decoder 31 ke 30 | FAIL t=67 rs1=10 rs2=21 rd=31 sel=10 dapat=31/40000000/0 harap=31/80000000/0
+  [OK   ] mutan M3 FAIL -> selektor ilegal lolos tanpa tanda | FAIL t=4 rs1=2 rs2=3 rd=1 sel=11 dapat=2/00000004/0 harap=0/00000000/1
+  [OK   ] PASS setelah repair -> PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH02/model/combinational.py evidence/chapter02/MP02_vektor.txt 2702
+552 vektor -> evidence/chapter02/MP02_vektor.txt (seed 2702)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_field_router -o build/CH02/MP02-ROUTER/bersih.vvp CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv CH02/tb/tb_field_router.sv
+CH02/rtl/edurv32_field_router.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH02/MP02-ROUTER/bersih.vvp +seed=2702 +vec=evidence/chapter02/MP02_vektor.txt
+PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 552 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_field_router CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv; hierarchy -check -top edurv32_field_router; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_field_router; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/MP02-ROUTER/sintesis.stat stat'
+8. Printing statistics.
+
+=== edurv32_field_router ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       31 wires
+       79 wire bits
+        7 public wires
+       55 public wire bits
+        7 ports
+       55 port bits
+       30 cells
+        2   $_ANDNOT_
+        6   $_AND_
+       20   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1 submodules
+        1   $paramod\edurv32_decoder\N=s32'00000000000000000000000000000101
+
+=== $paramod\edurv32_decoder\N=s32'00000000000000000000000000000101 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+       72 wire bits
+        3 public wires
+       38 public wire bits
+        3 ports
+       38 port bits
+       66 cells
+       15   $_ANDNOT_
+       46   $_AND_
+        2   $_NOR_
+        1   $_ORNOT_
+        2   $_XNOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       96 edurv32_field_router
+       66 $paramod\edurv32_decoder\N=s32'00000000000000000000000000000101
+
+        +----------Count including submodules.
+        | 
+       68 wires
+      151 wire bits
+       10 public wires
+       93 public wire bits
+       10 ports
+       93 port bits
+        - memories
+        - memory bits
+        - processes
+       96 cells
+       17   $_ANDNOT_
+       52   $_AND_
+       20   $_NAND_
+        3   $_NOR_
+        1   $_NOT_
+        1   $_ORNOT_
+        2   $_XNOR_
+        1 submodules
+        1   $paramod\edurv32_decoder\N=s32'00000000000000000000000000000101
+
+== MUTAN M1: field rs1 dan rs2 tertukar ==
+berkas  : edurv32_field_router.sv
+semula  : 2'b00:   field_o = rs1_i;
+      2'b01:   field_o = rs2_i;
+menjadi : 2'b00:   field_o = rs2_i;
+      2'b01:   field_o = rs1_i;
+$ iverilog -g2012 -Wall -Itools -s tb_field_router -o build/CH02/MP02-ROUTER/M1.vvp CH02/rtl/edurv32_decoder.sv build/CH02/MP02-ROUTER/M1/edurv32_field_router.sv CH02/tb/tb_field_router.sv
+build/CH02/MP02-ROUTER/M1/edurv32_field_router.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH02/MP02-ROUTER/M1.vvp +seed=2702 +vec=evidence/chapter02/MP02_vektor.txt +vcd=build/CH02/MP02-ROUTER/M1.vcd
+FAIL t=1 rs1=2 rs2=3 rd=1 sel=00 dapat=3/00000008/0 harap=2/00000004/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_field_router.gagal
+[kode keluar 1]
+gelombang: evidence/chapter02/MP02-ROUTER_M1_gelombang.svg
+
+== MUTAN M2: alias decoder 31 ke 30 ==
+berkas  : edurv32_decoder.sv
+semula  : onehot_o[index_i]
+menjadi : onehot_o[(index_i == N'(31)) ? N'(30) : index_i]
+$ iverilog -g2012 -Wall -Itools -s tb_field_router -o build/CH02/MP02-ROUTER/M2.vvp build/CH02/MP02-ROUTER/M2/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv CH02/tb/tb_field_router.sv
+CH02/rtl/edurv32_field_router.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH02/MP02-ROUTER/M2.vvp +seed=2702 +vec=evidence/chapter02/MP02_vektor.txt
+FAIL t=67 rs1=10 rs2=21 rd=31 sel=10 dapat=31/40000000/0 harap=31/80000000/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 67  Scope: tb_field_router.gagal
+[kode keluar 1]
+
+== MUTAN M3: selektor ilegal lolos tanpa tanda ==
+berkas  : edurv32_field_router.sv
+semula  : default: illegal_o = 1'b1;
+menjadi : default: field_o = rs1_i;
+$ iverilog -g2012 -Wall -Itools -s tb_field_router -o build/CH02/MP02-ROUTER/M3.vvp CH02/rtl/edurv32_decoder.sv build/CH02/MP02-ROUTER/M3/edurv32_field_router.sv CH02/tb/tb_field_router.sv
+build/CH02/MP02-ROUTER/M3/edurv32_field_router.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH02/MP02-ROUTER/M3.vvp +seed=2702 +vec=evidence/chapter02/MP02_vektor.txt
+FAIL t=4 rs1=2 rs2=3 rd=1 sel=11 dapat=2/00000004/0 harap=0/00000000/1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_field_router.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_field_router -o build/CH02/MP02-ROUTER/repair.vvp CH02/rtl/edurv32_decoder.sv CH02/rtl/edurv32_field_router.sv CH02/tb/tb_field_router.sv
+CH02/rtl/edurv32_field_router.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH02/MP02-ROUTER/repair.vvp +seed=2702 +vec=evidence/chapter02/MP02_vektor.txt
+PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 552 (1s)
+[kode keluar 0]

@@ -1,0 +1,96 @@
+LATIHAN  : RTL3-004 - Pencacah naik/turun
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 304
+SHA256   : e0dcd32764f601ed0caf437f68127434de858eaef33567591219bfaa66b83d6b  CH03/rtl/edurv32_updown.sv
+SHA256   : bb099f66afd685ce36eb643e5b6f0905a35685285b1e4e5e2ab2d00f953367fe  CH03/tb/tb_updown.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> turun dari nol berhenti di nol (saturasi) | FAIL t=26 turun dari nol: r=0 e=1 up=0 count=0 harap=15
+  [OK   ] gelombang -> evidence/chapter03/RTL3-004_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> arah terbalik | FAIL t=26 turun dari nol: r=0 e=1 up=0 count=1 harap=15
+  [OK   ] mutan M3 FAIL -> reset kalah oleh enable | FAIL t=106 reset saat enable aktif: r=1 e=1 up=1 count=2 harap=0
+  [OK   ] PASS setelah repair -> PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_updown -o build/CH03/RTL3-004/bersih.vvp CH03/rtl/edurv32_updown.sv CH03/tb/tb_updown.sv
+$ vvp -n build/CH03/RTL3-004/bersih.vvp +seed=304
+PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 20456 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_updown CH03/rtl/edurv32_updown.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH03/rtl/edurv32_updown.sv; hierarchy -check -top edurv32_updown; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_updown; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH03/RTL3-004/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_updown ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+       30 wire bits
+        6 public wires
+       12 public wire bits
+        5 ports
+        8 port bits
+       18 cells
+        2   $_AND_
+        3   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1   $_ORNOT_
+        1   $_OR_
+        4   $_SDFFE_PP0P_
+        5   $_XNOR_
+
+== MUTAN M1: turun dari nol berhenti di nol (saturasi) ==
+berkas  : edurv32_updown.sv
+semula  : count_o <= count_o + langkah
+menjadi : count_o <= (!up_i && count_o == '0) ? '0 : count_o + langkah
+$ iverilog -g2012 -Wall -Itools -s tb_updown -o build/CH03/RTL3-004/M1.vvp build/CH03/RTL3-004/M1/edurv32_updown.sv CH03/tb/tb_updown.sv
+$ vvp -n build/CH03/RTL3-004/M1.vvp +seed=304  +vcd=build/CH03/RTL3-004/M1.vcd
+FAIL t=26 turun dari nol: r=0 e=1 up=0 count=0 harap=15
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 26  Scope: tb_updown.gagal
+[kode keluar 1]
+gelombang: evidence/chapter03/RTL3-004_M1_gelombang.svg
+
+== MUTAN M2: arah terbalik ==
+berkas  : edurv32_updown.sv
+semula  : up_i ? WIDTH'(1) : '1
+menjadi : up_i ? '1 : WIDTH'(1)
+$ iverilog -g2012 -Wall -Itools -s tb_updown -o build/CH03/RTL3-004/M2.vvp build/CH03/RTL3-004/M2/edurv32_updown.sv CH03/tb/tb_updown.sv
+$ vvp -n build/CH03/RTL3-004/M2.vvp +seed=304
+FAIL t=26 turun dari nol: r=0 e=1 up=0 count=1 harap=15
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 26  Scope: tb_updown.gagal
+[kode keluar 1]
+
+== MUTAN M3: reset kalah oleh enable ==
+berkas  : edurv32_updown.sv
+semula  : if (reset_i)       count_o
+menjadi : if (reset_i && !enable_i) count_o
+$ iverilog -g2012 -Wall -Itools -s tb_updown -o build/CH03/RTL3-004/M3.vvp build/CH03/RTL3-004/M3/edurv32_updown.sv CH03/tb/tb_updown.sv
+$ vvp -n build/CH03/RTL3-004/M3.vvp +seed=304
+FAIL t=106 reset saat enable aktif: r=1 e=1 up=1 count=2 harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 106  Scope: tb_updown.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_updown -o build/CH03/RTL3-004/repair.vvp CH03/rtl/edurv32_updown.sv CH03/tb/tb_updown.sv
+$ vvp -n build/CH03/RTL3-004/repair.vvp +seed=304
+PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 20456 (1s)
+[kode keluar 0]

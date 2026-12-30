@@ -1,0 +1,71 @@
+LATIHAN  : RTL01-002 - Unit mask 32 bit
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 101
+SHA256   : 5d5f7442a96ff9599debaee7c31d93dd66ef31cc10252d8918b67ca24be1a49c  CH01/rtl/edurv32_mask_unit32.sv
+SHA256   : e1bcfae97d8bcbecdafa2beb32db69d7bfae9c7b0ca615118577932cb7a94944  CH01/tb/tb_mask_unit32.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> pilihan operasi salah: op=10 memberi OR | FAIL t=7 op=10 a=ffffffff b=ffffffff dapat=ffffffff harap=00000000
+  [OK   ] PASS setelah repair -> PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mask_unit32 -o build/CH01/RTL01-002/bersih.vvp CH01/rtl/edurv32_mask_unit32.sv CH01/tb/tb_mask_unit32.sv
+CH01/rtl/edurv32_mask_unit32.sv:10: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH01/RTL01-002/bersih.vvp +seed=101
+PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1404 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mask_unit32 CH01/rtl/edurv32_mask_unit32.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH01/rtl/edurv32_mask_unit32.sv; hierarchy -check -top edurv32_mask_unit32; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mask_unit32; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH01/RTL01-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mask_unit32 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      196 wires
+      290 wire bits
+        4 public wires
+       98 public wire bits
+        4 ports
+       98 port bits
+      224 cells
+       32   $_ANDNOT_
+       32   $_AND_
+       32   $_MUX_
+       32   $_NAND_
+       32   $_NOR_
+       64   $_OR_
+
+== MUTAN M1: pilihan operasi salah: op=10 memberi OR ==
+berkas  : edurv32_mask_unit32.sv
+semula  : 2'b10:   result_o = a_i ^ b_i
+menjadi : 2'b10:   result_o = a_i | b_i
+$ iverilog -g2012 -Wall -Itools -s tb_mask_unit32 -o build/CH01/RTL01-002/M1.vvp build/CH01/RTL01-002/M1/edurv32_mask_unit32.sv CH01/tb/tb_mask_unit32.sv
+build/CH01/RTL01-002/M1/edurv32_mask_unit32.sv:10: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH01/RTL01-002/M1.vvp +seed=101
+FAIL t=7 op=10 a=ffffffff b=ffffffff dapat=ffffffff harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 7  Scope: tb_mask_unit32.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mask_unit32 -o build/CH01/RTL01-002/repair.vvp CH01/rtl/edurv32_mask_unit32.sv CH01/tb/tb_mask_unit32.sv
+CH01/rtl/edurv32_mask_unit32.sv:10: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH01/RTL01-002/repair.vvp +seed=101
+PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1404 (1s)
+[kode keluar 0]

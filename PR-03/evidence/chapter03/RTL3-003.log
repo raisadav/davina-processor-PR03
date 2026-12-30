@@ -1,0 +1,82 @@
+LATIHAN  : RTL3-003 - Pencacah naik dengan enable, lebar 2 sampai 8
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : edef1c6459c912a633851dc1963e29a18e20da48be896c311801875d1ef97eff  CH03/rtl/edurv32_counter.sv
+SHA256   : 2c1999daf029b4cb6b2bebb923314e9a0a261c0060a407de708a73d0b45db4c2  CH03/tb/tb_counter.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> wrap satu hitungan terlalu cepat | FAIL t=76 hitung: lebar=2 count=0 harap=3
+  [OK   ] gelombang -> evidence/chapter03/RTL3-003_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> enable diabaikan | FAIL t=26 tahan di nol: lebar=2 count=1 harap=0
+  [OK   ] PASS setelah repair -> PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_counter -o build/CH03/RTL3-003/bersih.vvp CH03/rtl/edurv32_counter.sv CH03/tb/tb_counter.sv
+$ vvp -n build/CH03/RTL3-003/bersih.vvp
+PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 9136 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_counter CH03/rtl/edurv32_counter.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH03/rtl/edurv32_counter.sv; hierarchy -check -top edurv32_counter; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_counter; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH03/RTL3-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_counter ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       36 wires
+      129 wire bits
+        4 public wires
+       35 public wire bits
+        4 ports
+       35 port bits
+       94 cells
+       29   $_AND_
+        1   $_NAND_
+        1   $_NOT_
+       32   $_SDFFE_PP0P_
+        1   $_XNOR_
+       30   $_XOR_
+
+== MUTAN M1: wrap satu hitungan terlalu cepat ==
+berkas  : edurv32_counter.sv
+semula  : count_o + {{(WIDTH-1){1'b0}}, 1'b1};
+menjadi : (count_o == {{(WIDTH-1){1'b1}}, 1'b0}) ? '0 : count_o + {{(WIDTH-1){1'b0}}, 1'b1};
+$ iverilog -g2012 -Wall -Itools -s tb_counter -o build/CH03/RTL3-003/M1.vvp build/CH03/RTL3-003/M1/edurv32_counter.sv CH03/tb/tb_counter.sv
+$ vvp -n build/CH03/RTL3-003/M1.vvp   +vcd=build/CH03/RTL3-003/M1.vcd
+FAIL t=76 hitung: lebar=2 count=0 harap=3
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 76  Scope: tb_counter.gagal
+[kode keluar 1]
+gelombang: evidence/chapter03/RTL3-003_M1_gelombang.svg
+
+== MUTAN M2: enable diabaikan ==
+berkas  : edurv32_counter.sv
+semula  : else if (enable_i)
+menjadi : else
+$ iverilog -g2012 -Wall -Itools -s tb_counter -o build/CH03/RTL3-003/M2.vvp build/CH03/RTL3-003/M2/edurv32_counter.sv CH03/tb/tb_counter.sv
+$ vvp -n build/CH03/RTL3-003/M2.vvp
+FAIL t=26 tahan di nol: lebar=2 count=1 harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 26  Scope: tb_counter.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_counter -o build/CH03/RTL3-003/repair.vvp CH03/rtl/edurv32_counter.sv CH03/tb/tb_counter.sv
+$ vvp -n build/CH03/RTL3-003/repair.vvp
+PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 9136 (1s)
+[kode keluar 0]

@@ -1,0 +1,106 @@
+LATIHAN  : RTL4-002 - Penjumlah ripple-carry berparameter
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 468c3bf52f528809844dc5f7c1bece72a9a9169417791c70e66c3ba3cf334349  CH04/rtl/edurv32_full_adder.sv
+SHA256   : 9a3d342e858704121cf6ac1acfc6b54370bd656360fd28b286e22b59d5d0818c  CH04/rtl/edurv32_ripple_adder.sv
+SHA256   : 4fa18309125d626687b52cdcff2b24e13508d264bf41286a2af095ba05dc889f  CH04/tb/tb_ripple_adder.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> rantai carry putus antara bit 1 dan bit 2 | FAIL t=8 W=8 0+3+1 dapat=0 harap=4
+  [OK   ] gelombang -> evidence/chapter04/RTL4-002_M1_gelombang.svg
+  [OK   ] PASS setelah repair -> PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_ripple_adder -o build/CH04/RTL4-002/bersih.vvp CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv CH04/tb/tb_ripple_adder.sv
+$ vvp -n build/CH04/RTL4-002/bersih.vvp
+PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 131072 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_ripple_adder CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv; hierarchy -check -top edurv32_ripple_adder; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_ripple_adder; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH04/RTL4-002/sintesis.stat stat'
+8. Printing statistics.
+
+=== edurv32_ripple_adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        6 wires
+       19 wire bits
+        6 public wires
+       19 public wire bits
+        5 ports
+       14 port bits
+        4 submodules
+        4   edurv32_full_adder
+
+=== edurv32_full_adder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+        9 wire bits
+        5 public wires
+        5 public wire bits
+        5 ports
+        5 port bits
+        6 cells
+        4   $_NAND_
+        1   $_OR_
+        1   $_XNOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       24 edurv32_ripple_adder
+        6 edurv32_full_adder
+
+        +----------Count including submodules.
+        | 
+       42 wires
+       55 wire bits
+       26 public wires
+       39 public wire bits
+       25 ports
+       34 port bits
+        - memories
+        - memory bits
+        - processes
+       24 cells
+       16   $_NAND_
+        4   $_OR_
+        4   $_XNOR_
+        4 submodules
+        4   edurv32_full_adder
+
+== MUTAN M1: rantai carry putus antara bit 1 dan bit 2 ==
+berkas  : edurv32_ripple_adder.sv
+semula  : .carry_i (carry[i])
+menjadi : .carry_i ((i == 2) ? 1'b0 : carry[i])
+$ iverilog -g2012 -Wall -Itools -s tb_ripple_adder -o build/CH04/RTL4-002/M1.vvp CH04/rtl/edurv32_full_adder.sv build/CH04/RTL4-002/M1/edurv32_ripple_adder.sv CH04/tb/tb_ripple_adder.sv
+$ vvp -n build/CH04/RTL4-002/M1.vvp   +vcd=build/CH04/RTL4-002/M1.vcd
+FAIL t=8 W=8 0+3+1 dapat=0 harap=4
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 8  Scope: tb_ripple_adder.gagal
+[kode keluar 1]
+gelombang: evidence/chapter04/RTL4-002_M1_gelombang.svg
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_ripple_adder -o build/CH04/RTL4-002/repair.vvp CH04/rtl/edurv32_full_adder.sv CH04/rtl/edurv32_ripple_adder.sv CH04/tb/tb_ripple_adder.sv
+$ vvp -n build/CH04/RTL4-002/repair.vvp
+PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 131072 (1s)
+[kode keluar 0]

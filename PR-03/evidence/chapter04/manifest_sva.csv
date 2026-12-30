@@ -1,0 +1,3 @@
+latihan,pemeriksaan,hasil,rincian
+RTL4-005,Verilator+SVA PASS,OK,PASS
+RTL4-005,SVA menangkap M8,OK,FAIL t=5621 invariant illegal: op=a r=00000000 z=1 n=0 c=0 v=0 ill=0

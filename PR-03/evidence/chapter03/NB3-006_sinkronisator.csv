@@ -1,0 +1,6 @@
+skenario,risiko relatif
+dasar,1
+f_tujuan x2 (t tetap),2
+f_data x2,2
+t_resolusi +1 tau,0.367879
+t_resolusi x2,4.53999e-05

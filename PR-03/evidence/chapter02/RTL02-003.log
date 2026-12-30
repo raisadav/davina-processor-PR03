@@ -1,0 +1,104 @@
+LATIHAN  : RTL02-003 - Priority encoder 8 masukan, 256 pola
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : a396235503a99d60327aa05c56cd0ae16bf0913723d6607ef29d379b1ff74e29  CH02/rtl/edurv32_priority_encoder8.sv
+SHA256   : d63592fc56071bc1c1889887c35e4ffe35bfd25ce01a9537c0d64fece8189366  CH02/tb/tb_priority8.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL02-003: 256 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> prioritas dibalik (bit rendah menang) | FAIL t=4 request=00000011 dapat=0/1 harap=1/1
+  [OK   ] PASS setelah repair -> PASS RTL02-003: 256 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_priority8 -o build/CH02/RTL02-003/bersih.vvp CH02/rtl/edurv32_priority_encoder8.sv CH02/tb/tb_priority8.sv
+CH02/rtl/edurv32_priority_encoder8.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:13: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:14: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:15: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+$ vvp -n build/CH02/RTL02-003/bersih.vvp
+PASS RTL02-003: 256 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 256 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_priority_encoder8 CH02/rtl/edurv32_priority_encoder8.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_priority_encoder8.sv; hierarchy -check -top edurv32_priority_encoder8; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_priority_encoder8; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/RTL02-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_priority_encoder8 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+       23 wire bits
+        3 public wires
+       12 public wire bits
+        3 ports
+       12 port bits
+       15 cells
+        1   $_ANDNOT_
+        3   $_NAND_
+        6   $_NOR_
+        5   $_OR_
+
+== MUTAN M1: prioritas dibalik (bit rendah menang) ==
+berkas  : edurv32_priority_encoder8.sv
+semula  : if      (request_i[7]) index_o = 3'd7;
+    else if (request_i[6]) index_o = 3'd6;
+    else if (request_i[5]) index_o = 3'd5;
+    else if (request_i[4]) index_o = 3'd4;
+    else if (request_i[3]) index_o = 3'd3;
+    else if (request_i[2]) index_o = 3'd2;
+    else if (request_i[1]) index_o = 3'd1;
+    else if (request_i[0]) index_o = 3'd0;
+menjadi : if      (request_i[0]) index_o = 3'd0;
+    else if (request_i[1]) index_o = 3'd1;
+    else if (request_i[2]) index_o = 3'd2;
+    else if (request_i[3]) index_o = 3'd3;
+    else if (request_i[4]) index_o = 3'd4;
+    else if (request_i[5]) index_o = 3'd5;
+    else if (request_i[6]) index_o = 3'd6;
+    else if (request_i[7]) index_o = 3'd7;
+$ iverilog -g2012 -Wall -Itools -s tb_priority8 -o build/CH02/RTL02-003/M1.vvp build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv CH02/tb/tb_priority8.sv
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:13: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:14: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:15: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+build/CH02/RTL02-003/M1/edurv32_priority_encoder8.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+$ vvp -n build/CH02/RTL02-003/M1.vvp
+FAIL t=4 request=00000011 dapat=0/1 harap=1/1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_priority8.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_priority8 -o build/CH02/RTL02-003/repair.vvp CH02/rtl/edurv32_priority_encoder8.sv CH02/tb/tb_priority8.sv
+CH02/rtl/edurv32_priority_encoder8.sv:10: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:11: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:12: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:13: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:14: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:15: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:16: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+CH02/rtl/edurv32_priority_encoder8.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'request_i[7:0]').
+$ vvp -n build/CH02/RTL02-003/repair.vvp
+PASS RTL02-003: 256 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 256 (1s)
+[kode keluar 0]

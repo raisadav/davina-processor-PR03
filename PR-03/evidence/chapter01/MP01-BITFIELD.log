@@ -1,0 +1,82 @@
+LATIHAN  : MP01-BITFIELD - Mini-project Bitfield Inspector, RTL lawan model
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 1701
+SHA256   : 66fb78d8e49bb0b63c2347d0d946043ce4c560809000c08bffc4c47307ea309b  CH01/rtl/edurv32_bitmask.sv
+SHA256   : 1dcaf478c138be270f5b7fd5fee69f72b3612164ff092d9bcba9b459ff9253a9  CH01/tb/tb_bitmask.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> mask hanya selebar 16 bit | FAIL t=25 vektor 25 word=ffffffff mask=00010000 dapat=00000000/0 harap=00010000/1
+  [OK   ] mutan M2 FAIL -> nonzero melewatkan bit 31 | FAIL t=40 vektor 40 word=ffffffff mask=80000000 dapat=80000000/0 harap=80000000/1
+  [OK   ] PASS setelah repair -> PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH01/model/bitfield.py evidence/chapter01/MP01_vektor.txt 1701 200
+240 vektor -> evidence/chapter01/MP01_vektor.txt (seed 1701)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_bitmask -o build/CH01/MP01-BITFIELD/bersih.vvp CH01/rtl/edurv32_bitmask.sv CH01/tb/tb_bitmask.sv
+$ vvp -n build/CH01/MP01-BITFIELD/bersih.vvp +seed=1701 +vec=evidence/chapter01/MP01_vektor.txt +csv=evidence/chapter01/MP01_hasil.csv
+PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 240 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_bitmask CH01/rtl/edurv32_bitmask.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH01/rtl/edurv32_bitmask.sv; hierarchy -check -top edurv32_bitmask; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_bitmask; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH01/MP01-BITFIELD/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_bitmask ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       34 wires
+      127 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       63 cells
+       46   $_AND_
+        1   $_NAND_
+       16   $_NOR_
+
+== MUTAN M1: mask hanya selebar 16 bit ==
+berkas  : edurv32_bitmask.sv
+semula  : word_i & mask_i
+menjadi : word_i & {{(WIDTH-16){1'b0}}, mask_i[15:0]}
+$ iverilog -g2012 -Wall -Itools -s tb_bitmask -o build/CH01/MP01-BITFIELD/M1.vvp build/CH01/MP01-BITFIELD/M1/edurv32_bitmask.sv CH01/tb/tb_bitmask.sv
+$ vvp -n build/CH01/MP01-BITFIELD/M1.vvp +seed=1701 +vec=evidence/chapter01/MP01_vektor.txt +csv=evidence/chapter01/MP01_hasil.csv
+FAIL t=25 vektor 25 word=ffffffff mask=00010000 dapat=00000000/0 harap=00010000/1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 25  Scope: tb_bitmask.gagal
+[kode keluar 1]
+
+== MUTAN M2: nonzero melewatkan bit 31 ==
+berkas  : edurv32_bitmask.sv
+semula  : |masked_o;
+menjadi : |masked_o[WIDTH-2:0];
+$ iverilog -g2012 -Wall -Itools -s tb_bitmask -o build/CH01/MP01-BITFIELD/M2.vvp build/CH01/MP01-BITFIELD/M2/edurv32_bitmask.sv CH01/tb/tb_bitmask.sv
+$ vvp -n build/CH01/MP01-BITFIELD/M2.vvp +seed=1701 +vec=evidence/chapter01/MP01_vektor.txt +csv=evidence/chapter01/MP01_hasil.csv
+FAIL t=40 vektor 40 word=ffffffff mask=80000000 dapat=80000000/0 harap=80000000/1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 40  Scope: tb_bitmask.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_bitmask -o build/CH01/MP01-BITFIELD/repair.vvp CH01/rtl/edurv32_bitmask.sv CH01/tb/tb_bitmask.sv
+$ vvp -n build/CH01/MP01-BITFIELD/repair.vvp +seed=1701 +vec=evidence/chapter01/MP01_vektor.txt +csv=evidence/chapter01/MP01_hasil.csv
+PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 240 (1s)
+[kode keluar 0]

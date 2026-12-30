@@ -1,0 +1,29 @@
+4,Kode operasi ALU: sah / ilegal,10 dari 10 / 6 dari 6
+4,Vektor per operasi: paling sedikit / paling banyak,281 / 473
+4,Shift amount SLL / SRL / SRA,32 dari 32 / 32 dari 32 / 32 dari 32
+4,"ADD: carry,overflow = 00 / 01 / 10 / 11",112 / 28 / 104 / 37
+4,"ADD: gabungan tanda operand A,B",4 dari 4
+4,"SUB: carry,overflow = 00 / 01 / 10 / 11",97 / 38 / 106 / 40
+4,"SUB: gabungan tanda operand A,B",4 dari 4
+4,SLT: lebih kecil / sama / lebih besar,129 / 9 / 143
+4,SLTU: lebih kecil / sama / lebih besar,149 / 9 / 123
+5,Alamat baca port 1 / port 2 / alamat tulis,32 / 32 / 32 dari 32
+5,write enable aktif / mati,649 / 425
+5,Percobaan menulis x0,21
+5,Baca-tulis alamat sama: port 1 / port 2,166 / 165
+5,Dua port membaca alamat yang sama,216
+5,Slice: operasi ALU / rs1 / rs2,10 dari 10 / 32 dari 32 / 32 dari 32
+6,rd: indeks register yang muncul,32 dari 32
+6,rs1: indeks register yang muncul,32 dari 32
+6,rs2: indeks register yang muncul,32 dari 32
+6,Immediate I: negatif / nol / positif,111 / 1 / 106
+6,Immediate I: minimum / maksimum,ya / ya
+6,Immediate S: negatif / nol / positif,109 / 1 / 108
+6,Immediate S: minimum / maksimum,ya / ya
+6,Immediate B: negatif / nol / positif,100 / 1 / 117
+6,Immediate B: minimum / maksimum,ya / ya
+6,Immediate U: negatif / nol / positif,105 / 1 / 120
+6,Immediate U: minimum / maksimum,ya / ya
+6,Immediate J: negatif / nol / positif,110 / 1 / 115
+6,Immediate J: minimum / maksimum,ya / ya
+6,Slice: instruksi berbeda,1019

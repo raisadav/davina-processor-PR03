@@ -1,0 +1,79 @@
+LATIHAN  : RTL02-002 - Decoder pemilih register 5-ke-32
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : ce86096f1351702661aac414b7a15bbd7472163f59f0464c62cb1770b8e3e4b9  CH02/rtl/edurv32_decoder.sv
+SHA256   : ee86b8675f9d12bcaab73d80608500a646b10adc0aa1173c857e558a5a8bd3c8  CH02/tb/tb_decoder5.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> indeks 31 dialiaskan ke 30 | FAIL t=63 index=31 bit=30 onehot=40000000
+  [OK   ] mutan M2 FAIL -> enable diabaikan | FAIL t=2 nonaktif index=0 onehot=00000001
+  [OK   ] PASS setelah repair -> PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_decoder5 -o build/CH02/RTL02-002/bersih.vvp CH02/rtl/edurv32_decoder.sv CH02/tb/tb_decoder5.sv
+$ vvp -n build/CH02/RTL02-002/bersih.vvp
+PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 64 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_decoder CH02/rtl/edurv32_decoder.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH02/rtl/edurv32_decoder.sv; hierarchy -check -top edurv32_decoder; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_decoder; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH02/RTL02-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+       72 wire bits
+        3 public wires
+       38 public wire bits
+        3 ports
+       38 port bits
+       66 cells
+       15   $_ANDNOT_
+       46   $_AND_
+        2   $_NOR_
+        1   $_ORNOT_
+        2   $_XNOR_
+
+== MUTAN M1: indeks 31 dialiaskan ke 30 ==
+berkas  : edurv32_decoder.sv
+semula  : onehot_o[index_i]
+menjadi : onehot_o[(index_i == N'(31)) ? N'(30) : index_i]
+$ iverilog -g2012 -Wall -Itools -s tb_decoder5 -o build/CH02/RTL02-002/M1.vvp build/CH02/RTL02-002/M1/edurv32_decoder.sv CH02/tb/tb_decoder5.sv
+$ vvp -n build/CH02/RTL02-002/M1.vvp
+FAIL t=63 index=31 bit=30 onehot=40000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 63  Scope: tb_decoder5.gagal
+[kode keluar 1]
+
+== MUTAN M2: enable diabaikan ==
+berkas  : edurv32_decoder.sv
+semula  : if (enable_i)
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_decoder5 -o build/CH02/RTL02-002/M2.vvp build/CH02/RTL02-002/M2/edurv32_decoder.sv CH02/tb/tb_decoder5.sv
+$ vvp -n build/CH02/RTL02-002/M2.vvp
+FAIL t=2 nonaktif index=0 onehot=00000001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 2  Scope: tb_decoder5.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_decoder5 -o build/CH02/RTL02-002/repair.vvp CH02/rtl/edurv32_decoder.sv CH02/tb/tb_decoder5.sv
+$ vvp -n build/CH02/RTL02-002/repair.vvp
+PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 64 (1s)
+[kode keluar 0]

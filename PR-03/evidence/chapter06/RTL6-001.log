@@ -1,0 +1,92 @@
+LATIHAN  : RTL6-001 - Pengekstrak field instruksi
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 6001
+SHA256   : 1d7f6b480d407994cefc0f3484efa8bc54dac8b2c969c2e217bc1fa9a216efc6  CH06/rtl/edurv32_instruction_fields.sv
+SHA256   : bc5d2263797544ecf2a001f9b12ab5eedb76de95a1db712fa9b841fc66b32b3d  CH06/tb/tb_instruction_fields.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> rs1 diambil dari [24:20] | FAIL t=1 add_x7_x5_x12 instr=00c283b3 dapat op=33 rd=7 f3=0 rs1=12 rs2=12 f7=00 harap op=33 rd=7 f3=0 rs1=5 rs2=12 f7=00
+  [OK   ] gelombang -> evidence/chapter06/RTL6-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> rd diambil dari potongan immediate [12:8] | FAIL t=1 add_x7_x5_x12 instr=00c283b3 dapat op=33 rd=3 f3=0 rs1=5 rs2=12 f7=00 harap op=33 rd=7 f3=0 rs1=5 rs2=12 f7=00
+  [OK   ] mutan M3 FAIL -> funct3 bergeser satu bit | FAIL t=6 lw_x1_0(x2) instr=00012083 dapat op=03 rd=1 f3=4 rs1=2 rs2=0 f7=00 harap op=03 rd=1 f3=2 rs1=2 rs2=0 f7=00
+  [OK   ] PASS setelah repair -> PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH06/model/decode_model.py fields evidence/chapter06/RTL6-001_vektor.txt 6001 1000
+1108 vektor -> evidence/chapter06/RTL6-001_vektor.txt (seed 6001)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_instruction_fields -o build/CH06/RTL6-001/bersih.vvp CH06/rtl/edurv32_instruction_fields.sv CH06/tb/tb_instruction_fields.sv
+$ vvp -n build/CH06/RTL6-001/bersih.vvp +seed=6001 +vec=evidence/chapter06/RTL6-001_vektor.txt
+PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1108 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_instruction_fields CH06/rtl/edurv32_instruction_fields.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH06/rtl/edurv32_instruction_fields.sv; hierarchy -check -top edurv32_instruction_fields; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_instruction_fields; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH06/RTL6-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_instruction_fields ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+== MUTAN M1: rs1 diambil dari [24:20] ==
+berkas  : edurv32_instruction_fields.sv
+semula  : instruction_i[19:15]
+menjadi : instruction_i[24:20]
+$ iverilog -g2012 -Wall -Itools -s tb_instruction_fields -o build/CH06/RTL6-001/M1.vvp build/CH06/RTL6-001/M1/edurv32_instruction_fields.sv CH06/tb/tb_instruction_fields.sv
+$ vvp -n build/CH06/RTL6-001/M1.vvp +seed=6001 +vec=evidence/chapter06/RTL6-001_vektor.txt +vcd=build/CH06/RTL6-001/M1.vcd
+FAIL t=1 add_x7_x5_x12 instr=00c283b3 dapat op=33 rd=7 f3=0 rs1=12 rs2=12 f7=00 harap op=33 rd=7 f3=0 rs1=5 rs2=12 f7=00
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_instruction_fields.gagal
+[kode keluar 1]
+gelombang: evidence/chapter06/RTL6-001_M1_gelombang.svg
+
+== MUTAN M2: rd diambil dari potongan immediate [12:8] ==
+berkas  : edurv32_instruction_fields.sv
+semula  : instruction_i[11:7]
+menjadi : instruction_i[12:8]
+$ iverilog -g2012 -Wall -Itools -s tb_instruction_fields -o build/CH06/RTL6-001/M2.vvp build/CH06/RTL6-001/M2/edurv32_instruction_fields.sv CH06/tb/tb_instruction_fields.sv
+$ vvp -n build/CH06/RTL6-001/M2.vvp +seed=6001 +vec=evidence/chapter06/RTL6-001_vektor.txt
+FAIL t=1 add_x7_x5_x12 instr=00c283b3 dapat op=33 rd=3 f3=0 rs1=5 rs2=12 f7=00 harap op=33 rd=7 f3=0 rs1=5 rs2=12 f7=00
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_instruction_fields.gagal
+[kode keluar 1]
+
+== MUTAN M3: funct3 bergeser satu bit ==
+berkas  : edurv32_instruction_fields.sv
+semula  : instruction_i[14:12]
+menjadi : instruction_i[13:11]
+$ iverilog -g2012 -Wall -Itools -s tb_instruction_fields -o build/CH06/RTL6-001/M3.vvp build/CH06/RTL6-001/M3/edurv32_instruction_fields.sv CH06/tb/tb_instruction_fields.sv
+$ vvp -n build/CH06/RTL6-001/M3.vvp +seed=6001 +vec=evidence/chapter06/RTL6-001_vektor.txt
+FAIL t=6 lw_x1_0(x2) instr=00012083 dapat op=03 rd=1 f3=4 rs1=2 rs2=0 f7=00 harap op=03 rd=1 f3=2 rs1=2 rs2=0 f7=00
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 6  Scope: tb_instruction_fields.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_instruction_fields -o build/CH06/RTL6-001/repair.vvp CH06/rtl/edurv32_instruction_fields.sv CH06/tb/tb_instruction_fields.sv
+$ vvp -n build/CH06/RTL6-001/repair.vvp +seed=6001 +vec=evidence/chapter06/RTL6-001_vektor.txt
+PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1108 (1s)
+[kode keluar 0]

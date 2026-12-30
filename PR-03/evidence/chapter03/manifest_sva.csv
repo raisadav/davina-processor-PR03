@@ -1,0 +1,15 @@
+latihan,pemeriksaan,hasil,rincian
+RTL3-001,Verilator+SVA PASS,OK,PASS
+RTL3-001,SVA menangkap M9,OK,[15] %Error: tb_dff.sv:12: Assertion failed in tb_dff.a_tangkap: SVA a_tangkap: q bukan d pada tepi naik sebelumnya
+RTL3-002,Verilator+SVA PASS,OK,PASS
+RTL3-002,SVA menangkap M1,OK,[55] %Error: ch03_sva.sv:9: Assertion failed in tb_reg_en.a32.a_tahan: SVA a_tahan: nilai berubah saat enable=0
+RTL3-003,Verilator+SVA PASS,OK,PASS
+RTL3-003,SVA menangkap M1,OK,[265] %Error: ch03_sva.sv:23: Assertion failed in tb_counter.a4.a_naik: SVA a_naik: langkah naik salah
+RTL3-004,Verilator+SVA PASS,OK,PASS
+RTL3-004,SVA menangkap M1,OK,[35] %Error: ch03_sva.sv:25: Assertion failed in tb_updown.a.a_turun: SVA a_turun: langkah turun salah
+RTL3-005,Verilator+SVA PASS,OK,PASS
+RTL3-005,SVA menangkap M1,OK,[495] %Error: ch03_sva.sv:39: Assertion failed in tb_fsm3.a.a_selesai: SVA a_selesai: WORK+complete harus ke DONE
+RTL3-006,Verilator+SVA PASS,OK,PASS
+RTL3-006,SVA menangkap M1,OK,[105] %Error: ch03_sva.sv:48: Assertion failed in tb_sync2.a.a_latensi: SVA a_latensi: keluaran bukan masukan dua tepi sebelumnya
+MP03-SEQUENCER,Verilator+SVA PASS,OK,PASS
+MP03-SEQUENCER,SVA menangkap M1,OK,[85] %Error: ch03_sva.sv:60: Assertion failed in tb_ctrl_seq.a.a_ke_execute: SVA a_ke_execute: LOAD+complete harus ke EXECUTE

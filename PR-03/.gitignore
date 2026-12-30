@@ -1,0 +1,6 @@
+build/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.virtual_documents/
+obj_dir/

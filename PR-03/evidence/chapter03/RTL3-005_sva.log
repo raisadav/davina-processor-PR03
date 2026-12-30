@@ -1,0 +1,28 @@
+LATIHAN  : RTL3-005 - FSM tiga state dengan pemulihan kode ilegal
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 3e553359571f7311422d4d250caefa3216df011975c54c34e24ebd2270f7b48d  CH03/rtl/edurv32_fsm3.sv
+SHA256   : 9d9f38290cee73d56595985ef5f9db277c9383a09b8a9401c6a7d22eea1ee1ce  CH03/tb/tb_fsm3.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> [495] %Error: ch03_sva.sv:39: Assertion failed in tb_fsm3.a.a_selesai: SVA a_selesai: WORK+complete harus ke DONE
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_fsm3 --prefix Vsim --Mdir /tmp/verilator/RTL3-005_bersih -o sim CH03/rtl/edurv32_fsm3.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_fsm3.sv
+$ /tmp/verilator/RTL3-005_bersih/sim   
+PASS RTL3-005: 172 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_fsm3 --prefix Vsim --Mdir /tmp/verilator/RTL3-005_M1 -o sim build/CH03/RTL3-005_sva/M1/edurv32_fsm3.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_fsm3.sv
+$ /tmp/verilator/RTL3-005_M1/sim   +hanya_sva
+[495] %Error: ch03_sva.sv:39: Assertion failed in tb_fsm3.a.a_selesai: SVA a_selesai: WORK+complete harus ke DONE
+%Error: CH03/assertions/ch03_sva.sv:39: Verilog $stop
+Aborting...
+[kode keluar 1]

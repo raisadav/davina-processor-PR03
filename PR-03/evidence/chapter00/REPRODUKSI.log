@@ -1,0 +1,147 @@
+Reproduksi penuh dari salinan bersih di container, tanpa jaringan
+Image: hpretl/iic-osic-tools@sha256:2a21dd4f866d...
+Perintah: bash tools/uji_semua.sh
+
+
+== Silang assembler GNU
+PASS ISA6: encoder sendiri sama dengan GNU untuk 914 instruksi
+
+== RTL, mutan, lint, sintesis
+LULUS  CH00-AND       1 mutan tertangkap  Gerbang AND, bukti PASS-FAIL-PASS pertama
+LULUS  RTL01-001      2 mutan tertangkap  Unit logika lengkap (AND OR XOR NOT NAND NOR XNOR)
+LULUS  RTL01-002      1 mutan tertangkap  Unit mask 32 bit
+LULUS  RTL01-003      5 mutan tertangkap  Tinjauan lebar dan signedness, lima potongan
+LULUS  MP01-BITFIELD  2 mutan tertangkap  Mini-project Bitfield Inspector, RTL lawan model
+LULUS  LIB02          4 mutan tertangkap  Pustaka: mux 2:1, decoder 2-ke-4, comparator unsigned
+LULUS  RTL02-001      2 mutan tertangkap  Multiplexer berparameter dan kebijakan kode tak terpakai
+LULUS  RTL02-002      2 mutan tertangkap  Decoder pemilih register 5-ke-32
+LULUS  RTL02-003      1 mutan tertangkap  Priority encoder 8 masukan, 256 pola
+LULUS  RTL02-004      2 mutan tertangkap  Comparator signed dan unsigned
+LULUS  MP02-ROUTER    3 mutan tertangkap  Mini-project Instruction Field Router
+LULUS  NP3-GAMBAR31   1 mutan tertangkap  Notice and Predict 3.1.1: gelombang Gambar 3.1
+LULUS  RTL3-001       2 mutan tertangkap  Flip-flop D satu bit
+LULUS  RTL3-002       4 mutan tertangkap  Register berparameter dengan enable dan reset
+LULUS  RTL3-003       2 mutan tertangkap  Pencacah naik dengan enable, lebar 2 sampai 8
+LULUS  RTL3-004       3 mutan tertangkap  Pencacah naik/turun
+LULUS  RTL3-005       4 mutan tertangkap  FSM tiga state dengan pemulihan kode ilegal
+LULUS  RTL3-006       3 mutan tertangkap  Sinkronisator dua flip-flop
+LULUS  MP03-SEQUENCER 5 mutan tertangkap  Mini-project Verified Control Sequencer
+LULUS  RTL4-001       1 mutan tertangkap  Full adder satu bit
+LULUS  RTL4-002       1 mutan tertangkap  Penjumlah ripple-carry berparameter
+LULUS  RTL4-003       2 mutan tertangkap  Penjumlah/pengurang bersama
+LULUS  RTL4-004       2 mutan tertangkap  Unit geser dan banding
+LULUS  RTL4-005       8 mutan tertangkap  ALU EduRV-32 lengkap (release candidate)
+LULUS  RTL5-001       2 mutan tertangkap  Bank satu tulis satu baca
+LULUS  RTL5-002       1 mutan tertangkap  Bank dengan dua port baca
+LULUS  RTL5-003       1 mutan tertangkap  Perlindungan x0 di sekeliling bank mentah
+LULUS  RTL5-004       7 mutan tertangkap  Register file EduRV-32 lengkap
+LULUS  RTL5-005       3 mutan tertangkap  Integrasi register file dan ALU (mini-project Bab 5)
+LULUS  RTL6-001       3 mutan tertangkap  Pengekstrak field instruksi
+LULUS  RTL6-002       7 mutan tertangkap  Pembangkit immediate I/S/B/U/J
+LULUS  RTL6-003       4 mutan tertangkap  Decoder aritmetika OP
+LULUS  RTL6-004       2 mutan tertangkap  Decoder aritmetika OP-IMM
+LULUS  RTL6-005       3 mutan tertangkap  Kata mesin ke register file ke ALU (mini-project Bab 6)
+
+34/34 latihan lulus dalam 6 detik
+
+== Assertion temporal (Verilator)
+LULUS  RTL3-001       SVA lulus dan menangkap mutan  Flip-flop D satu bit
+LULUS  RTL3-002       SVA lulus dan menangkap mutan  Register berparameter dengan enable dan reset
+LULUS  RTL3-003       SVA lulus dan menangkap mutan  Pencacah naik dengan enable, lebar 2 sampai 8
+LULUS  RTL3-004       SVA lulus dan menangkap mutan  Pencacah naik/turun
+LULUS  RTL3-005       SVA lulus dan menangkap mutan  FSM tiga state dengan pemulihan kode ilegal
+LULUS  RTL3-006       SVA lulus dan menangkap mutan  Sinkronisator dua flip-flop
+LULUS  MP03-SEQUENCER SVA lulus dan menangkap mutan  Mini-project Verified Control Sequencer
+LULUS  RTL4-005       SVA lulus dan menangkap mutan  ALU EduRV-32 lengkap (release candidate)
+LULUS  RTL5-003       SVA lulus dan menangkap mutan  Perlindungan x0 di sekeliling bank mentah
+LULUS  RTL5-004       SVA lulus dan menangkap mutan  Register file EduRV-32 lengkap
+LULUS  RTL6-002       SVA lulus dan menangkap mutan  Pembangkit immediate I/S/B/U/J
+
+11/11 latihan lulus dalam 31 detik
+
+== Waveform RTL yang benar
+PASS CH00-AND: 4 pemeriksaan, 0 kegagalan | 676 byte | CH00-AND_benar.vcd
+PASS LIB02: 1018 pemeriksaan, 0 kegagalan | 323255 byte | LIB02_benar.vcd.gz
+PASS MP01-BITFIELD: 240 pemeriksaan, 0 kegagalan | 56410 byte | MP01-BITFIELD_benar.vcd
+PASS MP02-ROUTER: 552 pemeriksaan, 0 kegagalan | 80161 byte | MP02-ROUTER_benar.vcd
+PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan | 30095 byte | MP03-SEQUENCER_benar.vcd
+PASS NP3-GAMBAR31: 8 pemeriksaan, 0 kegagalan | 1029 byte | NP3-GAMBAR31_benar.vcd
+PASS RTL01-001: 28 pemeriksaan, 0 kegagalan | 1405 byte | RTL01-001_benar.vcd
+PASS RTL01-002: 1404 pemeriksaan, 0 kegagalan | 231707 byte | RTL01-002_benar.vcd.gz
+PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan | 10616428 byte | RTL01-003_benar.vcd.gz
+PASS RTL02-001: 1600 pemeriksaan, 0 kegagalan | 78518 byte | RTL02-001_benar.vcd
+PASS RTL02-002: 1088 pemeriksaan, 0 kegagalan | 4897 byte | RTL02-002_benar.vcd
+PASS RTL02-003: 256 pemeriksaan, 0 kegagalan | 18524 byte | RTL02-003_benar.vcd
+PASS RTL02-004: 1025 pemeriksaan, 0 kegagalan | 206023 byte | RTL02-004_benar.vcd.gz
+PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan | 42972 byte | RTL3-001_benar.vcd
+PASS RTL3-002: 614 pemeriksaan, 0 kegagalan | 71342 byte | RTL3-002_benar.vcd
+PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan | 128852 byte | RTL3-003_benar.vcd
+PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan | 194181 byte | RTL3-004_benar.vcd
+PASS RTL3-005: 172 pemeriksaan, 0 kegagalan | 7764 byte | RTL3-005_benar.vcd
+PASS RTL3-006: 508 pemeriksaan, 0 kegagalan | 60139 byte | RTL3-006_benar.vcd
+PASS RTL4-001: 8 pemeriksaan, 0 kegagalan | 1060 byte | RTL4-001_benar.vcd
+PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan | 23883297 byte | RTL4-002_benar.vcd.gz
+PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan | 780857 byte | RTL4-003_benar.vcd.gz
+PASS RTL4-004: 9616 pemeriksaan, 0 kegagalan | 628582 byte | RTL4-004_benar.vcd.gz
+PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan | 1421300 byte | RTL4-005_benar.vcd.gz
+PASS RTL5-001: 4296 pemeriksaan, 0 kegagalan | 668274 byte | RTL5-001_benar.vcd.gz
+PASS RTL5-002: 4296 pemeriksaan, 0 kegagalan | 720689 byte | RTL5-002_benar.vcd.gz
+PASS RTL5-003: 4296 pemeriksaan, 0 kegagalan | 918554 byte | RTL5-003_benar.vcd.gz
+PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan | 706769 byte | RTL5-004_benar.vcd.gz
+PASS RTL5-005: 1396 pemeriksaan, 0 kegagalan | 930918 byte | RTL5-005_benar.vcd.gz
+PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan | 248185 byte | RTL6-001_benar.vcd.gz
+PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan | 279543 byte | RTL6-002_benar.vcd.gz
+PASS RTL6-003: 2032 pemeriksaan, 0 kegagalan | 117216 byte | RTL6-003_benar.vcd
+PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan | 128292 byte | RTL6-004_benar.vcd
+PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan | 1219746 byte | RTL6-005_benar.vcd.gz
+
+== Model acuan Bab 0
+Model acuan Bab 0 terhadap waveform mentah
+
+a b | model | RTL benar
+0 0 |   0   |   0
+0 1 |   0   |   0
+1 0 |   0   |   0
+1 1 |   1   |   1
+
+RTL benar : 4 dari 4 kombinasi, 0 perbedaan
+Mutan OR  : perbedaan pertama a=0 b=1 y=1, model=0
+PASS MODEL-CH00
+
+== Diagram logika
+ 16 diagram konsep, 34/34 rangkaian dari RTL
+
+== Tinjauan nilai X
+TINJAUAN NILAI X, Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+
+terlihat   ctrl_seq sebelum tepi      state=xxx
+TERSAMAR   mask_unit32 op=x           result=00000000
+TERSAMAR   decoder index=x            onehot=00000000
+terlihat   mux_n sel=x                y=00000000 error=1
+TERSAMAR   priority request[7]=x      index=0 valid=1
+terlihat   field_router sel=x         field=0 illegal=1
+terlihat   alu operation=x            result=00000000 illegal=1
+terlihat   imm_gen kind=x             imm=00000000 illegal=1
+terlihat   alu_decode funct7=x        valid=0 illegal=1
+TERSAMAR   ctrl_seq tanpa reset       state=000 setelah 2 tepi
+TERSAMAR   fsm3 tanpa reset           state=00 setelah 2 tepi
+terlihat   counter tanpa reset        count=xxxx setelah 2 tepi
+
+== Notebook
+PASS NB CH01: 31/31 pemeriksaan lulus
+PASS NB CH02: 22/22 pemeriksaan lulus
+PASS NB CH03: 30/30 pemeriksaan lulus
+PASS NB CH04: 45/45 pemeriksaan lulus
+PASS NB CH05: 15/15 pemeriksaan lulus
+PASS NB CH06: 26/26 pemeriksaan lulus
+
+== Ringkasan
+34/34 latihan lulus, 96 mutan -> evidence/RINGKASAN.md
+
+== Matriks tugas asli
+80/80 latihan dan mini-project punya bukti lulus -> final/MATRIKS_TUGAS.md
+
+HASIL: SEMUA LULUS
+keluar 0
+
+Selesai: 2026-12-30 10:58:56 WIB

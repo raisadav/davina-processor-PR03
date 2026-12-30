@@ -1,0 +1,6 @@
+kejadian,retire,sebelum,sesudah
+selesai,1,14,15
+stall,0,15,15
+selesai,1,15,0
+instruksi dibatalkan,0,0,0
+selesai,1,0,1

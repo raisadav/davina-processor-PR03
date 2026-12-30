@@ -1,0 +1,28 @@
+LATIHAN  : RTL3-006 - Sinkronisator dua flip-flop
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 306
+SHA256   : e8eec619116a1a74278f60f33804ad81736013b01def6ba0120746c11ba4c039  CH03/rtl/edurv32_sync2.sv
+SHA256   : 4c6104212f5dccaa748db527247938a9f66bf60ed74a194edde1e2f3a67e5e05  CH03/tb/tb_sync2.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> [105] %Error: ch03_sva.sv:48: Assertion failed in tb_sync2.a.a_latensi: SVA a_latensi: keluaran bukan masukan dua tepi sebelumnya
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_sync2 --prefix Vsim --Mdir /tmp/verilator/RTL3-006_bersih -o sim CH03/rtl/edurv32_sync2.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_sync2.sv
+$ /tmp/verilator/RTL3-006_bersih/sim +seed=306  
+PASS RTL3-006: 508 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_sync2 --prefix Vsim --Mdir /tmp/verilator/RTL3-006_M1 -o sim build/CH03/RTL3-006_sva/M1/edurv32_sync2.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_sync2.sv
+$ /tmp/verilator/RTL3-006_M1/sim +seed=306  +hanya_sva
+[105] %Error: ch03_sva.sv:48: Assertion failed in tb_sync2.a.a_latensi: SVA a_latensi: keluaran bukan masukan dua tepi sebelumnya
+%Error: CH03/assertions/ch03_sva.sv:48: Verilog $stop
+Aborting...
+[kode keluar 1]

@@ -1,0 +1,30 @@
+LATIHAN  : RTL4-005 - ALU EduRV-32 lengkap (release candidate)
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 4905
+SHA256   : 4999884ff5b1c3dba3a64ed5e5bbd392073c90f7e4904fc9a6dd5ae4860cf492  CH04/rtl/edurv32_alu.sv
+SHA256   : b7ce6cc23ff4d39d6f042cade482ee6623ad9ba538a3889c1179ef86074acf92  CH04/assertions/edurv32_alu_invariants.sv
+SHA256   : 14e687e2f67f6b528ac56021df65175eb0dc31706b8f3f64d49c41185ecad1ab  CH04/tb/tb_alu.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M8 -> FAIL t=5621 invariant illegal: op=a r=00000000 z=1 n=0 c=0 v=0 ill=0
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_alu --prefix Vsim --Mdir /tmp/verilator/RTL4-005_bersih -o sim CH04/rtl/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+$ /tmp/verilator/RTL4-005_bersih/sim +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt 
+PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M8 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_alu --prefix Vsim --Mdir /tmp/verilator/RTL4-005_M8 -o sim build/CH04/RTL4-005_sva/M8/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+$ /tmp/verilator/RTL4-005_M8/sim +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt +hanya_sva
+FAIL t=5621 invariant illegal: op=a r=00000000 z=1 n=0 c=0 v=0 ill=0
+[5621] %Fatal: edurv32_alu_invariants.sv:15: Assertion failed in tb_alu.inv.langgar: invariant ALU dilanggar
+%Error: CH04/assertions/edurv32_alu_invariants.sv:15: Verilog $stop
+Aborting...
+[kode keluar 1]

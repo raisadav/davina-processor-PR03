@@ -1,0 +1,141 @@
+LATIHAN  : RTL01-003 - Tinjauan lebar dan signedness, lima potongan
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : c8ab328e600ffcb362e2a164b1ee2abdb3c1a45b5cc9959ec1c08e5c597bb816  CH01/rtl/edurv32_width_review.sv
+SHA256   : 2dbb1f47f6fd7e78f94f18f86a1e717d7096c70480bcafbe98f3132390425ae5  CH01/tb/tb_width_review.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan F1 FAIL -> carry hilang di dalam concat | FAIL t=512 F1 sum: 1 + 255 dapat=0 harap=256
+  [OK   ] mutan F2 FAIL -> nilai signed diperluas dengan nol | FAIL t=32769 F2 ext: pola 80 dapat=128 harap=-128
+  [OK   ] mutan F3 FAIL -> satu operand unsigned membuat seluruh perbandingan unsigned | FAIL t=129 F3 less: 0 < -128 dapat=1 harap=0
+  [OK   ] mutan F4 FAIL -> konstanta 1 selebar 32 bit, wrap tidak terdeteksi | FAIL t=3841 F4 wrap: count=15 dapat=0 harap=1
+  [OK   ] mutan F5 FAIL -> hasil antara 8 bit untuk perkalian 16 bit | FAIL t=641 F5 prod: 2 x 128 dapat=0 harap=256
+  [OK   ] PASS setelah repair -> PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/bersih.vvp CH01/rtl/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/bersih.vvp
+PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 65536 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_width_review CH01/rtl/edurv32_width_review.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH01/rtl/edurv32_width_review.sv; hierarchy -check -top edurv32_width_review; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_width_review; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH01/RTL01-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_width_review ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      370 wires
+      456 wire bits
+        9 public wires
+       95 public wire bits
+        8 ports
+       79 port bits
+      388 cells
+        2   $_ANDNOT_
+       78   $_AND_
+        1   $_MUX_
+      158   $_NAND_
+        1   $_NOT_
+       17   $_ORNOT_
+       11   $_OR_
+       17   $_XNOR_
+      103   $_XOR_
+
+== MUTAN F1: carry hilang di dalam concat ==
+berkas  : edurv32_width_review.sv
+semula  : {1'b0, a_i} + {1'b0, b_i}
+menjadi : {1'b0, a_i + b_i}
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/F1.vvp build/CH01/RTL01-003/F1/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/F1.vvp
+FAIL t=512 F1 sum: 1 + 255 dapat=0 harap=256
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 512  Scope: tb_width_review.gagal
+[kode keluar 1]
+$ verilator --lint-only -Wall -Itools --top-module edurv32_width_review build/CH01/RTL01-003/F1/edurv32_width_review.sv
+(lint TIDAK memberi peringatan)
+
+== MUTAN F2: nilai signed diperluas dengan nol ==
+berkas  : edurv32_width_review.sv
+semula  : {{24{a_i[7]}}, a_i}
+menjadi : {24'b0, a_i}
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/F2.vvp build/CH01/RTL01-003/F2/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/F2.vvp
+FAIL t=32769 F2 ext: pola 80 dapat=128 harap=-128
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 32769  Scope: tb_width_review.gagal
+[kode keluar 1]
+$ verilator --lint-only -Wall -Itools --top-module edurv32_width_review build/CH01/RTL01-003/F2/edurv32_width_review.sv
+(lint TIDAK memberi peringatan)
+
+== MUTAN F3: satu operand unsigned membuat seluruh perbandingan unsigned ==
+berkas  : edurv32_width_review.sv
+semula  : $signed(a_i) < $signed(b_i)
+menjadi : $signed(a_i) < b_i
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/F3.vvp build/CH01/RTL01-003/F3/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/F3.vvp
+FAIL t=129 F3 less: 0 < -128 dapat=1 harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 129  Scope: tb_width_review.gagal
+[kode keluar 1]
+$ verilator --lint-only -Wall -Itools --top-module edurv32_width_review build/CH01/RTL01-003/F3/edurv32_width_review.sv
+(lint TIDAK memberi peringatan)
+
+== MUTAN F4: konstanta 1 selebar 32 bit, wrap tidak terdeteksi ==
+berkas  : edurv32_width_review.sv
+semula  : (count_i + 4'd1) == 4'd0
+menjadi : (count_i + 1) == 0
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/F4.vvp build/CH01/RTL01-003/F4/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/F4.vvp
+FAIL t=3841 F4 wrap: count=15 dapat=0 harap=1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 3841  Scope: tb_width_review.gagal
+[kode keluar 1]
+$ verilator --lint-only -Wall -Itools --top-module edurv32_width_review build/CH01/RTL01-003/F4/edurv32_width_review.sv
+(lint TIDAK memberi peringatan)
+
+== MUTAN F5: hasil antara 8 bit untuk perkalian 16 bit ==
+berkas  : edurv32_width_review.sv
+semula  : logic [15:0] antara;
+menjadi : logic [7:0] antara;
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/F5.vvp build/CH01/RTL01-003/F5/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/F5.vvp
+FAIL t=641 F5 prod: 2 x 128 dapat=0 harap=256
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 641  Scope: tb_width_review.gagal
+[kode keluar 1]
+$ verilator --lint-only -Wall -Itools --top-module edurv32_width_review build/CH01/RTL01-003/F5/edurv32_width_review.sv
+%Warning-WIDTHTRUNC: build/CH01/RTL01-003/F5/edurv32_width_review.sv:18:17: Operator ASSIGNW expects 8 bits on the Assign RHS, but Assign RHS's MUL generates 16 bits.
+                                                                          : ... note: In instance 'edurv32_width_review'
+   18 |   assign antara = {8'b0, a_i} * {8'b0, b_i};
+      |                 ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.054
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Warning-WIDTHEXPAND: build/CH01/RTL01-003/F5/edurv32_width_review.sv:19:17: Operator ASSIGNW expects 16 bits on the Assign RHS, but Assign RHS's VARREF 'antara' generates 8 bits.
+                                                                           : ... note: In instance 'edurv32_width_review'
+   19 |   assign prod_o = antara;
+      |                 ^
+                      ... For warning description see https://verilator.org/warn/WIDTHEXPAND?v=5.054
+                      ... Use "/* verilator lint_off WIDTHEXPAND */" and lint_on around source to disable this message.
+%Error: Exiting due to 2 warning(s)
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_width_review -o build/CH01/RTL01-003/repair.vvp CH01/rtl/edurv32_width_review.sv CH01/tb/tb_width_review.sv
+$ vvp -n build/CH01/RTL01-003/repair.vvp
+PASS RTL01-003: 327680 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 65536 (1s)
+[kode keluar 0]

@@ -1,0 +1,41 @@
+latihan,pemeriksaan,hasil,rincian
+RTL4-001,PASS awal,OK,"PASS RTL4-001: 8 pemeriksaan, 0 kegagalan"
+RTL4-001,lint,OK,
+RTL4-001,sintesis,OK,
+RTL4-001,mutan M1 FAIL,OK,suku b dan carry hilang dari carry-out | FAIL t=4 a=0 b=1 cin=1 dapat=00 harap=2
+RTL4-001,gelombang,OK,evidence/chapter04/RTL4-001_M1_gelombang.svg
+RTL4-001,PASS setelah repair,OK,"PASS RTL4-001: 8 pemeriksaan, 0 kegagalan"
+RTL4-002,PASS awal,OK,"PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan"
+RTL4-002,lint,OK,
+RTL4-002,sintesis,OK,
+RTL4-002,mutan M1 FAIL,OK,rantai carry putus antara bit 1 dan bit 2 | FAIL t=8 W=8 0+3+1 dapat=0 harap=4
+RTL4-002,gelombang,OK,evidence/chapter04/RTL4-002_M1_gelombang.svg
+RTL4-002,PASS setelah repair,OK,"PASS RTL4-002: 131616 pemeriksaan, 0 kegagalan"
+RTL4-003,PASS awal,OK,"PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan"
+RTL4-003,lint,OK,
+RTL4-003,sintesis,OK,
+RTL4-003,mutan M1 FAIL,OK,lupa +1 pada pengurangan | FAIL t=1606 W=5 SUB a=0 b=0 dapat r=31 c=0 v=0 harap r=0 c=1 v=0
+RTL4-003,gelombang,OK,evidence/chapter04/RTL4-003_M1_gelombang.svg
+RTL4-003,mutan M2 FAIL,OK,carry dipakai sebagai overflow | FAIL t=48 W=5 ADD a=1 b=15 dapat r=16 c=0 v=0 harap r=16 c=0 v=1
+RTL4-003,PASS setelah repair,OK,"PASS RTL4-003: 3210 pemeriksaan, 0 kegagalan"
+RTL4-004,PASS awal,OK,"PASS RTL4-004: 9616 pemeriksaan, 0 kegagalan"
+RTL4-004,lint,OK,
+RTL4-004,sintesis,OK,
+RTL4-004,mutan M1 FAIL,OK,SRA mengisi nol seperti SRL | FAIL t=56 op=7 a=80000001 b=00000001 dapat=40000000/1 harap=c0000000
+RTL4-004,gelombang,OK,evidence/chapter04/RTL4-004_M1_gelombang.svg
+RTL4-004,mutan M2 FAIL,OK,SLT dikerjakan unsigned | FAIL t=9 op=8 a=80000001 b=00000000 dapat=00000000/1 harap=00000001
+RTL4-004,PASS setelah repair,OK,"PASS RTL4-004: 9616 pemeriksaan, 0 kegagalan"
+RTL4-005,vektor,OK,
+RTL4-005,PASS awal,OK,"PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan"
+RTL4-005,lint,OK,
+RTL4-005,sintesis,OK,
+RTL4-005,mutan M1 FAIL,OK,satu dependensi carry putus (bit 15 ke 16) | FAIL t=25 op=0 a=00000001 b=7fffffff dapat r=7fff0000 zncvi=00000 harap r=80000000 zncvi=01010
+RTL4-005,mutan M2 FAIL,OK,lupa +1 pada pengurangan | FAIL t=563 op=1 a=00000000 b=00000000 dapat r=ffffffff zncvi=01000 harap r=00000000 zncvi=10100
+RTL4-005,mutan M3 FAIL,OK,carry dipakai sebagai overflow | FAIL t=25 op=0 a=00000001 b=7fffffff dapat r=80000000 zncvi=01000 harap r=80000000 zncvi=01010
+RTL4-005,mutan M4 FAIL,OK,SLT dikerjakan unsigned | FAIL t=4505 op=8 a=00000000 b=80000000 dapat r=00000001 zncvi=00000 harap r=00000000 zncvi=10000
+RTL4-005,gelombang,OK,evidence/chapter04/RTL4-005_M4_gelombang.svg
+RTL4-005,mutan M5 FAIL,OK,SRA dikerjakan sebagai SRL | FAIL t=4009 op=7 a=80000000 b=00000001 dapat r=40000000 zncvi=00000 harap r=c0000000 zncvi=01000
+RTL4-005,mutan M6 FAIL,OK,jarak geser memakai 6 bit | FAIL t=2835 op=5 a=00000001 b=7fffffff dapat r=00000000 zncvi=10000 harap r=80000000 zncvi=01000
+RTL4-005,mutan M7 FAIL,OK,dua kode kontrol memberi operasi yang sama (XOR menjadi OR) | FAIL t=2269 op=4 a=00000001 b=00000001 dapat r=00000001 zncvi=00000 harap r=00000000 zncvi=10000
+RTL4-005,mutan M8 FAIL,OK,default aman untuk kode ilegal dihapus | FAIL t=5621 op=a a=00000000 b=00000000 dapat r=00000000 zncvi=10000 harap r=00000000 zncvi=10001
+RTL4-005,PASS setelah repair,OK,"PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan"

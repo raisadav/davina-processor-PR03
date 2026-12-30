@@ -1,0 +1,183 @@
+$date
+	Tue Dec 29 19:23:54 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_regfile $end
+$var wire 1 ! we_i $end
+$var wire 32 " wdata_i [31:0] $end
+$var wire 5 # waddr_i [4:0] $end
+$var wire 32 $ rdata2_o [31:0] $end
+$var wire 32 % rdata1_o [31:0] $end
+$var wire 5 & raddr2_i [4:0] $end
+$var wire 5 ' raddr1_i [4:0] $end
+$var wire 1 ( clk_i $end
+$scope module dut $end
+$var wire 1 ! we_i $end
+$var wire 32 ) wdata_i [31:0] $end
+$var wire 5 * waddr_i [4:0] $end
+$var wire 5 + raddr2_i [4:0] $end
+$var wire 5 , raddr1_i [4:0] $end
+$var wire 1 ( clk_i $end
+$var reg 32 - rdata1_o [31:0] $end
+$var reg 32 . rdata2_o [31:0] $end
+$upscope $end
+$scope module k $end
+$var wire 1 ! we_i $end
+$var wire 5 / waddr_i [4:0] $end
+$var wire 5 0 raddr2_i [4:0] $end
+$var wire 5 1 raddr1_i [4:0] $end
+$var wire 1 ( clk_i $end
+$scope begin a_kendali $end
+$upscope $end
+$upscope $end
+$scope module uji $end
+$var wire 32 2 rdata1_i [31:0] $end
+$var wire 32 3 rdata2_i [31:0] $end
+$var parameter 1 4 CEK_X $end
+$var parameter 64 5 ID $end
+$var parameter 32 6 N_BIN $end
+$var reg 32 7 a1 [31:0] $end
+$var reg 32 8 a2 [31:0] $end
+$var reg 32 9 b1 [31:0] $end
+$var reg 32 : b2 [31:0] $end
+$var reg 1 ( clk_o $end
+$var reg 32 ; dibaca1 [31:0] $end
+$var reg 32 < dibaca2 [31:0] $end
+$var reg 32 = ditulis [31:0] $end
+$var reg 4 > kenal [3:0] $end
+$var reg 5 ? r1 [4:0] $end
+$var reg 5 @ r2 [4:0] $end
+$var reg 5 A raddr1_o [4:0] $end
+$var reg 5 B raddr2_o [4:0] $end
+$var reg 32 C rng [31:0] $end
+$var reg 5 D wa [4:0] $end
+$var reg 5 E waddr_o [4:0] $end
+$var reg 32 F wd [31:0] $end
+$var reg 32 G wdata_o [31:0] $end
+$var reg 1 H we $end
+$var reg 1 ! we_o $end
+$var integer 32 I fd [31:0] $end
+$var reg 32 J n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 K i [31:0] $end
+$upscope $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 L i [31:0] $end
+$upscope $end
+$scope task banding $end
+$upscope $end
+$scope task catat $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10000 6
+b101001001010100010011000011010100101101001100000011000000110100 5
+14
+$end
+#0
+$dumpvars
+b0 L
+b10000 K
+b0 J
+b10000000000000000000000000000011 I
+0H
+b0 G
+b0 F
+b0 E
+b0 D
+b1010110000000 C
+b0 B
+b0 A
+b11111 @
+b1 ?
+b0 >
+b0 =
+b0 <
+b0 ;
+b0 :
+b0 9
+b0 8
+b0 7
+b0 3
+bx 2
+b0 1
+b0 0
+b0 /
+b0 .
+bx -
+b0 ,
+b0 +
+b0 *
+b0 )
+0(
+b0 '
+b0 &
+bx %
+b0 $
+b0 #
+b0 "
+0!
+$end
+#5
+1(
+#10
+bx $
+bx .
+bx 3
+b11111 &
+b11111 +
+b11111 0
+b11111 B
+b1 '
+b1 ,
+b1 1
+b1 A
+0(
+#11
+b10 J
+#15
+1(
+#16
+b1111 >
+b0 @
+b0 ?
+b10100101101001010000000000000000 F
+1H
+b10000000000000000000000000000000 <
+b10 ;
+b100 J
+#20
+b0 $
+b0 .
+b0 3
+b0 &
+b0 +
+b0 0
+b0 B
+b0 '
+b0 ,
+b0 1
+b0 A
+b10100101101001010000000000000000 "
+b10100101101001010000000000000000 )
+b10100101101001010000000000000000 G
+1!
+0(
+#21
+b101 J

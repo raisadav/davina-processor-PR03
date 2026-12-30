@@ -1,0 +1,28 @@
+LATIHAN  : RTL3-002 - Register berparameter dengan enable dan reset
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 302
+SHA256   : 3beb56d3a1d16eec612cd94af1184752a3ed57b97ee20468d70c9cd278889c6f  CH03/rtl/edurv32_reg_en.sv
+SHA256   : a919e77248895320a26a0b9d950327b8d6cad62706047af3461146a1a73492cb  CH03/tb/tb_reg_en.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> [55] %Error: ch03_sva.sv:9: Assertion failed in tb_reg_en.a32.a_tahan: SVA a_tahan: nilai berubah saat enable=0
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_reg_en --prefix Vsim --Mdir /tmp/verilator/RTL3-002_bersih -o sim CH03/rtl/edurv32_reg_en.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_reg_en.sv
+$ /tmp/verilator/RTL3-002_bersih/sim +seed=302  
+PASS RTL3-002: 614 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_reg_en --prefix Vsim --Mdir /tmp/verilator/RTL3-002_M1 -o sim build/CH03/RTL3-002_sva/M1/edurv32_reg_en.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_reg_en.sv
+$ /tmp/verilator/RTL3-002_M1/sim +seed=302  +hanya_sva
+[55] %Error: ch03_sva.sv:9: Assertion failed in tb_reg_en.a32.a_tahan: SVA a_tahan: nilai berubah saat enable=0
+%Error: CH03/assertions/ch03_sva.sv:9: Verilog $stop
+Aborting...
+[kode keluar 1]

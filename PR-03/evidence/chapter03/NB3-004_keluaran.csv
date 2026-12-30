@@ -1,0 +1,5 @@
+state,load_enable,execute_enable,done
+IDLE,0,0,0
+LOAD,1,0,0
+EXECUTE,0,1,0
+DONE,0,0,1

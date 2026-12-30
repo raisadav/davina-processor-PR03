@@ -1,0 +1,11 @@
+urutan,tercakup
+reset dari setiap state,True
+jalur sah lengkap,True
+IDLE tanpa start,True
+LOAD tertunda,True
+EXECUTE tertunda,True
+start berulang di LOAD,True
+start saat DONE diabaikan,True
+load_done palsu di IDLE,True
+exec_done palsu di LOAD,True
+"kode ilegal pulih (diuji di RTL, kode 4..7)",True

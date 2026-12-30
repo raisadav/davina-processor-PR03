@@ -1,0 +1,301 @@
+LATIHAN  : RTL6-002 - Pembangkit immediate I/S/B/U/J
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 6002
+SHA256   : 9a8ba5e81cea6d8039563e2d1354677054d70d9548d7a7a85621895bb7b97add  CH06/rtl/edurv32_imm_gen.sv
+SHA256   : 1da010ce36dc0e8a7b6e452d51b52a141dabf47c090ffc631571c0770d03dcf7  CH06/assertions/decode_invariants.sv
+SHA256   : 73ab6519b69bf5897a427cd49275d9da4ecfe018c4201817229d5fff022622f7  CH06/tb/tb_imm_gen.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> instruction[7] hilang dari immediate B | FAIL t=877 B:-2 instr=ff487fe3 jenis=2 dapat=fffff7fe/0 harap=fffffffe/0
+  [OK   ] mutan M2 FAIL -> bit 11 dan bit 12 immediate B tertukar | FAIL t=873 B:-4096 instr=80398063 jenis=2 dapat=ffffe800/0 harap=fffff000/0
+  [OK   ] gelombang -> evidence/chapter06/RTL6-002_M2_gelombang.svg
+  [OK   ] mutan M3 FAIL -> nol struktural di bit 0 immediate B terlupa | FAIL t=873 B:-4096 instr=80398063 jenis=2 dapat=fffff800/0 harap=fffff000/0
+  [OK   ] mutan M4 FAIL -> immediate I negatif diperluas dengan nol | FAIL t=1 I:-2048 instr=80081293 jenis=0 dapat=00000800/0 harap=fffff800/0
+  [OK   ] mutan M5 FAIL -> immediate S mengambil field rs2, bukan rd | FAIL t=437 S:-2048 instr=804f2023 jenis=1 dapat=fffff804/0 harap=fffff800/0
+  [OK   ] mutan M6 FAIL -> bit 11 immediate J diambil dari bit tanda | FAIL t=1761 J:-1048576 instr=8000086f jenis=4 dapat=fff00800/0 harap=fff00000/0
+  [OK   ] mutan M7 FAIL -> immediate U diletakkan di bit rendah | FAIL t=1309 U:-2147483648 instr=80000e37 jenis=3 dapat=00080000/0 harap=80000000/0
+  [OK   ] PASS setelah repair -> PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH06/model/decode_model.py imm evidence/chapter06/RTL6-002_vektor.txt 6002 200
+1166 vektor -> evidence/chapter06/RTL6-002_vektor.txt (seed 6002)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/bersih.vvp CH06/rtl/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/bersih.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2332 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_imm_gen CH06/rtl/edurv32_imm_gen.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH06/rtl/edurv32_imm_gen.sv; hierarchy -check -top edurv32_imm_gen; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_imm_gen; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH06/RTL6-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_imm_gen ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       53 wires
+      117 wire bits
+        4 public wires
+       68 public wire bits
+        4 ports
+       68 port bits
+       82 cells
+        5   $_ANDNOT_
+       11   $_AND_
+        2   $_MUX_
+       57   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        2   $_ORNOT_
+        2   $_OR_
+
+== MUTAN M1: instruction[7] hilang dari immediate B ==
+berkas  : edurv32_imm_gen.sv
+semula  : instruction_i[31], instruction_i[7], instruction_i[30:25]
+menjadi : instruction_i[31], 1'b0, instruction_i[30:25]
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M1.vvp build/CH06/RTL6-002/M1/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M1/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M1.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+FAIL t=877 B:-2 instr=ff487fe3 jenis=2 dapat=fffff7fe/0 harap=fffffffe/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 877  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+
+== MUTAN M2: bit 11 dan bit 12 immediate B tertukar ==
+berkas  : edurv32_imm_gen.sv
+semula  : {{19{instruction_i[31]}}, instruction_i[31], instruction_i[7],
+menjadi : {{19{instruction_i[31]}}, instruction_i[7], instruction_i[31],
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M2.vvp build/CH06/RTL6-002/M2/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M2/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M2.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv +vcd=build/CH06/RTL6-002/M2.vcd
+FAIL t=873 B:-4096 instr=80398063 jenis=2 dapat=ffffe800/0 harap=fffff000/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 873  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+gelombang: evidence/chapter06/RTL6-002_M2_gelombang.svg
+
+== MUTAN M3: nol struktural di bit 0 immediate B terlupa ==
+berkas  : edurv32_imm_gen.sv
+semula  : {{19{instruction_i[31]}}, instruction_i[31], instruction_i[7], instruction_i[30:25], instruction_i[11:8], 1'b0}
+menjadi : {{20{instruction_i[31]}}, instruction_i[31], instruction_i[7], instruction_i[30:25], instruction_i[11:8]}
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M3.vvp build/CH06/RTL6-002/M3/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M3/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M3.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+FAIL t=873 B:-4096 instr=80398063 jenis=2 dapat=fffff800/0 harap=fffff000/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 873  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+
+== MUTAN M4: immediate I negatif diperluas dengan nol ==
+berkas  : edurv32_imm_gen.sv
+semula  : {{20{instruction_i[31]}}, instruction_i[31:20]}
+menjadi : {20'b0, instruction_i[31:20]}
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M4.vvp build/CH06/RTL6-002/M4/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M4/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M4.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+FAIL t=1 I:-2048 instr=80081293 jenis=0 dapat=00000800/0 harap=fffff800/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+
+== MUTAN M5: immediate S mengambil field rs2, bukan rd ==
+berkas  : edurv32_imm_gen.sv
+semula  : instruction_i[31:25], instruction_i[11:7]}
+menjadi : instruction_i[31:25], instruction_i[24:20]}
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M5.vvp build/CH06/RTL6-002/M5/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M5/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M5.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+FAIL t=437 S:-2048 instr=804f2023 jenis=1 dapat=fffff804/0 harap=fffff800/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 437  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+
+== MUTAN M6: bit 11 immediate J diambil dari bit tanda ==
+berkas  : edurv32_imm_gen.sv
+semula  : instruction_i[19:12], instruction_i[20],
+menjadi : instruction_i[19:12], instruction_i[31],
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M6.vvp build/CH06/RTL6-002/M6/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M6/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M6.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+FAIL t=1761 J:-1048576 instr=8000086f jenis=4 dapat=fff00800/0 harap=fff00000/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1761  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+
+== MUTAN M7: immediate U diletakkan di bit rendah ==
+berkas  : edurv32_imm_gen.sv
+semula  : {instruction_i[31:12], 12'b0}
+menjadi : {12'b0, instruction_i[31:12]}
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/M7.vvp build/CH06/RTL6-002/M7/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+build/CH06/RTL6-002/M7/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/M7.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+FAIL t=1309 U:-2147483648 instr=80000e37 jenis=3 dapat=00080000/0 harap=80000000/0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1309  Scope: tb_imm_gen.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_imm_gen -o build/CH06/RTL6-002/repair.vvp CH06/rtl/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-002/repair.vvp +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv
+PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2332 (1s)
+[kode keluar 0]

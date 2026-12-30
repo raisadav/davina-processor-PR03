@@ -1,0 +1,28 @@
+LATIHAN  : MP03-SEQUENCER - Mini-project Verified Control Sequencer
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 3703
+SHA256   : ff0a0ca397222ce9ee099d75756de5b18985fbcec413f860debd79e180f0a4b1  CH03/rtl/edurv32_ctrl_seq.sv
+SHA256   : e756a91fdc1d781610a9971c95dc07cef8ba6adc25a93d621d77f94da3989a0a  CH03/tb/tb_ctrl_seq.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> [85] %Error: ch03_sva.sv:60: Assertion failed in tb_ctrl_seq.a.a_ke_execute: SVA a_ke_execute: LOAD+complete harus ke EXECUTE
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_ctrl_seq --prefix Vsim --Mdir /tmp/verilator/MP03-SEQUENCER_bersih -o sim CH03/rtl/edurv32_ctrl_seq.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_ctrl_seq.sv
+$ /tmp/verilator/MP03-SEQUENCER_bersih/sim +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt 
+PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_ctrl_seq --prefix Vsim --Mdir /tmp/verilator/MP03-SEQUENCER_M1 -o sim build/CH03/MP03-SEQUENCER_sva/M1/edurv32_ctrl_seq.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_ctrl_seq.sv
+$ /tmp/verilator/MP03-SEQUENCER_M1/sim +seed=3703 +vec=evidence/chapter03/MP03_jejak.txt +hanya_sva
+[85] %Error: ch03_sva.sv:60: Assertion failed in tb_ctrl_seq.a.a_ke_execute: SVA a_ke_execute: LOAD+complete harus ke EXECUTE
+%Error: CH03/assertions/ch03_sva.sv:60: Verilog $stop
+Aborting...
+[kode keluar 1]

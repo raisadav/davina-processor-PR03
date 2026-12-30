@@ -1,0 +1,33 @@
+LATIHAN  : RTL5-003 - Perlindungan x0 di sekeliling bank mentah
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 503
+SHA256   : f9e19bcc5caa2240353cda1a72c56bc9ab58156961a84a5525933142e475664a  CH05/rtl/edurv32_rf_1w2r.sv
+SHA256   : 7eaaf659483446f1cea1a9fe2f72ff8f0eeb8afe04d8c256ec9558ca0562cfc1  CH05/rtl/edurv32_rf_x0.sv
+SHA256   : 840e8313d87f9c762c58d00a0fe3437921adf0bb43a5024c9745bf23891eb9dc  CH05/assertions/rf_kendali_dikenal.sv
+SHA256   : 06b3b2086ecc222565495d25580d99c09d4c7a7c6a44520810dc22577b80f85c  CH05/tb/rf_penguji.sv
+SHA256   : 08bc4917f9afbd7fdc22dadeb67622ebf6ffbdf19b8dd0f7e9ec8c4292625648  CH05/tb/tb_rf_x0.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> [345] %Error: sva_regfile.sv:13: Assertion failed in tb_rf_x0.a.a_x0_port1: SVA a_x0_port1: x0 tidak nol di port 1
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_rf_x0 --prefix Vsim --Mdir /tmp/verilator/RTL5-003_bersih -o sim CH05/rtl/edurv32_rf_1w2r.sv CH05/rtl/edurv32_rf_x0.sv CH05/assertions/sva_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_rf_x0.sv
+$ /tmp/verilator/RTL5-003_bersih/sim +seed=503 +vec=evidence/chapter05/RTL5-003_vektor.txt 
+CAKUPAN ra1 x0/rendah/tinggi=31/544/499 ra2=39/491/544 wa=63/492/519 we 1/0=623/451
+CAKUPAN tabrakan p1/p2=168/165 alamat sama=245 tulis x0=15 tahan terlihat=84; ditulis=ffffffff dibaca1=ffffffff dibaca2=ffffffff
+PASS RTL5-003: 4296 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_rf_x0 --prefix Vsim --Mdir /tmp/verilator/RTL5-003_M1 -o sim CH05/rtl/edurv32_rf_1w2r.sv build/CH05/RTL5-003_sva/M1/edurv32_rf_x0.sv CH05/assertions/sva_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_rf_x0.sv
+$ /tmp/verilator/RTL5-003_M1/sim +seed=503 +vec=evidence/chapter05/RTL5-003_vektor.txt +hanya_sva
+[345] %Error: sva_regfile.sv:13: Assertion failed in tb_rf_x0.a.a_x0_port1: SVA a_x0_port1: x0 tidak nol di port 1
+%Error: CH05/assertions/sva_regfile.sv:13: Verilog $stop
+Aborting...
+[kode keluar 1]

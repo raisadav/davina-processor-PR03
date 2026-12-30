@@ -1,0 +1,11 @@
+instruksi,fungsi ALU,operand B,signedness penting,status berguna saat verifikasi
+ADD / ADDI,ADD,register / immediate,tidak (hasil bit sama),"carry, overflow"
+SUB,SUB,register,tidak (hasil bit sama),"zero (sama), carry (tanpa borrow), overflow"
+AND / ANDI,AND,register / immediate,tidak,zero
+OR / ORI,OR,register / immediate,tidak,zero
+XOR / XORI,XOR,register / immediate,tidak,zero (operand sama)
+SLL / SLLI,SLL,register / shamt,tidak,"zero, negative"
+SRL / SRLI,SRL,register / shamt,ya: isi nol,negative = 0 bila shamt > 0
+SRA / SRAI,SRA,register / shamt,ya: isi tanda,negative = tanda A
+SLT / SLTI,SLT,register / immediate,ya: signed,zero (tidak kurang dari)
+SLTU / SLTIU,SLTU,register / immediate,ya: unsigned,zero (tidak kurang dari)

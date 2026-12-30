@@ -1,0 +1,77 @@
+LATIHAN  : RTL3-001 - Flip-flop D satu bit
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 301
+SHA256   : 7cfaccb1e86ed861c3592cf8c23c53efb8dff78405a9ee414f4db473cf6dadab  CH03/rtl/edurv32_dff.sv
+SHA256   : 2577ccc40702d381a24e1b12f742c47bfa45c43e5b7b4dfea89348229addb59c  CH03/tb/tb_dff.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M9 FAIL -> memakai tepi turun | FAIL t=6 tangkap awal d=0 q=x harap=0
+  [OK   ] gelombang -> evidence/chapter03/RTL3-001_M9_gelombang.svg
+  [OK   ] mutan M1 FAIL -> latch transparan, bukan flip-flop | FAIL t=7 d berubah saat clk tinggi d=1 q=1 harap=0
+  [OK   ] PASS setelah repair -> PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_dff -o build/CH03/RTL3-001/bersih.vvp CH03/rtl/edurv32_dff.sv CH03/tb/tb_dff.sv
+$ vvp -n build/CH03/RTL3-001/bersih.vvp +seed=301
+PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2006 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_dff CH03/rtl/edurv32_dff.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH03/rtl/edurv32_dff.sv; hierarchy -check -top edurv32_dff; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_dff; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH03/RTL3-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_dff ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+        3 wire bits
+        3 public wires
+        3 public wire bits
+        3 ports
+        3 port bits
+        1 cells
+        1   $_DFF_P_
+
+== MUTAN M9: memakai tepi turun ==
+berkas  : edurv32_dff.sv
+semula  : @(posedge clk_i)
+menjadi : @(negedge clk_i)
+$ iverilog -g2012 -Wall -Itools -s tb_dff -o build/CH03/RTL3-001/M9.vvp build/CH03/RTL3-001/M9/edurv32_dff.sv CH03/tb/tb_dff.sv
+$ vvp -n build/CH03/RTL3-001/M9.vvp +seed=301  +vcd=build/CH03/RTL3-001/M9.vcd
+FAIL t=6 tangkap awal d=0 q=x harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 6  Scope: tb_dff.gagal
+[kode keluar 1]
+gelombang: evidence/chapter03/RTL3-001_M9_gelombang.svg
+
+== MUTAN M1: latch transparan, bukan flip-flop ==
+berkas  : edurv32_dff.sv
+semula  : always_ff @(posedge clk_i) q_o <= d_i;
+menjadi : always_latch if (clk_i) q_o = d_i;
+$ iverilog -g2012 -Wall -Itools -s tb_dff -o build/CH03/RTL3-001/M1.vvp build/CH03/RTL3-001/M1/edurv32_dff.sv CH03/tb/tb_dff.sv
+$ vvp -n build/CH03/RTL3-001/M1.vvp +seed=301
+FAIL t=7 d berubah saat clk tinggi d=1 q=1 harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 7  Scope: tb_dff.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_dff -o build/CH03/RTL3-001/repair.vvp CH03/rtl/edurv32_dff.sv CH03/tb/tb_dff.sv
+$ vvp -n build/CH03/RTL3-001/repair.vvp +seed=301
+PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2006 (1s)
+[kode keluar 0]

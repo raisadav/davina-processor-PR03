@@ -1,0 +1,50 @@
+latihan,pemeriksaan,hasil,rincian
+RTL6-001,vektor,OK,
+RTL6-001,PASS awal,OK,"PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan"
+RTL6-001,lint,OK,
+RTL6-001,sintesis,OK,
+RTL6-001,mutan M1 FAIL,OK,rs1 diambil dari [24:20] | FAIL t=1 add_x7_x5_x12 instr=00c283b3 dapat op=33 rd=7 f3=0 rs1=12 rs2=12 f7=00 harap op=33 rd=7 f3=0 rs1=5 rs2=12 f7=00
+RTL6-001,gelombang,OK,evidence/chapter06/RTL6-001_M1_gelombang.svg
+RTL6-001,mutan M2 FAIL,OK,rd diambil dari potongan immediate [12:8] | FAIL t=1 add_x7_x5_x12 instr=00c283b3 dapat op=33 rd=3 f3=0 rs1=5 rs2=12 f7=00 harap op=33 rd=7 f3=0 rs1=5 rs2=12 f7=00
+RTL6-001,mutan M3 FAIL,OK,funct3 bergeser satu bit | FAIL t=6 lw_x1_0(x2) instr=00012083 dapat op=03 rd=1 f3=4 rs1=2 rs2=0 f7=00 harap op=03 rd=1 f3=2 rs1=2 rs2=0 f7=00
+RTL6-001,PASS setelah repair,OK,"PASS RTL6-001: 1108 pemeriksaan, 0 kegagalan"
+RTL6-002,vektor,OK,
+RTL6-002,PASS awal,OK,"PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan"
+RTL6-002,lint,OK,
+RTL6-002,sintesis,OK,
+RTL6-002,mutan M1 FAIL,OK,instruction[7] hilang dari immediate B | FAIL t=877 B:-2 instr=ff487fe3 jenis=2 dapat=fffff7fe/0 harap=fffffffe/0
+RTL6-002,mutan M2 FAIL,OK,bit 11 dan bit 12 immediate B tertukar | FAIL t=873 B:-4096 instr=80398063 jenis=2 dapat=ffffe800/0 harap=fffff000/0
+RTL6-002,gelombang,OK,evidence/chapter06/RTL6-002_M2_gelombang.svg
+RTL6-002,mutan M3 FAIL,OK,nol struktural di bit 0 immediate B terlupa | FAIL t=873 B:-4096 instr=80398063 jenis=2 dapat=fffff800/0 harap=fffff000/0
+RTL6-002,mutan M4 FAIL,OK,immediate I negatif diperluas dengan nol | FAIL t=1 I:-2048 instr=80081293 jenis=0 dapat=00000800/0 harap=fffff800/0
+RTL6-002,mutan M5 FAIL,OK,"immediate S mengambil field rs2, bukan rd | FAIL t=437 S:-2048 instr=804f2023 jenis=1 dapat=fffff804/0 harap=fffff800/0"
+RTL6-002,mutan M6 FAIL,OK,bit 11 immediate J diambil dari bit tanda | FAIL t=1761 J:-1048576 instr=8000086f jenis=4 dapat=fff00800/0 harap=fff00000/0
+RTL6-002,mutan M7 FAIL,OK,immediate U diletakkan di bit rendah | FAIL t=1309 U:-2147483648 instr=80000e37 jenis=3 dapat=00080000/0 harap=80000000/0
+RTL6-002,PASS setelah repair,OK,"PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan"
+RTL6-003,vektor,OK,
+RTL6-003,PASS awal,OK,"PASS RTL6-003: 2032 pemeriksaan, 0 kegagalan"
+RTL6-003,lint,OK,
+RTL6-003,sintesis,OK,
+RTL6-003,mutan M1 FAIL,OK,funct7 diabaikan: SUB menjadi ADD | FAIL t=433 opcode=0110011 f3=000 f7=0100000 dapat op=0 imm=0 v=1 i=0 harap op=1 imm=0 v=1 i=0
+RTL6-003,mutan M2 FAIL,OK,SRA dikerjakan sebagai SRL | FAIL t=1073 opcode=0110011 f3=101 f7=0100000 dapat op=6 imm=0 v=1 i=0 harap op=7 imm=0 v=1 i=0
+RTL6-003,mutan M3 FAIL,OK,LOAD ditandai ilegal aritmetika | FAIL t=25 opcode=0000011 f3=000 f7=0000000 dapat op=0 imm=0 v=0 i=1 harap op=0 imm=0 v=0 i=0
+RTL6-003,mutan M4 FAIL,OK,kode ALU dinomori ulang: AND dan OR bertukar | FAIL t=1169 opcode=0110011 f3=110 f7=0000000 dapat op=2 imm=0 v=1 i=0 harap op=3 imm=0 v=1 i=0
+RTL6-003,gelombang,OK,evidence/chapter06/RTL6-003_M4_gelombang.svg
+RTL6-003,PASS setelah repair,OK,"PASS RTL6-003: 2032 pemeriksaan, 0 kegagalan"
+RTL6-004,vektor,OK,
+RTL6-004,PASS awal,OK,"PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan"
+RTL6-004,lint,OK,
+RTL6-004,sintesis,OK,
+RTL6-004,mutan M1 FAIL,OK,SLLI dengan bit atas salah diterima | FAIL t=282 opcode=0010011 f3=001 f7=0000001 dapat op=5 imm=1 v=1 i=0 harap op=0 imm=1 v=0 i=1
+RTL6-004,mutan M2 FAIL,OK,SRAI dikerjakan sebagai SRLI | FAIL t=825 opcode=0010011 f3=101 f7=0100000 dapat op=6 imm=1 v=1 i=0 harap op=7 imm=1 v=1 i=0
+RTL6-004,gelombang,OK,evidence/chapter06/RTL6-004_M2_gelombang.svg
+RTL6-004,PASS setelah repair,OK,"PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan"
+RTL6-005,vektor,OK,
+RTL6-005,PASS awal,OK,"PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan"
+RTL6-005,lint,OK,
+RTL6-005,sintesis,OK,
+RTL6-005,mutan M1 FAIL,OK,"SUB menjadi ADD, terlihat pada kata jangkar | FAIL t=331 jangkar-sub decode: instr=40c283b3 dapat rd=7 op=0 imm/v/i/r=0101 harap rd=7 op=1 0101"
+RTL6-005,gelombang,OK,evidence/chapter06/RTL6-005_M1_gelombang.svg
+RTL6-005,mutan M2 FAIL,OK,rs1 dan rs2 tertukar | FAIL t=321 jangkar-add operand: instr=00c283b3 dapat a=0000000b b=00000007 harap a=00000007 b=0000000b
+RTL6-005,mutan M3 FAIL,OK,OP-IMM dianggap hasil tipe R yang sah | FAIL t=471 op-imm decode: instr=fff28293 dapat rd=5 op=0 imm/v/i/r=1101 harap rd=5 op=0 1100
+RTL6-005,PASS setelah repair,OK,"PASS RTL6-005: 1020 pemeriksaan, 0 kegagalan"

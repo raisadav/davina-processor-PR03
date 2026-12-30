@@ -1,0 +1,333 @@
+LATIHAN  : RTL4-005 - ALU EduRV-32 lengkap (release candidate)
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 4905
+SHA256   : 4999884ff5b1c3dba3a64ed5e5bbd392073c90f7e4904fc9a6dd5ae4860cf492  CH04/rtl/edurv32_alu.sv
+SHA256   : b7ce6cc23ff4d39d6f042cade482ee6623ad9ba538a3889c1179ef86074acf92  CH04/assertions/edurv32_alu_invariants.sv
+SHA256   : 14e687e2f67f6b528ac56021df65175eb0dc31706b8f3f64d49c41185ecad1ab  CH04/tb/tb_alu.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> satu dependensi carry putus (bit 15 ke 16) | FAIL t=25 op=0 a=00000001 b=7fffffff dapat r=7fff0000 zncvi=00000 harap r=80000000 zncvi=01010
+  [OK   ] mutan M2 FAIL -> lupa +1 pada pengurangan | FAIL t=563 op=1 a=00000000 b=00000000 dapat r=ffffffff zncvi=01000 harap r=00000000 zncvi=10100
+  [OK   ] mutan M3 FAIL -> carry dipakai sebagai overflow | FAIL t=25 op=0 a=00000001 b=7fffffff dapat r=80000000 zncvi=01000 harap r=80000000 zncvi=01010
+  [OK   ] mutan M4 FAIL -> SLT dikerjakan unsigned | FAIL t=4505 op=8 a=00000000 b=80000000 dapat r=00000001 zncvi=00000 harap r=00000000 zncvi=10000
+  [OK   ] gelombang -> evidence/chapter04/RTL4-005_M4_gelombang.svg
+  [OK   ] mutan M5 FAIL -> SRA dikerjakan sebagai SRL | FAIL t=4009 op=7 a=80000000 b=00000001 dapat r=40000000 zncvi=00000 harap r=c0000000 zncvi=01000
+  [OK   ] mutan M6 FAIL -> jarak geser memakai 6 bit | FAIL t=2835 op=5 a=00000001 b=7fffffff dapat r=00000000 zncvi=10000 harap r=80000000 zncvi=01000
+  [OK   ] mutan M7 FAIL -> dua kode kontrol memberi operasi yang sama (XOR menjadi OR) | FAIL t=2269 op=4 a=00000001 b=00000001 dapat r=00000001 zncvi=00000 harap r=00000000 zncvi=10000
+  [OK   ] mutan M8 FAIL -> default aman untuk kode ilegal dihapus | FAIL t=5621 op=a a=00000000 b=00000000 dapat r=00000000 zncvi=10000 harap r=00000000 zncvi=10001
+  [OK   ] PASS setelah repair -> PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH04/model/alu_model.py evidence/chapter04/ALU_vektor.txt 4905 200
+5072 vektor -> evidence/chapter04/ALU_vektor.txt (seed 4905)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/bersih.vvp CH04/rtl/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/bersih.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10144 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_alu CH04/rtl/edurv32_alu.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH04/rtl/edurv32_alu.sv; hierarchy -check -top edurv32_alu; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_alu; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH04/RTL4-005/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1295 wires
+     1391 wire bits
+        9 public wires
+      105 public wire bits
+        9 ports
+      105 port bits
+     1322 cells
+       63   $_ANDNOT_
+      297   $_AND_
+      221   $_MUX_
+      436   $_NAND_
+        6   $_NOR_
+        5   $_NOT_
+       80   $_ORNOT_
+      131   $_OR_
+       64   $_XNOR_
+       19   $_XOR_
+
+== MUTAN M1: satu dependensi carry putus (bit 15 ke 16) ==
+berkas  : edurv32_alu.sv
+semula  : arithmetic  = {1'b0, a_i} + {1'b0, b_effective} + {32'b0, subtract};
+menjadi : arithmetic  = {{1'b0, a_i[31:16]} + {1'b0, b_effective[31:16]}, a_i[15:0] + b_effective[15:0] + {15'b0, subtract}};
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M1.vvp build/CH04/RTL4-005/M1/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M1/edurv32_alu.sv:39: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:39: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_effective[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:39: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:39: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_effective[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M1/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M1.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=25 op=0 a=00000001 b=7fffffff dapat r=7fff0000 zncvi=00000 harap r=80000000 zncvi=01010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 25  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== MUTAN M2: lupa +1 pada pengurangan ==
+berkas  : edurv32_alu.sv
+semula  : + {32'b0, subtract}
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M2.vvp build/CH04/RTL4-005/M2/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M2/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M2/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M2.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=563 op=1 a=00000000 b=00000000 dapat r=ffffffff zncvi=01000 harap r=00000000 zncvi=10100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 563  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== MUTAN M3: carry dipakai sebagai overflow ==
+berkas  : edurv32_alu.sv
+semula  : overflow_o = add_overflow;
+menjadi : overflow_o = arithmetic[32];
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M3.vvp build/CH04/RTL4-005/M3/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M3/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:48: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M3/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M3.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=25 op=0 a=00000001 b=7fffffff dapat r=80000000 zncvi=01000 harap r=80000000 zncvi=01010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 25  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== MUTAN M4: SLT dikerjakan unsigned ==
+berkas  : edurv32_alu.sv
+semula  : ($signed(a_i) < $signed(b_i))
+menjadi : (a_i < b_i)
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M4.vvp build/CH04/RTL4-005/M4/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M4/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M4/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M4.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt +vcd=build/CH04/RTL4-005/M4.vcd
+FAIL t=4505 op=8 a=00000000 b=80000000 dapat r=00000001 zncvi=00000 harap r=00000000 zncvi=10000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4505  Scope: tb_alu.gagal
+[kode keluar 1]
+gelombang: evidence/chapter04/RTL4-005_M4_gelombang.svg
+
+== MUTAN M5: SRA dikerjakan sebagai SRL ==
+berkas  : edurv32_alu.sv
+semula  : $signed(a_i) >>> b_i[4:0]
+menjadi : a_i >> b_i[4:0]
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M5.vvp build/CH04/RTL4-005/M5/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M5/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M5/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M5.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=4009 op=7 a=80000000 b=00000001 dapat r=40000000 zncvi=00000 harap r=c0000000 zncvi=01000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4009  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== MUTAN M6: jarak geser memakai 6 bit ==
+berkas  : edurv32_alu.sv
+semula  : a_i << b_i[4:0]
+menjadi : a_i << b_i[5:0]
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M6.vvp build/CH04/RTL4-005/M6/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M6/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M6/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M6.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=2835 op=5 a=00000001 b=7fffffff dapat r=00000000 zncvi=10000 harap r=80000000 zncvi=01000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 2835  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== MUTAN M7: dua kode kontrol memberi operasi yang sama (XOR menjadi OR) ==
+berkas  : edurv32_alu.sv
+semula  : result_o = a_i ^ b_i;
+menjadi : result_o = a_i | b_i;
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M7.vvp build/CH04/RTL4-005/M7/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M7/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M7/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M7.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=2269 op=4 a=00000001 b=00000001 dapat r=00000001 zncvi=00000 harap r=00000000 zncvi=10000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 2269  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== MUTAN M8: default aman untuk kode ilegal dihapus ==
+berkas  : edurv32_alu.sv
+semula  : result_o   = 32'b0;
+        carry_o    = 1'b0;
+        overflow_o = 1'b0;
+        illegal_o  = 1'b1;
+menjadi : result_o   = arithmetic[31:0];
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/M8.vvp build/CH04/RTL4-005/M8/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+build/CH04/RTL4-005/M8/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:64: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+build/CH04/RTL4-005/M8/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/M8.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+FAIL t=5621 op=a a=00000000 b=00000000 dapat r=00000000 zncvi=10000 harap r=00000000 zncvi=10001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5621  Scope: tb_alu.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu -o build/CH04/RTL4-005/repair.vvp CH04/rtl/edurv32_alu.sv CH04/assertions/edurv32_alu_invariants.sv CH04/tb/tb_alu.sv
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH04/RTL4-005/repair.vvp +seed=4905 +vec=evidence/chapter04/ALU_vektor.txt
+PASS RTL4-005: 5072 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10144 (1s)
+[kode keluar 0]

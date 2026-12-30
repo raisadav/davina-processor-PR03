@@ -1,0 +1,6 @@
+mutan,siklus,urutan pembeda,terlihat,harap,dapat
+x0,1,"we=0 wa=0 ra=0,0",sebelum,"(0, 0)","(None, None)"
+port2,1,"we=0 wa=0 ra=0,1",sebelum,"(0, None)","(0, 0)"
+we,1,"we=0 wa=1 ra=0,1",sesudah,"(0, None)","(0, 7)"
+indeks,1,"we=1 wa=1 ra=0,1",sesudah,"(0, 7)","(0, None)"
+write-through,1,"we=1 wa=1 ra=0,1",sebelum,"(0, None)","(0, 7)"

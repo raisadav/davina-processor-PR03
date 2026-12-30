@@ -1,0 +1,140 @@
+$date
+	Tue Dec 29 19:23:42 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_reg_en $end
+$var wire 8 ! q8 [7:0] $end
+$var wire 32 " q32 [31:0] $end
+$var wire 1 # q1 $end
+$var reg 1 $ clk_i $end
+$var reg 32 % d [31:0] $end
+$var reg 1 & enable_i $end
+$var reg 32 ' harap [31:0] $end
+$var reg 1 ( reset_i $end
+$var reg 32 ) rng [31:0] $end
+$var reg 32 * n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module u1 $end
+$var wire 1 $ clk_i $end
+$var wire 1 + d_i [0:0] $end
+$var wire 1 & enable_i $end
+$var wire 1 ( reset_i $end
+$var parameter 32 , WIDTH $end
+$var reg 1 # q_o [0:0] $end
+$upscope $end
+$scope module u32 $end
+$var wire 1 $ clk_i $end
+$var wire 32 - d_i [31:0] $end
+$var wire 1 & enable_i $end
+$var wire 1 ( reset_i $end
+$var parameter 32 . WIDTH $end
+$var reg 32 / q_o [31:0] $end
+$upscope $end
+$scope module u8 $end
+$var wire 1 $ clk_i $end
+$var wire 8 0 d_i [7:0] $end
+$var wire 1 & enable_i $end
+$var wire 1 ( reset_i $end
+$var parameter 32 1 WIDTH $end
+$var reg 8 2 q_o [7:0] $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$scope task siklus $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1000 1
+b100000 .
+b1 ,
+$end
+#0
+$dumpvars
+bx 2
+b0 0
+bx /
+b0 -
+0+
+b0 *
+b100101110 )
+1(
+b0 '
+0&
+b0 %
+0$
+x#
+bx "
+bx !
+$end
+#5
+b0 "
+b0 /
+b0 !
+b0 2
+0#
+1$
+#10
+0$
+#15
+1$
+#20
+b11111111 0
+1+
+b11111111111111111111111111111111 %
+b11111111111111111111111111111111 -
+0$
+#21
+b1 *
+#25
+1$
+#26
+b10 *
+#30
+b1111000 0
+0+
+b10010001101000101011001111000 %
+b10010001101000101011001111000 -
+1&
+0(
+0$
+#31
+b11 *
+#35
+b1111000 !
+b1111000 2
+b10010001101000101011001111000 "
+b10010001101000101011001111000 /
+b10010001101000101011001111000 '
+1$
+#36
+b100 *
+#40
+b11101111 0
+1+
+b11011110101011011011111011101111 %
+b11011110101011011011111011101111 -
+0&
+0$
+#41
+b101 *
+#45
+b11011110101011011011111011101111 "
+b11011110101011011011111011101111 /
+b11101111 !
+b11101111 2
+1#
+1$
+#46
+b110 *

@@ -1,0 +1,5 @@
+siklus,alamat,we,wdata,baca sebelum tepi,di tepi naik,baca sesudah tepi
+0,x5,1,11111111,belum ada,tulis,11111111
+1,x5,1,22222222,11111111,tulis,22222222
+2,x5,0,33333333,22222222,tidak ada tulis,22222222
+3,x0,1,DEADBEEF,00000000,tidak ada tulis,00000000

@@ -1,0 +1,83 @@
+LATIHAN  : RTL01-001 - Unit logika lengkap (AND OR XOR NOT NAND NOR XNOR)
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : e8181459bb5bb9c7c1e293e1b4af883246f22e11533feceaea5b361648e2beb7  CH01/rtl/edurv32_logic_unit.sv
+SHA256   : 216cfa95e0f5f6f049feb1cfbc79924890ab91c12c311364964b39c621d98ed9  CH01/tb/tb_logic_unit.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL01-001: 28 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> XOR ditulis sebagai OR | FAIL t=4 XOR a=1 b=1 dapat=1 harap=0
+  [OK   ] gelombang -> evidence/chapter01/RTL01-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> XNOR lupa inversi | FAIL t=1 XNOR a=0 b=0 dapat=0 harap=1
+  [OK   ] PASS setelah repair -> PASS RTL01-001: 28 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_logic_unit -o build/CH01/RTL01-001/bersih.vvp CH01/rtl/edurv32_logic_unit.sv CH01/tb/tb_logic_unit.sv
+$ vvp -n build/CH01/RTL01-001/bersih.vvp
+PASS RTL01-001: 28 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 4 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_logic_unit CH01/rtl/edurv32_logic_unit.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH01/rtl/edurv32_logic_unit.sv; hierarchy -check -top edurv32_logic_unit; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_logic_unit; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH01/RTL01-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_logic_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        9 wires
+        9 wire bits
+        9 public wires
+        9 public wire bits
+        9 ports
+        9 port bits
+        7 cells
+        1   $_AND_
+        1   $_NAND_
+        1   $_NOR_
+        1   $_NOT_
+        1   $_OR_
+        1   $_XNOR_
+        1   $_XOR_
+
+== MUTAN M1: XOR ditulis sebagai OR ==
+berkas  : edurv32_logic_unit.sv
+semula  : xor_o   = a_i ^ b_i
+menjadi : xor_o   = a_i | b_i
+$ iverilog -g2012 -Wall -Itools -s tb_logic_unit -o build/CH01/RTL01-001/M1.vvp build/CH01/RTL01-001/M1/edurv32_logic_unit.sv CH01/tb/tb_logic_unit.sv
+$ vvp -n build/CH01/RTL01-001/M1.vvp   +vcd=build/CH01/RTL01-001/M1.vcd
+FAIL t=4 XOR a=1 b=1 dapat=1 harap=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_logic_unit.gagal
+[kode keluar 1]
+gelombang: evidence/chapter01/RTL01-001_M1_gelombang.svg
+
+== MUTAN M2: XNOR lupa inversi ==
+berkas  : edurv32_logic_unit.sv
+semula  : xnor_o  = ~(a_i ^ b_i)
+menjadi : xnor_o  = (a_i ^ b_i)
+$ iverilog -g2012 -Wall -Itools -s tb_logic_unit -o build/CH01/RTL01-001/M2.vvp build/CH01/RTL01-001/M2/edurv32_logic_unit.sv CH01/tb/tb_logic_unit.sv
+$ vvp -n build/CH01/RTL01-001/M2.vvp
+FAIL t=1 XNOR a=0 b=0 dapat=0 harap=1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1  Scope: tb_logic_unit.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_logic_unit -o build/CH01/RTL01-001/repair.vvp CH01/rtl/edurv32_logic_unit.sv CH01/tb/tb_logic_unit.sv
+$ vvp -n build/CH01/RTL01-001/repair.vvp
+PASS RTL01-001: 28 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 4 (1s)
+[kode keluar 0]

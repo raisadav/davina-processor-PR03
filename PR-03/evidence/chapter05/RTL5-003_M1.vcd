@@ -1,0 +1,205 @@
+$date
+	Tue Dec 29 19:23:53 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_rf_x0 $end
+$var wire 1 ! we_i $end
+$var wire 32 " wdata_i [31:0] $end
+$var wire 5 # waddr_i [4:0] $end
+$var wire 32 $ rdata2_o [31:0] $end
+$var wire 32 % rdata1_o [31:0] $end
+$var wire 5 & raddr2_i [4:0] $end
+$var wire 5 ' raddr1_i [4:0] $end
+$var wire 1 ( clk_i $end
+$scope module dut $end
+$var wire 32 ) rdata1_o [31:0] $end
+$var wire 32 * rdata2_o [31:0] $end
+$var wire 1 + we_aman $end
+$var wire 1 ! we_i $end
+$var wire 32 , wdata_i [31:0] $end
+$var wire 5 - waddr_i [4:0] $end
+$var wire 5 . raddr2_i [4:0] $end
+$var wire 5 / raddr1_i [4:0] $end
+$var wire 32 0 mentah2 [31:0] $end
+$var wire 32 1 mentah1 [31:0] $end
+$var wire 1 ( clk_i $end
+$scope module u_bank $end
+$var wire 32 2 rdata1_o [31:0] $end
+$var wire 32 3 rdata2_o [31:0] $end
+$var wire 1 + we_i $end
+$var wire 32 4 wdata_i [31:0] $end
+$var wire 5 5 waddr_i [4:0] $end
+$var wire 5 6 raddr2_i [4:0] $end
+$var wire 5 7 raddr1_i [4:0] $end
+$var wire 1 ( clk_i $end
+$upscope $end
+$upscope $end
+$scope module k $end
+$var wire 1 ! we_i $end
+$var wire 5 8 waddr_i [4:0] $end
+$var wire 5 9 raddr2_i [4:0] $end
+$var wire 5 : raddr1_i [4:0] $end
+$var wire 1 ( clk_i $end
+$scope begin a_kendali $end
+$upscope $end
+$upscope $end
+$scope module uji $end
+$var wire 32 ; rdata1_i [31:0] $end
+$var wire 32 < rdata2_i [31:0] $end
+$var parameter 1 = CEK_X $end
+$var parameter 64 > ID $end
+$var parameter 32 ? N_BIN $end
+$var reg 32 @ a1 [31:0] $end
+$var reg 32 A a2 [31:0] $end
+$var reg 32 B b1 [31:0] $end
+$var reg 32 C b2 [31:0] $end
+$var reg 1 ( clk_o $end
+$var reg 32 D dibaca1 [31:0] $end
+$var reg 32 E dibaca2 [31:0] $end
+$var reg 32 F ditulis [31:0] $end
+$var reg 4 G kenal [3:0] $end
+$var reg 5 H r1 [4:0] $end
+$var reg 5 I r2 [4:0] $end
+$var reg 5 J raddr1_o [4:0] $end
+$var reg 5 K raddr2_o [4:0] $end
+$var reg 32 L rng [31:0] $end
+$var reg 5 M wa [4:0] $end
+$var reg 5 N waddr_o [4:0] $end
+$var reg 32 O wd [31:0] $end
+$var reg 32 P wdata_o [31:0] $end
+$var reg 1 Q we $end
+$var reg 1 ! we_o $end
+$var integer 32 R fd [31:0] $end
+$var reg 32 S n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 T i [31:0] $end
+$upscope $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 U i [31:0] $end
+$upscope $end
+$scope task banding $end
+$upscope $end
+$scope task catat $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b10000 ?
+b101001001010100010011000011010100101101001100000011000000110011 >
+0=
+$end
+#0
+$dumpvars
+b0 U
+b10000 T
+b0 S
+b10000000000000000000000000000011 R
+0Q
+b0 P
+b0 O
+b0 N
+b0 M
+b111110111 L
+b0 K
+b0 J
+b11111 I
+b1 H
+b0 G
+b0 F
+b0 E
+b0 D
+b0 C
+b0 B
+b0 A
+b0 @
+bx <
+bx ;
+b0 :
+b0 9
+b0 8
+b0 7
+b0 6
+b0 5
+b0 4
+bx 3
+bx 2
+bx 1
+bx 0
+b0 /
+b0 .
+b0 -
+b0 ,
+0+
+bx *
+bx )
+0(
+b0 '
+b0 &
+bx %
+bx $
+b0 #
+b0 "
+0!
+$end
+#5
+1(
+#10
+b11111 &
+b11111 .
+b11111 6
+b11111 9
+b11111 K
+b1 '
+b1 /
+b1 7
+b1 :
+b1 J
+0(
+#11
+b10 S
+#15
+1(
+#16
+b1111 G
+b0 I
+b0 H
+b10100101101001010000000000000000 O
+1Q
+b10000000000000000000000000000000 E
+b10 D
+b100 S
+#20
+b0 &
+b0 .
+b0 6
+b0 9
+b0 K
+b0 '
+b0 /
+b0 7
+b0 :
+b0 J
+b10100101101001010000000000000000 "
+b10100101101001010000000000000000 ,
+b10100101101001010000000000000000 4
+b10100101101001010000000000000000 P
+1+
+1!
+0(
+#21
+b101 S

@@ -1,0 +1,7 @@
+latihan,pemeriksaan,hasil,rincian
+CH00-AND,PASS awal,OK,"PASS CH00-AND: 4 pemeriksaan, 0 kegagalan"
+CH00-AND,lint,OK,
+CH00-AND,sintesis,OK,
+CH00-AND,mutan M1 FAIL,OK,AND diganti OR | FAIL t=2 a=0 b=1 y=1 expected=0
+CH00-AND,gelombang,OK,evidence/chapter00/CH00-AND_M1_gelombang.svg
+CH00-AND,PASS setelah repair,OK,"PASS CH00-AND: 4 pemeriksaan, 0 kegagalan"

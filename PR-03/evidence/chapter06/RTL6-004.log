@@ -1,0 +1,97 @@
+LATIHAN  : RTL6-004 - Decoder aritmetika OP-IMM
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 478a85a65906f8c65f042f5f37171f95121296733abec921f8ca5875df478e17  CH06/rtl/edurv32_alu_decode.sv
+SHA256   : 0585c9b88bcd72afa04f312b7e15bffb3b7867e96ce33b9f56564f6a670410b8  CH06/tb/tb_alu_decode.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> SLLI dengan bit atas salah diterima | FAIL t=282 opcode=0010011 f3=001 f7=0000001 dapat op=5 imm=1 v=1 i=0 harap op=0 imm=1 v=0 i=1
+  [OK   ] mutan M2 FAIL -> SRAI dikerjakan sebagai SRLI | FAIL t=825 opcode=0010011 f3=101 f7=0100000 dapat op=6 imm=1 v=1 i=0 harap op=7 imm=1 v=1 i=0
+  [OK   ] gelombang -> evidence/chapter06/RTL6-004_M2_gelombang.svg
+  [OK   ] PASS setelah repair -> PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH06/model/decode_model.py decode build/CH06/RTL6-004_matriks.txt 0 0
+131072 vektor -> build/CH06/RTL6-004_matriks.txt (seed 0)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu_decode -o build/CH06/RTL6-004/bersih.vvp CH06/rtl/edurv32_alu_decode.sv CH06/tb/tb_alu_decode.sv
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-004/bersih.vvp  +vec=build/CH06/RTL6-004_matriks.txt +id=RTL6-004 +csv=evidence/chapter06/RTL6-004_matriks.csv +opc=13
+CAKUPAN sah=771 ilegal=253 bukan aritmetika=1008
+PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2032 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_alu_decode CH06/rtl/edurv32_alu_decode.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH06/rtl/edurv32_alu_decode.sv; hierarchy -check -top edurv32_alu_decode; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_alu_decode; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH06/RTL6-004/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_alu_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       74 wires
+       91 wire bits
+        7 public wires
+       24 public wire bits
+        7 ports
+       24 port bits
+       74 cells
+        6   $_ANDNOT_
+       23   $_AND_
+       27   $_NAND_
+        7   $_NOR_
+        8   $_ORNOT_
+        3   $_OR_
+
+== MUTAN M1: SLLI dengan bit atas salah diterima ==
+berkas  : edurv32_alu_decode.sv
+semula  : if (funct7_i == F7_DASAR) begin valid_o = 1'b1; alu_operation_o = ALU_SLL; end
+menjadi : if (1'b1) begin valid_o = 1'b1; alu_operation_o = ALU_SLL; end
+$ iverilog -g2012 -Wall -Itools -s tb_alu_decode -o build/CH06/RTL6-004/M1.vvp build/CH06/RTL6-004/M1/edurv32_alu_decode.sv CH06/tb/tb_alu_decode.sv
+build/CH06/RTL6-004/M1/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH06/RTL6-004/M1/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-004/M1.vvp  +vec=build/CH06/RTL6-004_matriks.txt +id=RTL6-004 +csv=evidence/chapter06/RTL6-004_matriks.csv +opc=13
+FAIL t=282 opcode=0010011 f3=001 f7=0000001 dapat op=5 imm=1 v=1 i=0 harap op=0 imm=1 v=0 i=1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 282  Scope: tb_alu_decode.gagal
+[kode keluar 1]
+
+== MUTAN M2: SRAI dikerjakan sebagai SRLI ==
+berkas  : edurv32_alu_decode.sv
+semula  : else if (funct7_i == F7_ALT) begin valid_o = 1'b1; alu_operation_o = ALU_SRA; end
+menjadi : else if (funct7_i == F7_ALT) begin valid_o = 1'b1; alu_operation_o = ALU_SRL; end
+$ iverilog -g2012 -Wall -Itools -s tb_alu_decode -o build/CH06/RTL6-004/M2.vvp build/CH06/RTL6-004/M2/edurv32_alu_decode.sv CH06/tb/tb_alu_decode.sv
+build/CH06/RTL6-004/M2/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH06/RTL6-004/M2/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-004/M2.vvp  +vec=build/CH06/RTL6-004_matriks.txt +id=RTL6-004 +csv=evidence/chapter06/RTL6-004_matriks.csv +opc=13 +vcd=build/CH06/RTL6-004/M2.vcd
+FAIL t=825 opcode=0010011 f3=101 f7=0100000 dapat op=6 imm=1 v=1 i=0 harap op=7 imm=1 v=1 i=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 825  Scope: tb_alu_decode.gagal
+[kode keluar 1]
+gelombang: evidence/chapter06/RTL6-004_M2_gelombang.svg
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu_decode -o build/CH06/RTL6-004/repair.vvp CH06/rtl/edurv32_alu_decode.sv CH06/tb/tb_alu_decode.sv
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH06/RTL6-004/repair.vvp  +vec=build/CH06/RTL6-004_matriks.txt +id=RTL6-004 +csv=evidence/chapter06/RTL6-004_matriks.csv +opc=13
+CAKUPAN sah=771 ilegal=253 bukan aritmetika=1008
+PASS RTL6-004: 2032 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2032 (1s)
+[kode keluar 0]

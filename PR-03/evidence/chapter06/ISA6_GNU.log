@@ -1,0 +1,36 @@
+$ riscv64-unknown-elf-as --version | head -1
+GNU assembler (GNU Binutils) 2.47.20260726
+$ riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 build/CH06/gnu/isa6.s -o build/CH06/gnu/isa6.o
+
+$ riscv64-unknown-elf-objcopy -O binary -j .text build/CH06/gnu/isa6.o build/CH06/gnu/isa6.bin
+
+$ riscv64-unknown-elf-objdump -r build/CH06/gnu/isa6.o | grep -c R_RISCV
+0
+$ riscv64-unknown-elf-objdump -d -M no-aliases,numeric build/CH06/gnu/isa6.o | sed -n '8,21p'
+   0:	00c283b3          	add	x7,x5,x12
+   4:	40c283b3          	sub	x7,x5,x12
+   8:	7ff10093          	addi	x1,x2,2047
+   c:	7fe10093          	addi	x1,x2,2046
+  10:	80010093          	addi	x1,x2,-2048
+  14:	80110093          	addi	x1,x2,-2047
+  18:	fff10093          	addi	x1,x2,-1
+  1c:	005241b3          	xor	x3,x4,x5
+  20:	ff83a303          	lw	x6,-8(x7)
+  24:	0084aa23          	sw	x8,20(x9)
+  28:	feb51ae3          	bne	x10,x11,1c <_start+0x1c>
+  2c:	abcde637          	lui	x12,0xabcde
+  30:	003000ef          	jal	x1,832 <_start+0x832>
+  34:	40335293          	srai	x5,x6,0x3
+$ riscv64-unknown-elf-objdump -d build/CH06/gnu/isa6.o | sed -n '8,9p'
+   0:	00c283b3          	add	t2,t0,a2
+   4:	40c283b3          	sub	t2,t0,a2
+BANDINGKAN 914 prediksi dengan 914 kata GNU: 0 beda []
+$ riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 build/CH06/gnu/bukan_rv32i.s -o build/CH06/gnu/x.o
+build/CH06/gnu/bukan_rv32i.s: Assembler messages:
+build/CH06/gnu/bukan_rv32i.s:1: Error: unrecognized opcode `mul x1,x2,x3', extension `m' or `zmmul' required
+$ riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 build/CH06/gnu/batas.s -o build/CH06/gnu/x.o
+build/CH06/gnu/batas.s: Assembler messages:
+build/CH06/gnu/batas.s:1: Error: illegal operands `addi x1,x2,2048'
+$ riscv64-unknown-elf-as -march=rv32ic -mabi=ilp32 build/CH06/gnu/kompresi.s -o build/CH06/gnu/x.o && riscv64-unknown-elf-objdump -d -M no-aliases build/CH06/gnu/x.o | tail -1
+   0:	0085                	c.addi	ra,1
+PASS ISA6: encoder sendiri sama dengan GNU untuk 914 instruksi

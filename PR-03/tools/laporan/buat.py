@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""Membuat final/LAPORAN_HARI1.docx dari isi.md dan berkas bukti. Jalankan dari akar PR-03 di container."""
+import csv, glob, os, re, subprocess, sys, zipfile
+from lxml import etree
+B = "build/lap"; os.makedirs(B, exist_ok=True)
+W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"; q = lambda t: "{%s}%s" % (W, t)
+baca = lambda p: open(p, encoding="utf-8").read()
+esc = lambda s: s.replace("|", "\\|")
+tab = lambda h, r: "\n".join(["| " + " | ".join(h) + " |", "|" + "---|" * len(h)] + ["| " + " | ".join(str(c) for c in x) + " |" for x in r])
+
+# ---- diagram
+DOT = {
+"datapath": '''digraph{rankdir=LR;nodesep=.3;ranksep=.3;node[shape=box,style="filled,rounded",fillcolor="#EAF1FB",color="#2F5597",fontname="Liberation Sans",fontsize=18,margin=".14,.1"];edge[fontname="Liberation Sans",fontsize=15,color="#444444",arrowsize=.7];
+w[label="Kata mesin\\n32 bit",fillcolor="#FFF6DD",color="#B8860B"];f[label="Pengambil field\\nBab 6"];d[label="Decoder ALU\\nBab 6"];r[label="Register file\\n32 x 32 bit\\nBab 5"];a[label="ALU\\nBab 4"];h[label="Hasil\\ndan flag",fillcolor="#E8F5E9",color="#2E7D32"];
+w->f;f->d[label="opcode\nfunct3\nfunct7"];f->r[label="rs1, rs2"];d->a[label="kode ALU"];r->a[label="data rs1\ndata rs2"];a->h;}''',
+"fsm": '''digraph{rankdir=LR;nodesep=.45;ranksep=.35;node[shape=ellipse,style=filled,fillcolor="#EAF1FB",color="#2F5597",fontname="Liberation Sans",fontsize=17];edge[fontname="Liberation Sans",fontsize=14,color="#444444",arrowsize=.8];
+{rank=same;s;IDLE;x}s[shape=point,width=.14];x[label="kode 4-7",style="filled,dashed",fillcolor="#FDECEA",color="#C62828"];s->IDLE[label=" reset"];x->IDLE[label=" pulih"];IDLE->LOAD[label="start_i"];LOAD->EXECUTE[label="load_\ncomplete_i"];EXECUTE->DONE[label="execute_\ncomplete_i"];DONE->IDLE[label="selalu"];}'''}
+for n, s in DOT.items(): subprocess.run(["dot", "-Tpng", "-Gdpi=220", "-o", f"{B}/{n}.png"], input=s.encode(), check=True)
+
+# ---- data bukti
+mani, mutan = {}, []
+for p in sorted(glob.glob("evidence/chapter0?/manifest.csv")):
+    for r in csv.DictReader(open(p, encoding="utf-8")): mani.setdefault((int(p[17]), r["latihan"]), []).append(r)
+NAMA = {}
+for (b, i) in mani:
+    t = baca(f"evidence/chapter0{b}/{i}.log")
+    NAMA[i] = re.search(r"LATIHAN\s*: \S+ - (.+)", t)[1]
+    for m in re.finditer(r"^  \[OK   \] mutan (\w+) FAIL -> (.+?) \| (FAIL.*)$", t, re.M): mutan.append((b, i, m[1], m[2], m[3]))
+    galat = [r for r in mani[b, i] if r["hasil"] != "OK"]
+    assert not galat, galat
+for (b, i), r in mani.items(): assert sum(m[1] == i for m in mutan) == sum(bool(re.fullmatch(r"mutan \w+ FAIL", x["pemeriksaan"])) for x in r), i
+cek = lambda b, i: next(int(re.search(r"(\d+) pemeriksaan", r["rincian"])[1]) for r in mani[b, i] if r["pemeriksaan"].startswith("PASS awal"))
+nmut = lambda i: sum(m[1] == i for m in mutan)
+sva = {r["latihan"] for p in glob.glob("evidence/chapter0?/manifest_sva.csv") for r in csv.DictReader(open(p, encoding="utf-8"))}
+cov = list(csv.reader(open("evidence/coverage_hari1.csv", encoding="utf-8")))
+kecil = lambda i: re.sub(r"\s*\(release candidate\)", "", i)
+ribu = lambda n: f"{n:,}".replace(",", ".")
+m80 = re.search(r"(\d+)/(\d+) latihan dan mini-project", baca("evidence/chapter00/REPRODUKSI.log"))
+nb = sum(int(x) for x in re.findall(r"PASS NB CH0\d: \d+/(\d+)", baca("evidence/chapter00/REPRODUKSI.log")))
+
+def ringkas():
+    J = {0: "Sebelum membangun prosesor", 1: "Bit menjadi perangkat keras", 2: "Logika kombinasional", 3: "Logika sekuensial", 4: "Aritmetika dan ALU", 5: "Register file", 6: "Encoding dan decode"}
+    R = []
+    for b in range(7):
+        L = [i for (x, i) in mani if x == b]
+        R.append((b, J[b], f"{len(L)} dari {len(L)} lulus", ribu(sum(cek(b, i) for i in L)), f"{sum(nmut(i) for i in L)} dari {sum(nmut(i) for i in L)}"))
+    n = len(mani); R.append(("", "**Jumlah**", f"**{n} dari {n} lulus**", f"**{ribu(sum(cek(*k) for k in mani))}**", f"**{len(mutan)} dari {len(mutan)}**"))
+    return tab(["Bab", "Materi", "Uji RTL", "Pemeriksaan", "Mutan tertangkap"], R) + f"\n\nSelain uji RTL, notebook menjalankan {nb} pemeriksaan otomatis dan semuanya lulus. Dari {m80[2]} latihan dan mini-project Bab 0 sampai 6 di buku, {m80[1]} punya bukti lulus."
+def hasil(b):
+    b = int(b); return "{{TABEL Hasil uji RTL Bab %d}}\n" % b + tab(["Latihan", "Isi", "Pemeriksaan", "Mutan tertangkap", "Hasil"], [(i, esc(kecil(NAMA[i])), ribu(cek(b, i)), f"{nmut(i)} dari {nmut(i)}", "LULUS") for (x, i) in mani if x == b])
+def tmutan(b, *ids):
+    R = [((f"{i} " if len(ids) > 1 else "") + m, esc(d), "`" + esc(re.sub(r"^FAIL t=\d+ ", "", g)) + "`") for x, i, m, d, g in mutan if i in ids]
+    assert R; return tab(["Mutan", "Kesalahan", "Kegagalan pertama"], R)
+def tcsv(p, n=99):
+    r = list(csv.reader(open("evidence/" + p, encoding="utf-8")))
+    B_ = lambda h: "`" + h + "`" if "[" in h else {"op": "Operasi", "ps": "Waktu (ps)", "operation_i": "Kode ALU"}.get(h, h if re.match(r"(a|b|rs\d|rd.*)$", h) else h[0].upper() + h[1:])
+    return tab([B_(h) for h in r[0]], [[esc(c) for c in x] for x in r[1:int(n) + 1]])
+def aluops():
+    r = [x.split() for x in open("evidence/chapter04/ALU_vektor.txt")]
+    N = "ADD SUB AND OR XOR SLL SRL SRA SLT SLTU".split(); A = "A + B|A - B|A dan B per bit|A atau B per bit|A eksklusif-atau B|geser kiri|geser kanan, isi nol|geser kanan, isi tanda|1 bila A < B, signed|1 bila A < B, unsigned".split("|")
+    o = []
+    for k, n in enumerate(N):
+        v = next(x for x in r if int(x[2], 16) == k and x[0].upper() == "80000000" and x[1].upper() == "00000001")
+        o.append((k, n, A[k], v[3].upper()))
+    return tab(["Kode", "Operasi", "Arti", "Hasil untuk A = 80000000, B = 1"], o)
+def imm():
+    R = {}
+    for x in csv.DictReader(open("evidence/chapter06/NB6-002_batas.csv", encoding="utf-8")):
+        assert x["sama"] == "True"; R.setdefault(x["format"], {})[x["kasus"]] = x
+    return tab(["Format", "Minimum", "Kata", "Maksimum", "Kata", "Dibangun ulang"], [(f, v["minimum"]["nilai asli"], v["minimum"]["kata"], v["maksimum"]["nilai asli"], v["maksimum"]["kata"], "sama") for f, v in R.items()])
+def jejak():
+    N = "add sub and or xor sll srl sra slt sltu".split(); R = []
+    for m in re.finditer(r"^JEJAK (\S+)\s+(\w{8}) rd=x(\d+) rs1=x(\d+) rs2=x(\d+) op=(\d) r-valid=1 ilegal=0 a=(\w+) b=(\w+) hasil=(\w+) \(harap (\w+)\)", baca("evidence/chapter06/RTL6-005.log"), re.M):
+        assert m[9] == m[10]
+        if not m[1].startswith("jangkar-sub") and m[1] not in N + ["x0-rs1"]: continue
+        o = "add" if m[1] == "x0-rs1" else m[1].replace("jangkar-", "")
+        r = (m[2].upper(), f"{o} x{m[3]}, x{m[4]}, x{m[5]}", m[7].upper(), m[8].upper(), m[6], m[9].upper())
+        if r not in R: R.append(r)
+        if m[1] == "x0-rs1": break
+    assert len(R) == 12, len(R); R.sort(key=lambda r: r[0] != "00C283B3"); return tab(["Word", "Instruksi", "Data rs1", "Data rs2", "Kode ALU", "Hasil"], R)
+def coverage(b):
+    r = [x[1:] for x in cov if x[0] == b]
+    if b == "6":
+        for n, i in (("OP", "RTL6-003"), ("OP-IMM", "RTL6-004")):
+            d = list(csv.DictReader(open(f"evidence/chapter06/{i}_matriks.csv", encoding="utf-8"))); assert all(x["beda"] == "0" for x in d)
+            r.append((f"{n}: kombinasi sah / ilegal", f"{sum(x['rtl_sah'] == '1' for x in d)} / {sum(x['rtl_ilegal'] == '1' for x in d)}"))
+    return tab(["Titik coverage", "Hasil"], r)
+def kode(a):
+    p, x, y, j = a.split("|"); t = baca(p).split("\n"); s = next(k for k, l in enumerate(t) if x in l); e = next(k for k in range(s, len(t)) if y in t[k])
+    return f"::: {{custom-style=\"KodeJudul\"}}\nKode: {j} (`{p}`)\n:::\n\n```\n" + "\n".join(t[s:e + 1]) + "\n```"
+
+F = dict(RINGKAS=lambda a: ringkas(), HASIL=hasil, MUTAN=lambda a: tmutan(*a.split()), CSV=lambda a: tcsv(*a.split()), ALUOPS=lambda a: aluops(), IMM=lambda a: imm(), JEJAK=lambda a: jejak(), COVERAGE=coverage, KODE=kode,
+         SEMUAMUTAN=lambda a: tab(["Latihan", "Mutan", "Kesalahan yang disisipkan"], [(i, m, esc(d)) for _, i, m, d, _ in mutan]))
+isi = baca("tools/laporan/isi.md")
+isi = re.sub(r"\{\{([A-Z]+)(?: ([^}]*(?:\}(?!\})[^}]*)*))?\}\}", lambda m: F[m[1]](m[2] or "") if m[1] in F else m[0], isi)
+G = {k: n for n, k in enumerate(re.findall(r"\{\{GAMBAR ([^|]+)\|", isi), 1)}; nt = 0
+def cap(m):
+    global nt; nt += 1; return f"::: {{custom-style=\"JudulTabel\"}}\nTabel {nt}. {m[1]}\n:::\n"
+bab, n2 = None, 0
+def nomor(m):
+    global bab, n2
+    if m[1] == "#": k = re.match(r"Bab (\d)", m[2]); bab, n2 = (k[1] if k else None), 0; return m[0]
+    n2 += 1; return f"## {bab}.{n2} {m[2]}" if bab else m[0]
+isi = re.sub(r"^(##?) (.+)$", nomor, isi, flags=re.M)
+isi = re.sub(r"\{\{TABEL (.+?)\}\}\n", cap, isi)
+isi = re.sub(r"\{\{GAMBAR ([^|]+)\|([^|]+)\|([\d.]+)\}\}", lambda m: f"::: {{custom-style=\"Gambar\"}}\n![]({B}/{m[1]}.png){{width={m[3]}cm}}\n:::\n\n::: {{custom-style=\"JudulGambar\"}}\nGambar {G[m[1]]}. {m[2]}\n:::", isi)
+isi = re.sub(r"\{\{g:(\w+)\}\}", lambda m: f"Gambar {G[m[1]]}", isi)
+assert "{{" not in re.sub(r"`[^`]*`", "", re.sub(r"```.*?```", "", isi, flags=re.S)), re.findall(r"\{\{[^`]{0,40}", isi)[:3]
+isi = re.sub(r"^(\|.*)\n(?=\S)(?!\|)", r"\1\n\n", isi, flags=re.M)
+open(f"{B}/laporan.md", "w", encoding="utf-8").write(isi)
+subprocess.run(["pandoc", "-f", "markdown-auto_identifiers+pipe_tables", "--no-highlight", "-t", "docx", "-o", f"{B}/dasar.docx", f"{B}/laporan.md"], check=True)
+
+# ---- perapian
+z = zipfile.ZipFile(f"{B}/dasar.docx"); D = {n: z.read(n) for n in z.namelist() if not n.endswith("/")}
+doc = etree.fromstring(D["word/document.xml"]); sty = etree.fromstring(D["word/styles.xml"]); body = doc.find(q("body"))
+X = lambda s: etree.fromstring(f'<r xmlns:w="{W}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">{s}</r>')[:]
+def gaya(i, nama, ppr, rpr, dasar="Normal", tipe="paragraph"):
+    for o in sty.findall(q("style")):
+        if o.get(q("styleId")) == i or o.find(q("name")).get(q("val")).lower() == nama.lower(): sty.remove(o)
+    d = ' w:default="1"' if i == "Normal" else ""; b = "" if i == "Normal" or tipe == "character" else f'<w:basedOn w:val="{dasar}"/>'
+    sty.append(X(f'<w:style w:type="{tipe}"{d} w:styleId="{i}"><w:name w:val="{nama}"/>{b}<w:qFormat/>' + (f"<w:pPr>{ppr}</w:pPr>" if tipe == "paragraph" else "") + f"<w:rPr>{rpr}</w:rPr></w:style>")[0])
+TNR = '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman" w:eastAsia="Times New Roman"/>'; KODE = '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas" w:cs="Consolas"/>'
+sz = lambda n: f'<w:sz w:val="{n*2:g}"/><w:szCs w:val="{n*2:g}"/>'; sp = lambda a, b, l=240: f'<w:spacing w:before="{a}" w:after="{b}" w:line="{l}" w:lineRule="auto"/>'
+dd = sty.find(q("docDefaults"));  sty.remove(dd); sty.insert(0, X(f'<w:docDefaults><w:rPrDefault><w:rPr>{TNR}{sz(12)}<w:lang w:val="id-ID"/></w:rPr></w:rPrDefault><w:pPrDefault/></w:docDefaults>')[0])
+gaya("Normal", "Normal", sp(0, 120, 288), TNR + sz(12))
+for i, n in (("BodyText", "Body Text"), ("FirstParagraph", "First Paragraph")): gaya(i, n, '<w:jc w:val="both"/>', "")
+gaya("Compact", "Compact", sp(20, 60), "")
+for l, s, a in ((1, 16, 0), (2, 13, 240), (3, 12, 200)): gaya(f"Heading{l}", f"heading {l}", "<w:keepNext/><w:keepLines/>" + ("<w:pageBreakBefore/>" if l == 1 else "") + sp(a, 120) + f'<w:outlineLvl w:val="{l-1}"/>', TNR + "<w:b/>" + sz(s))
+gaya("Gambar", "Gambar", "<w:keepNext/>" + sp(120, 40) + '<w:jc w:val="center"/>', ""); gaya("JudulGambar", "JudulGambar", sp(0, 200) + '<w:jc w:val="center"/>', sz(10))
+gaya("JudulTabel", "JudulTabel", "<w:keepNext/>" + sp(120, 60) + '<w:jc w:val="center"/>', sz(10)); gaya("KodeJudul", "KodeJudul", "<w:keepNext/>" + sp(160, 60), sz(10)); gaya("SelTabel", "SelTabel", sp(20, 20), sz(10))
+gaya("SourceCode", "Source Code", '<w:keepLines/><w:pBdr>' + "".join(f'<w:{e} w:val="single" w:sz="4" w:space="4" w:color="BFBFBF"/>' for e in ("top", "left", "bottom", "right")) + '</w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="F7F7F7"/>' + sp(0, 160) + '<w:ind w:left="100" w:right="100"/>', KODE + sz(8))
+gaya("VerbatimChar", "Verbatim Char", "", KODE + sz(9.5), tipe="character")
+gaya("TOC1", "toc 1", '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9070"/></w:tabs>' + sp(20, 0), "<w:b/>" + sz(10)); gaya("TOC2", "toc 2", '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9070"/></w:tabs>' + sp(0, 0) + '<w:ind w:left="280"/>', sz(9.5))
+gaya("Sampul", "Sampul", sp(0, 160) + '<w:jc w:val="center"/>', "")
+gaya("JudulIsi", "JudulIsi", sp(0, 160), "<w:b/>" + sz(16)); gaya("Kepala", "Kepala", sp(0, 0), sz(9) + '<w:color w:val="595959"/>')
+
+LEBAR = 9070; teks = lambda e: "".join(e.itertext())
+for t in body.findall(q("tbl")):
+    R = t.findall(q("tr")); n = len(R[0].findall(q("tc"))); C = [[teks(c) for c in r.findall(q("tc"))] for r in R]
+    fs = 8.5 if n >= 8 or any("zncvi" in x or "=" in x and len(x) > 60 for r in C for x in r) else 10
+    lb = lambda w: sum(1.35 if c.isupper() or c in "_=" else 1 for c in w); kata = [max(max((lb(w) for w in x[k].split() or [""]), default=1) for x in C) for k in range(n)]; pj = [max(len(x[k]) for x in C) for k in range(n)]
+    lo = [w * fs * 11.5 + 250 for w in kata]; ideal = [max(a, min(p, 60) * fs * 10.5 + 250) for a, p in zip(lo, pj)]
+    if sum(ideal) <= LEBAR: s = (min(LEBAR, sum(ideal) * 1.25)) / sum(ideal); w = [i * s for i in ideal]
+    else:
+        if sum(lo) > LEBAR: lo = [l * LEBAR / sum(lo) for l in lo]
+        sisa = LEBAR - sum(lo); beda = [max(i - l, 0) for i, l in zip(ideal, lo)]; w = [l + sisa * b / (sum(beda) or 1) for l, b in zip(lo, beda)]
+    w = [int(x) for x in w]
+    old = t.find(q("tblPr")); t.remove(old); gr = t.find(q("tblGrid")); t.remove(gr) if gr is not None else None
+    bd = "".join(f'<w:{e} w:val="single" w:sz="4" w:space="0" w:color="7F7F7F"/>' for e in ("top", "left", "bottom", "right", "insideH", "insideV"))
+    pr, g = X(f'<w:tblPr><w:tblW w:w="{sum(w)}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>{bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="85" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + "".join(f'<w:gridCol w:w="{x}"/>' for x in w) + "</w:tblGrid>")
+    t.insert(0, g); t.insert(0, pr)
+    for k, r in enumerate(R):
+        o = r.find(q("trPr")); r.remove(o) if o is not None else None
+        r.insert(0, X("<w:trPr><w:cantSplit/>" + ("<w:tblHeader/>" if k == 0 else "") + "</w:trPr>")[0])
+        for j, c in enumerate(r.findall(q("tc"))):
+            o = c.find(q("tcPr")); c.remove(o) if o is not None else None
+            c.insert(0, X(f'<w:tcPr><w:tcW w:w="{w[j]}" w:type="dxa"/>' + ('<w:shd w:val="clear" w:color="auto" w:fill="DCE6F1"/>' if k == 0 else "") + '<w:vAlign w:val="center"/></w:tcPr>')[0])
+            for p in c.findall(q("p")):
+                o = p.find(q("pPr")); p.remove(o) if o is not None else None
+                p.insert(0, X('<w:pPr><w:pStyle w:val="SelTabel"/>' + ("<w:keepNext/>" if k < len(R) - 1 and (len(R) <= 14 or k == 0) else "") + "</w:pPr>")[0])
+                for u in p.iter(q("r")):
+                    rp = u.find(q("rPr")); mono = rp is not None and rp.find(q("rStyle")) is not None
+                    if rp is None: rp = etree.SubElement(u, q("rPr")); u.insert(0, rp)
+                    if k == 0 and rp.find(q("b")) is None: rp.append(etree.Element(q("b")))
+                    for e in X(sz(fs - .5 if mono else fs)): rp.append(e)
+    nx = t.getnext()
+    if nx is not None and nx.tag == q("p"):
+        pp = nx.find(q("pPr"))
+        if pp is not None and pp.find(q("spacing")) is None and not pp.find(q("pStyle")).get(q("val")).startswith("Heading"):
+            s = X('<w:spacing w:before="200"/>')[0]; pp.find(q("pStyle")).addnext(s) if pp.find(q("keepNext")) is None else pp.find(q("keepNext")).addnext(s)
+P = lambda t, s, r="": f'<w:p><w:pPr><w:pStyle w:val="{s}"/></w:pPr><w:r><w:rPr>{r}</w:rPr><w:t xml:space="preserve">{t}</w:t></w:r></w:p>'
+fld = lambda c, i="": f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> {c} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>{i}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
+sampul = '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="2600"/></w:pPr></w:p>' + P("LAPORAN HARI 1", "Sampul", "<w:b/>" + sz(24)) + P("Processor Design Bab 0 sampai 6", "Sampul", "<w:b/>" + sz(16)) + P("Dari gerbang logika sampai kata mesin yang memilih operasi ALU", "Sampul", "<w:i/>" + sz(13)) \
+    + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("Disusun oleh", "Sampul") + P("Davina Raisa Azahra", "Sampul", "<w:b/>" + sz(14)) + P("Portofolio PR-03", "Sampul") + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("30 Desember 2026", "Sampul") \
+    + '<w:p><w:pPr><w:pStyle w:val="JudulIsi"/><w:pageBreakBefore/></w:pPr><w:r><w:t>Daftar Isi</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr>' + fld('TOC \\o "1-2" \\h \\z \\u', "Klik kanan, lalu Update Field.") + "</w:p>"
+for k, e in enumerate(X(sampul)): body.insert(k, e)
+o = body.find(q("sectPr")); body.remove(o) if o is not None else None
+R_ = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+body.append(X('<w:sectPr><w:headerReference w:type="default" r:id="rIdH1"/><w:footerReference w:type="default" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1304" w:left="1418" w:header="709" w:footer="624" w:gutter="0"/><w:titlePg/></w:sectPr>')[0])
+hf = lambda t, s: f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:{t} xmlns:w="{W}">{s}</w:{t}>'.encode()
+D["word/header1.xml"] = hf("hdr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/></w:pPr><w:r><w:t>Laporan Hari 1, PR-03</w:t></w:r></w:p>')
+D["word/footer1.xml"] = hf("ftr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/><w:jc w:val="center"/></w:pPr>' + fld("PAGE", "1") + "</w:p>")
+rel = D["word/_rels/document.xml.rels"].decode(); D["word/_rels/document.xml.rels"] = rel.replace("</Relationships>", f'<Relationship Id="rIdH1" Type="{R_}/header" Target="header1.xml"/><Relationship Id="rIdF1" Type="{R_}/footer" Target="footer1.xml"/></Relationships>').encode()
+ct = D["[Content_Types].xml"].decode(); m = "application/vnd.openxmlformats-officedocument.wordprocessingml."
+D["[Content_Types].xml"] = ct.replace("</Types>", f'<Override PartName="/word/header1.xml" ContentType="{m}header+xml"/><Override PartName="/word/footer1.xml" ContentType="{m}footer+xml"/></Types>').encode()
+D["docProps/core.xml"] = b'<?xml version="1.0" encoding="UTF-8"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Laporan Hari 1 PR-03</dc:title><dc:creator>Davina Raisa Azahra</dc:creator><dc:language>id-ID</dc:language></cp:coreProperties>'
+alt = {v: k for k, v in G.items()}; wp = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr"; judul = re.findall(r"Gambar \d+\. (.+)", isi)
+for k, e in enumerate(doc.iter(wp)): e.set("descr", judul[k])
+D["word/document.xml"] = etree.tostring(doc, xml_declaration=True, encoding="UTF-8", standalone=True); D["word/styles.xml"] = etree.tostring(sty, xml_declaration=True, encoding="UTF-8", standalone=True)
+with zipfile.ZipFile("final/LAPORAN_HARI1.docx", "w", zipfile.ZIP_DEFLATED) as o:
+    for n in sorted(D, key=lambda n: n != "[Content_Types].xml"): o.writestr(n, D[n])
+print("final/LAPORAN_HARI1.docx", len(G), "gambar", nt, "tabel", len(mutan), "mutan", nb, "notebook")

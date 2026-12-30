@@ -1,0 +1,179 @@
+LATIHAN  : RTL5-004 - Register file EduRV-32 lengkap
+TANGGAL  : 2026-12-29 18:23 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 5504
+SHA256   : 49d147dfacb32b74381b94cf724cf5985bef178b195867fda625c2e5208ea03c  CH05/rtl/edurv32_regfile.sv
+SHA256   : 840e8313d87f9c762c58d00a0fe3437921adf0bb43a5024c9745bf23891eb9dc  CH05/assertions/rf_kendali_dikenal.sv
+SHA256   : 06b3b2086ecc222565495d25580d99c09d4c7a7c6a44520810dc22577b80f85c  CH05/tb/rf_penguji.sv
+SHA256   : f1f0351c1c53f25226f608e68b26517c9d5e4032eb749bcc3b553fcd9477d071  CH05/tb/tb_regfile.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> x0 menjadi penyimpanan biasa | FAIL t=21 inisialisasi port1 sebelum tepi: we=1 wa=0 wd=a5a50000 ra1=0 ra2=0 dapat=xxxxxxxx harap=00000000
+  [OK   ] gelombang -> evidence/chapter05/RTL5-004_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> port 2 memakai raddr1_i | FAIL t=341 baca-semua port2 sebelum tepi: we=0 wa=0 wd=00000000 ra1=0 ra2=31 dapat=xxxxxxxx harap=baba1f1f
+  [OK   ] mutan M3 FAIL -> we_i diabaikan | FAIL t=726 we-mati port1 sesudah tepi: we=0 wa=5 wd=bad0bad0 ra1=5 ra2=6 dapat=bad0bad0 harap=11111111
+  [OK   ] mutan M4 FAIL -> indeks tulis bergeser satu | FAIL t=36 inisialisasi port1 sesudah tepi: we=1 wa=1 wd=a4a40101 ra1=1 ra2=1 dapat=xxxxxxxx harap=a4a40101
+  [OK   ] mutan M5 FAIL -> semantik tabrakan salah: write-through sebelum tepi | FAIL t=31 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca a4a40101
+  [OK   ] mutan M6 FAIL -> alamat tak dikenal disamarkan menjadi nol | FAIL t=10751 alamat baca x disamarkan menjadi 00000000
+  [OK   ] mutan M7 FAIL -> baca port 1 menjadi sinkron | FAIL t=11 belum-ditulis port1 sebelum tepi: register belum ditulis tetapi terbaca 00000000
+  [OK   ] injeksi ditolak -> FAIL t=1015 kendali tidak dikenal: we=x wa=10111 ra1=00111 ra2=11100
+  [OK   ] PASS setelah repair -> PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH05/model/regfile_model.py x0 evidence/chapter05/RTL5-004_vektor.txt 5504 1000
+1074 siklus -> evidence/chapter05/RTL5-004_vektor.txt (seed 5504): belum-ditulis=1, inisialisasi=32, baca-semua=32, dua-port=2, alamat-sama=1, tulis-x0=1, x0-sesudah-tulis=1, tulis=1, we-mati=1, tabrakan=2, acak=1000
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/bersih.vvp CH05/rtl/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/bersih.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+CAKUPAN ra1 x0/rendah/tinggi=32/504/538 ra2=37/474/563 wa=73/491/510 we 1/0=649/425
+CAKUPAN tabrakan p1/p2=166/165 alamat sama=216 tulis x0=21 tahan terlihat=77; ditulis=ffffffff dibaca1=ffffffff dibaca2=ffffffff
+PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10752 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_regfile CH05/rtl/edurv32_regfile.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH05/rtl/edurv32_regfile.sv; hierarchy -check -top edurv32_regfile; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_regfile; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH05/RTL5-004/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3443 wires
+     4633 wire bits
+       40 public wires
+     1137 public wire bits
+        8 ports
+      113 port bits
+     4553 cells
+      260   $_ANDNOT_
+      501   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      707   $_NAND_
+      391   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       65   $_OR_
+
+== MUTAN M1: x0 menjadi penyimpanan biasa ==
+berkas  : edurv32_regfile.sv
+semula  : if (we_i && (waddr_i != 5'd0))
+      regs_q[waddr_i] <= wdata_i;
+  end
+
+  always_comb begin
+    if (raddr1_i == 5'd0) rdata1_o = 32'b0;
+    else                  rdata1_o = regs_q[raddr1_i];
+menjadi : if (we_i)
+      regs_q[waddr_i] <= wdata_i;
+  end
+
+  always_comb begin
+    rdata1_o = regs_q[raddr1_i];
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M1.vvp build/CH05/RTL5-004/M1/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M1.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt +vcd=build/CH05/RTL5-004/M1.vcd
+FAIL t=21 inisialisasi port1 sebelum tepi: we=1 wa=0 wd=a5a50000 ra1=0 ra2=0 dapat=xxxxxxxx harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 21  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+gelombang: evidence/chapter05/RTL5-004_M1_gelombang.svg
+
+== MUTAN M2: port 2 memakai raddr1_i ==
+berkas  : edurv32_regfile.sv
+semula  : regs_q[raddr2_i]
+menjadi : regs_q[raddr1_i]
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M2.vvp build/CH05/RTL5-004/M2/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M2.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+FAIL t=341 baca-semua port2 sebelum tepi: we=0 wa=0 wd=00000000 ra1=0 ra2=31 dapat=xxxxxxxx harap=baba1f1f
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 341  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+
+== MUTAN M3: we_i diabaikan ==
+berkas  : edurv32_regfile.sv
+semula  : if (we_i && (waddr_i != 5'd0))
+menjadi : if (waddr_i != 5'd0)
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M3.vvp build/CH05/RTL5-004/M3/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M3.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+FAIL t=726 we-mati port1 sesudah tepi: we=0 wa=5 wd=bad0bad0 ra1=5 ra2=6 dapat=bad0bad0 harap=11111111
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 726  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+
+== MUTAN M4: indeks tulis bergeser satu ==
+berkas  : edurv32_regfile.sv
+semula  : regs_q[waddr_i] <=
+menjadi : regs_q[waddr_i + 5'd1] <=
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M4.vvp build/CH05/RTL5-004/M4/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M4.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+FAIL t=36 inisialisasi port1 sesudah tepi: we=1 wa=1 wd=a4a40101 ra1=1 ra2=1 dapat=xxxxxxxx harap=a4a40101
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+
+== MUTAN M5: semantik tabrakan salah: write-through sebelum tepi ==
+berkas  : edurv32_regfile.sv
+semula  : rdata1_o = regs_q[raddr1_i];
+menjadi : rdata1_o = (we_i && waddr_i == raddr1_i) ? wdata_i : regs_q[raddr1_i];
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M5.vvp build/CH05/RTL5-004/M5/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M5.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+FAIL t=31 inisialisasi port1 sebelum tepi: register belum ditulis tetapi terbaca a4a40101
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 31  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+
+== MUTAN M6: alamat tak dikenal disamarkan menjadi nol ==
+berkas  : edurv32_regfile.sv
+semula  : if (raddr1_i == 5'd0) rdata1_o
+menjadi : if (raddr1_i == 5'd0 || $isunknown(raddr1_i)) rdata1_o
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M6.vvp build/CH05/RTL5-004/M6/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M6.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+FAIL t=10751 alamat baca x disamarkan menjadi 00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 10751  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+
+== MUTAN M7: baca port 1 menjadi sinkron ==
+berkas  : edurv32_regfile.sv
+semula  : always_comb begin
+    if (raddr1_i == 5'd0) rdata1_o = 32'b0;
+    else                  rdata1_o = regs_q[raddr1_i];
+menjadi : always_ff @(posedge clk_i) begin
+    if (raddr1_i == 5'd0) rdata1_o <= 32'b0;
+    else                  rdata1_o <= regs_q[raddr1_i];
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/M7.vvp build/CH05/RTL5-004/M7/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/M7.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+FAIL t=11 belum-ditulis port1 sebelum tepi: register belum ditulis tetapi terbaca 00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 11  Scope: tb_regfile.uji.gagal
+[kode keluar 1]
+
+== INJEKSI STIMULUS: we_i = x pada tepi aktif, assertion harus menolak ==
+$ vvp -n build/CH05/RTL5-004/bersih.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt +injeksi_x
+FAIL t=1015 kendali tidak dikenal: we=x wa=10111 ra1=00111 ra2=11100
+FATAL: CH05/assertions/rf_kendali_dikenal.sv:13: a_kendali
+       Time: 1015  Scope: tb_regfile.k.a_kendali
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_regfile -o build/CH05/RTL5-004/repair.vvp CH05/rtl/edurv32_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
+$ vvp -n build/CH05/RTL5-004/repair.vvp +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt
+CAKUPAN ra1 x0/rendah/tinggi=32/504/538 ra2=37/474/563 wa=73/491/510 we 1/0=649/425
+CAKUPAN tabrakan p1/p2=166/165 alamat sama=216 tulis x0=21 tahan terlihat=77; ditulis=ffffffff dibaca1=ffffffff dibaca2=ffffffff
+PASS RTL5-004: 4297 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10752 (1s)
+[kode keluar 0]

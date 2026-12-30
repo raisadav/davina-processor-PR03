@@ -1,0 +1,76 @@
+$date
+	Tue Dec 29 19:23:55 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_instruction_fields $end
+$var wire 5 ! rs2_o [4:0] $end
+$var wire 5 " rs1_o [4:0] $end
+$var wire 5 # rd_o [4:0] $end
+$var wire 7 $ opcode_o [6:0] $end
+$var wire 7 % funct7_o [6:0] $end
+$var wire 3 & funct3_o [2:0] $end
+$var reg 3 ' h_f3 [2:0] $end
+$var reg 7 ( h_f7 [6:0] $end
+$var reg 7 ) h_op [6:0] $end
+$var reg 5 * h_rd [4:0] $end
+$var reg 5 + h_rs1 [4:0] $end
+$var reg 5 , h_rs2 [4:0] $end
+$var reg 32 - instruction_i [31:0] $end
+$var reg 32 . rng [31:0] $end
+$var integer 32 / fd [31:0] $end
+$var reg 32 0 n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 32 1 instruction_i [31:0] $end
+$var wire 5 2 rs2_o [4:0] $end
+$var wire 5 3 rs1_o [4:0] $end
+$var wire 5 4 rd_o [4:0] $end
+$var wire 7 5 opcode_o [6:0] $end
+$var wire 7 6 funct7_o [6:0] $end
+$var wire 3 7 funct3_o [2:0] $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 7
+b0 6
+b110011 5
+b111 4
+b1100 3
+b1100 2
+b110000101000001110110011 1
+b0 0
+b10000000000000000000000000000011 /
+b1011101110001 .
+b110000101000001110110011 -
+b1100 ,
+b101 +
+b111 *
+b110011 )
+b0 (
+b0 '
+b0 &
+b0 %
+b110011 $
+b111 #
+b1100 "
+b1100 !
+$end
+#1
+b1 0

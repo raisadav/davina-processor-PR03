@@ -1,0 +1,66 @@
+latihan,pemeriksaan,hasil,rincian
+NP3-GAMBAR31,PASS awal,OK,"PASS NP3-GAMBAR31: 8 pemeriksaan, 0 kegagalan"
+NP3-GAMBAR31,lint,OK,
+NP3-GAMBAR31,sintesis,OK,
+NP3-GAMBAR31,mutan M1 FAIL,OK,memakai tepi turun | FAIL t=11 tepi 1 q=x harap=1
+NP3-GAMBAR31,gelombang,OK,evidence/chapter03/NP3-GAMBAR31_M1_gelombang.svg
+NP3-GAMBAR31,PASS setelah repair,OK,"PASS NP3-GAMBAR31: 8 pemeriksaan, 0 kegagalan"
+RTL3-001,PASS awal,OK,"PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan"
+RTL3-001,lint,OK,
+RTL3-001,sintesis,OK,
+RTL3-001,mutan M9 FAIL,OK,memakai tepi turun | FAIL t=6 tangkap awal d=0 q=x harap=0
+RTL3-001,gelombang,OK,evidence/chapter03/RTL3-001_M9_gelombang.svg
+RTL3-001,mutan M1 FAIL,OK,"latch transparan, bukan flip-flop | FAIL t=7 d berubah saat clk tinggi d=1 q=1 harap=0"
+RTL3-001,PASS setelah repair,OK,"PASS RTL3-001: 1201 pemeriksaan, 0 kegagalan"
+RTL3-002,PASS awal,OK,"PASS RTL3-002: 614 pemeriksaan, 0 kegagalan"
+RTL3-002,lint,OK,
+RTL3-002,sintesis,OK,
+RTL3-002,mutan M1 FAIL,OK,enable hilang | FAIL t=46 tahan: r=0 e=0 d=deadbeef q32=deadbeef q8=ef q1=1 harap=12345678
+RTL3-002,gelombang,OK,evidence/chapter03/RTL3-002_M1_gelombang.svg
+RTL3-002,mutan M2 FAIL,OK,polaritas reset terbalik | FAIL t=21 reset: berubah sebelum tepi naik q=xxxxxxxx harap=00000000
+RTL3-002,mutan M3 FAIL,OK,enable mengalahkan reset | FAIL t=76 reset+enable: r=1 e=1 d=ffffffff q32=ffffffff q8=ff q1=1 harap=00000000
+RTL3-002,mutan M9 FAIL,OK,memakai tepi turun | FAIL t=31 tangkap: berubah sebelum tepi naik q=12345678 harap=00000000
+RTL3-002,PASS setelah repair,OK,"PASS RTL3-002: 614 pemeriksaan, 0 kegagalan"
+RTL3-003,PASS awal,OK,"PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan"
+RTL3-003,lint,OK,
+RTL3-003,sintesis,OK,
+RTL3-003,mutan M1 FAIL,OK,wrap satu hitungan terlalu cepat | FAIL t=76 hitung: lebar=2 count=0 harap=3
+RTL3-003,gelombang,OK,evidence/chapter03/RTL3-003_M1_gelombang.svg
+RTL3-003,mutan M2 FAIL,OK,enable diabaikan | FAIL t=26 tahan di nol: lebar=2 count=1 harap=0
+RTL3-003,PASS setelah repair,OK,"PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan"
+RTL3-004,PASS awal,OK,"PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan"
+RTL3-004,lint,OK,
+RTL3-004,sintesis,OK,
+RTL3-004,mutan M1 FAIL,OK,turun dari nol berhenti di nol (saturasi) | FAIL t=26 turun dari nol: r=0 e=1 up=0 count=0 harap=15
+RTL3-004,gelombang,OK,evidence/chapter03/RTL3-004_M1_gelombang.svg
+RTL3-004,mutan M2 FAIL,OK,arah terbalik | FAIL t=26 turun dari nol: r=0 e=1 up=0 count=1 harap=15
+RTL3-004,mutan M3 FAIL,OK,reset kalah oleh enable | FAIL t=106 reset saat enable aktif: r=1 e=1 up=1 count=2 harap=0
+RTL3-004,PASS setelah repair,OK,"PASS RTL3-004: 2045 pemeriksaan, 0 kegagalan"
+RTL3-005,PASS awal,OK,"PASS RTL3-005: 172 pemeriksaan, 0 kegagalan"
+RTL3-005,lint,OK,
+RTL3-005,sintesis,OK,
+RTL3-005,mutan M1 FAIL,OK,transisi WORK ke DONE hilang | FAIL t=276 WORK masukan=010: state=01 busy=1 done=0 harap=DONE
+RTL3-005,gelombang,OK,evidence/chapter03/RTL3-005_M1_gelombang.svg
+RTL3-005,mutan M2 FAIL,OK,pemulihan kode ilegal dihapus | FAIL t=856 kode ilegal tidak pulih: state=11 harap=IDLE
+RTL3-005,mutan M3 FAIL,OK,"busy aktif di state yang salah | FAIL t=11 reset, sebelum tepi: state=00 busy=1 done=0 harap=IDLE"
+RTL3-005,mutan M5 FAIL,OK,reset diabaikan | FAIL t=116 reset: state=01 busy=1 done=0 harap=IDLE
+RTL3-005,PASS setelah repair,OK,"PASS RTL3-005: 172 pemeriksaan, 0 kegagalan"
+RTL3-006,PASS awal,OK,"PASS RTL3-006: 508 pemeriksaan, 0 kegagalan"
+RTL3-006,lint,OK,
+RTL3-006,sintesis,OK,
+RTL3-006,mutan M1 FAIL,OK,"tahap kedua dilewati | FAIL t=26 tepi ke-1 setelah naik, belum boleh terlihat: sync=1 harap=0"
+RTL3-006,gelombang,OK,evidence/chapter03/RTL3-006_M1_gelombang.svg
+RTL3-006,mutan M2 FAIL,OK,"blocking assignment pada state yang saling terhubung | FAIL t=26 tepi ke-1 setelah naik, belum boleh terlihat: sync=1 harap=0"
+RTL3-006,mutan M3 FAIL,OK,"reset tidak membersihkan tahap pertama (state tidak konsisten setelah release) | FAIL t=26 tepi ke-1 setelah naik, belum boleh terlihat: sync=x harap=0"
+RTL3-006,PASS setelah repair,OK,"PASS RTL3-006: 508 pemeriksaan, 0 kegagalan"
+MP03-SEQUENCER,vektor,OK,
+MP03-SEQUENCER,PASS awal,OK,"PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan"
+MP03-SEQUENCER,lint,OK,
+MP03-SEQUENCER,sintesis,OK,
+MP03-SEQUENCER,mutan M1 FAIL,OK,transisi LOAD ke EXECUTE dihapus | FAIL t=76 siklus 7: r=0 start=0 load=1 exec=0 state=1 l/x/d=100 harap=2 010
+MP03-SEQUENCER,gelombang,OK,evidence/chapter03/MP03-SEQUENCER_M1_gelombang.svg
+MP03-SEQUENCER,mutan M2 FAIL,OK,satu kondisi keluaran dibalik | FAIL t=16 siklus 1: r=1 start=0 load=0 exec=0 state=0 l/x/d=001 harap=0 000
+MP03-SEQUENCER,mutan M3 FAIL,OK,pemulihan kode ilegal dihapus | FAIL t=4226 kode ilegal 4 tidak pulih: state=4 harap=0
+MP03-SEQUENCER,mutan M9 FAIL,OK,memakai tepi turun | FAIL t=46 siklus 4: r=0 start=1 load=0 exec=0 state=0 l/x/d=000 harap=1 100
+MP03-SEQUENCER,mutan M5 FAIL,OK,reset diabaikan | FAIL t=136 siklus 13: r=1 start=1 load=1 exec=1 state=2 l/x/d=010 harap=0 000
+MP03-SEQUENCER,PASS setelah repair,OK,"PASS MP03-SEQUENCER: 428 pemeriksaan, 0 kegagalan"

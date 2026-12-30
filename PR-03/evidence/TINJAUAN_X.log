@@ -1,0 +1,14 @@
+TINJAUAN NILAI X, Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+
+terlihat   ctrl_seq sebelum tepi      state=xxx
+TERSAMAR   mask_unit32 op=x           result=00000000
+TERSAMAR   decoder index=x            onehot=00000000
+terlihat   mux_n sel=x                y=00000000 error=1
+TERSAMAR   priority request[7]=x      index=0 valid=1
+terlihat   field_router sel=x         field=0 illegal=1
+terlihat   alu operation=x            result=00000000 illegal=1
+terlihat   imm_gen kind=x             imm=00000000 illegal=1
+terlihat   alu_decode funct7=x        valid=0 illegal=1
+TERSAMAR   ctrl_seq tanpa reset       state=000 setelah 2 tepi
+TERSAMAR   fsm3 tanpa reset           state=00 setelah 2 tepi
+terlihat   counter tanpa reset        count=xxxx setelah 2 tepi

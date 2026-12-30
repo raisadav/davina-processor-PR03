@@ -1,0 +1,5 @@
+op,rs1,rs2,rd (dicatat),operation_i,a,b,hasil
+ADD,x5,x12,x7,0,7,11,00000012
+SUB,x5,x12,x8,1,7,11,FFFFFFFC
+SLT,x5,x12,x9,8,7,11,00000001
+SLL,x5,x12,x0,5,7,11,00003800

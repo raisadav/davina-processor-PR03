@@ -1,0 +1,28 @@
+LATIHAN  : RTL3-003 - Pencacah naik dengan enable, lebar 2 sampai 8
+TANGGAL  : 2026-12-29 18:24 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : edef1c6459c912a633851dc1963e29a18e20da48be896c311801875d1ef97eff  CH03/rtl/edurv32_counter.sv
+SHA256   : 2c1999daf029b4cb6b2bebb923314e9a0a261c0060a407de708a73d0b45db4c2  CH03/tb/tb_counter.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> [265] %Error: ch03_sva.sv:23: Assertion failed in tb_counter.a4.a_naik: SVA a_naik: langkah naik salah
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_counter --prefix Vsim --Mdir /tmp/verilator/RTL3-003_bersih -o sim CH03/rtl/edurv32_counter.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_counter.sv
+$ /tmp/verilator/RTL3-003_bersih/sim   
+PASS RTL3-003: 6391 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_counter --prefix Vsim --Mdir /tmp/verilator/RTL3-003_M1 -o sim build/CH03/RTL3-003_sva/M1/edurv32_counter.sv CH03/assertions/ch03_sva.sv CH03/tb/tb_counter.sv
+$ /tmp/verilator/RTL3-003_M1/sim   +hanya_sva
+[265] %Error: ch03_sva.sv:23: Assertion failed in tb_counter.a4.a_naik: SVA a_naik: langkah naik salah
+%Error: CH03/assertions/ch03_sva.sv:23: Verilog $stop
+Aborting...
+[kode keluar 1]
