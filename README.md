@@ -24,8 +24,7 @@ Belum selesai: pernyataan diri confidence check (6 dari 146), demonstrasi tanpa 
 
 ```
 ├── wbs/                       tugas dari WBS R4
-│   ├── individual/davina.md
-│   └── tasks.json
+│   └── individual/davina.md
 ├── templates/manifest.json    format bukti harian
 ├── PR-03/
 │   ├── CH00 ... CH06          per bab: JAWABAN.md, DIAGRAM.md, rtl, tb, model, notebook
@@ -39,4 +38,4 @@ Belum selesai: pernyataan diri confidence check (6 dari 146), demonstrasi tanpa 
     └── AI_LOG.md, LISENSI.md, BOARD_D1.md
 ```
 
-Pekerjaan ini dibantu AI; rinciannya di [AI_LOG](evidence/davina/day-01/AI_LOG.md). Berkas di `wbs/` dan `templates/` berasal dari repo privat YEKVO, jadi jangan dibuka untuk umum tanpa izin mentor.
+Pekerjaan ini dibantu AI; rinciannya di [AI_LOG](evidence/davina/day-01/AI_LOG.md). Berkas di `wbs/` dan `templates/` berasal dari repo YEKVO, bukan buatan Davina.
