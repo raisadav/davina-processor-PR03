@@ -1,0 +1,61 @@
+bin,jumlah,wajib
+LB offset 0,76,ya
+LB offset 1,57,ya
+LB offset 2,65,ya
+LB offset 3,70,ya
+LBU offset 0,98,ya
+LBU offset 1,77,ya
+LBU offset 2,67,ya
+LBU offset 3,67,ya
+SB offset 0,197,ya
+SB offset 1,122,ya
+SB offset 2,139,ya
+SB offset 3,102,ya
+LH offset 0,164,ya
+LH offset 2,124,ya
+LHU offset 0,147,ya
+LHU offset 2,96,ya
+SH offset 0,309,ya
+SH offset 2,266,ya
+LW offset 0,290,ya
+SW offset 0,528,ya
+LH ditolak offset 1,13,ya
+LH ditolak offset 3,14,ya
+LHU ditolak offset 1,16,ya
+LHU ditolak offset 3,19,ya
+SH ditolak offset 1,30,ya
+SH ditolak offset 3,26,ya
+LW ditolak offset 1,10,ya
+LW ditolak offset 2,17,ya
+LW ditolak offset 3,14,ya
+SW ditolak offset 1,41,ya
+SW ditolak offset 2,20,ya
+SW ditolak offset 3,30,ya
+LB bit tanda 0,160,ya
+LB bit tanda 1,108,ya
+LBU bit tanda 0,180,ya
+LBU bit tanda 1,129,ya
+LH bit tanda 0,155,ya
+LH bit tanda 1,133,ya
+LHU bit tanda 0,144,ya
+LHU bit tanda 1,99,ya
+offset negatif,1587,ya
+offset positif,1724,ya
+alamat melewati 2^32,746,ya
+load ke x0,331,ya
+load rd=rs1,278,ya
+LOAD funct3 ilegal,74,ya
+STORE funct3 ilegal,95,ya
+kelas OP,687,ya
+kelas OP-IMM,652,ya
+kelas LUI,212,ya
+kelas AUIPC,211,ya
+kelas JAL,194,ya
+kelas JALR,175,ya
+kelas BRANCH,392,ya
+kelas MISC-MEM,18,ya
+kelas SYSTEM,18,ya
+status supported,5584,ya
+status deferred,36,ya
+status illegal,185,ya
+status misaligned,250,ya

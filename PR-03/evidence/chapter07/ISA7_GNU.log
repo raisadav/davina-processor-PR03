@@ -1,0 +1,12 @@
+$ riscv64-unknown-elf-as --version | head -1
+GNU assembler (GNU Binutils) 2.47.20260726
+$ riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 build/ISA2/isa7.s -o build/ISA2/isa7.o && riscv64-unknown-elf-objcopy -O binary -j .text build/ISA2/isa7.o build/ISA2/isa7.bin
+
+$ riscv64-unknown-elf-objdump -d -M no-aliases,numeric build/ISA2/isa7.o | sed -n '8,13p'
+   0:	fe029ce3          	bne	x5,x0,fffffff8 <.text+0xfffffff8>
+   4:	00944463          	blt	x8,x9,c <.text+0xc>
+   8:	00946463          	bltu	x8,x9,10 <.text+0x10>
+   c:	001000ef          	jal	x1,80c <.text+0x80c>
+  10:	004500e7          	jalr	x1,4(x10)
+  14:	006000ef          	jal	x1,1a <.text+0x1a>
+PASS ISA7 encoding: 477 prediksi, 477 kata GNU, 0 beda []

@@ -117,3 +117,101 @@ Jenis immediate: 0 I, 1 S, 2 B, 3 U, 4 J; 5..7 memberi imm 0 dan `illegal_kind_o
 | HDS-RF-012 | alamat atau kontrol tak dikenal harus terdeteksi, tidak disamarkan | proyek |
 
 State: 31 register 32 bit yang teramati. Isinya tidak terdefinisi sebelum ditulis. Jalur baru: alamat baca, mux 32 ke 1, ALU, hasil, dalam satu siklus.
+
+# Hari 2 (Bab 7 sampai 10)
+
+Revisi 1.1. Definisi selesai tetap sama. Nomor mengikuti tabel di buku; isinya diparafrase.
+
+### HDS-PC dan HDS-CF (Bab 7), interface dibekukan
+
+`edurv32_pc`: clk_i, rst_ni, next_pc_i, pc_o. `edurv32_branch_compare`: rs1_i, rs2_i, funct3_i, taken_o, illegal_o. `edurv32_control_flow`: pc_i, rs1_i, rs2_i, imm_i, funct3_i, tiga kelas, next_pc_o, link_o, dan status.
+
+| ID | Requirement | Asal |
+|---|---|---|
+| HDS-PC-001 | state PC 32 bit | ISA |
+| HDS-PC-002 | reset memberi 0x00000000 | proyek |
+| HDS-PC-002A | reset aktif rendah dan asinkron; pelepasan reset dan RDC di luar bukti Bab 7 | proyek |
+| HDS-PC-003 | tanpa redirect sah, next PC = PC + 4 | ISA |
+| HDS-CF-001 | BEQ dan BNE memakai kesamaan rs1 dan rs2 | ISA |
+| HDS-CF-002 | BLT dan BGE memakai banding signed | ISA |
+| HDS-CF-003 | BLTU dan BGEU memakai banding unsigned | ISA |
+| HDS-CF-004 | target cabang yang diambil = PC + imm B | ISA |
+| HDS-CF-005 | target JAL = PC + imm J | ISA |
+| HDS-CF-006 | target JALR = rs1 + imm I dengan bit 0 dinolkan | ISA |
+| HDS-CF-007 | link JAL dan JALR = PC + 4 | ISA |
+| HDS-CF-008 | cabang yang tidak diambil memilih PC + 4 | ISA |
+| HDS-CF-009 | alamat target diperiksa terhadap IALIGN = 32 | ISA |
+| HDS-CF-010 | misaligned dilaporkan, tanpa klaim trap | proyek |
+| HDS-CF-011 | funct3 branch atau JALR yang tidak sah menghasilkan illegal | ISA |
+| HDS-CF-012 | lebih dari satu kelas sekaligus adalah illegal | proyek |
+| HDS-CF-013 | interface Bab 4 sampai 6 tidak berubah | proyek |
+
+State: 32 bit PC. Jalur baru: register file, pembanding, mux next PC, setup PC.
+
+### HDS-DP (Bab 8), interface dibekukan
+
+`edurv32_alu_a_select`, `edurv32_alu_b_select`, `edurv32_wb_select`, `edurv32_datapath_select`.
+
+| ID | Requirement |
+|---|---|
+| HDS-DP-001 | dua sumber register dari port baca Bab 5 |
+| HDS-DP-002 | ALU-A: 0 rs1, 1 PC |
+| HDS-DP-003 | ALU-A kode 2 dan 3: illegal, operand aman |
+| HDS-DP-004 | ALU-B: 0 rs2, 1 immediate |
+| HDS-DP-005 | operand dan kode operasi masuk ALU Bab 4 tanpa perubahan interface |
+| HDS-DP-006 sampai 008 | writeback: 0 hasil ALU, 1 PC + 4, 2 immediate |
+| HDS-DP-009 | writeback kode 3: illegal, data aman |
+| HDS-DP-010 | bila tulis diminta, data terpilih di-commit sinkron oleh register file |
+| HDS-DP-011 | x0 mengandalkan Bab 5, tidak dibuat ulang |
+| HDS-DP-012 | rd sama dengan rs1 atau rs2: sumber lama, tujuan baru |
+| HDS-DP-013 | PC + 4 konsisten dengan link Bab 7 |
+| HDS-DP-014 | semua keluaran pasti |
+| HDS-DP-015 | tidak ada transaksi memori |
+| HDS-DP-016 | selector diberikan dari luar sampai Bab 9 |
+| HDS-DP-017 | interface Bab 4 sampai 7 tidak berubah |
+
+### HDS-CTL (Bab 9), interface dibekukan
+
+`edurv32_control_unit`: opcode_i, funct3_i, tiga sinyal decode ALU; keluaran jenis immediate, operasi, selector, rf_we, kelas alur, dan status.
+
+| ID | Requirement |
+|---|---|
+| HDS-CTL-001 | kelas diturunkan dari field dan decode Bab 6 |
+| HDS-CTL-002, 003 | kode ALU Bab 4 dan selector Bab 8 dipertahankan |
+| HDS-CTL-004 | OP: rs1, rs2, writeback ALU, tulis |
+| HDS-CTL-005 | OP-IMM: rs1, imm I, writeback ALU, tulis |
+| HDS-CTL-006 | LUI: writeback imm U, tulis |
+| HDS-CTL-007 | AUIPC: PC, imm U, ADD, writeback ALU, tulis |
+| HDS-CTL-008, 009 | JAL dan JALR: kelas alur, writeback PC + 4, tulis |
+| HDS-CTL-010 | BRANCH: imm B, kelas branch, tidak menulis |
+| HDS-CTL-011 sampai 013 | LOAD, STORE, MISC-MEM, SYSTEM: deferred, tidak commit |
+| HDS-CTL-014 sampai 016 | aritmetika, JALR, atau BRANCH yang cacat: illegal |
+| HDS-CTL-017 | illegal atau deferred tidak pernah menulis register |
+| HDS-CTL-018 | tepat satu status: supported, deferred, atau illegal |
+| HDS-CTL-019 | semua keluaran pasti |
+| HDS-CTL-020 | eksekusi memori dan trap di luar lingkup |
+
+### HDS-MEM (Bab 10), interface dibekukan
+
+`edurv32_mem_decode`, `edurv32_mem_path`, `edurv32_load_unit`, `edurv32_store_unit`, `edurv32_mem_compose`. Port memori: mem_addr_o, mem_read_o, mem_write_o, mem_wdata_o, mem_wstrb_o, mem_rdata_i.
+
+| ID | Requirement |
+|---|---|
+| HDS-MEM-001 | alamat efektif = rs1 + immediate 12 bit bertanda, modulo 2^32 |
+| HDS-MEM-002, 003 | alamat per byte; little-endian |
+| HDS-MEM-004, 005 | LB, LH, LW, LBU, LHU dan SB, SH, SW diterima |
+| HDS-MEM-006 | funct3 lain illegal |
+| HDS-MEM-007, 008 | alamat port berakhiran 00; dua bit bawah memilih jalur byte |
+| HDS-MEM-009 sampai 013 | LB dan LH menyalin tanda; LBU dan LHU mengisi nol; LW utuh |
+| HDS-MEM-014 sampai 016 | SB satu strobe, SH dua, SW empat, data digeser ke jalurnya |
+| HDS-MEM-017 sampai 019 | byte selalu rata; halfword genap; word kelipatan 4 |
+| HDS-MEM-020, 021 | misaligned dilaporkan; permintaan dan commit ditahan |
+| HDS-MEM-022 | load rata ke x0 tetap membaca memori |
+| HDS-MEM-023 | store tidak pernah menulis register |
+| HDS-MEM-024 | load rata memilih data memori untuk writeback akhir |
+| HDS-MEM-025 | selector writeback kode 3 tetap cadangan; memakai mux commit tahap kedua |
+| HDS-MEM-026 | keluaran kontrol Bab 9 tidak diubah |
+| HDS-MEM-027 | load/store rata menjadi supported; misaligned punya status sendiri; kelas lain tetap deferred |
+| HDS-MEM-028 | semua keluaran pasti |
+| HDS-MEM-029 | data baca datang di siklus yang sama |
+| HDS-MEM-030 | cache, bus, FENCE, trap, dan timing di luar lingkup |

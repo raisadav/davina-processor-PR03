@@ -1,0 +1,37 @@
+$ riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 build/ISA2/p9.s -o build/ISA2/p9.o && riscv64-unknown-elf-ld -n -m elf32lriscv -Ttext=0x80000000 --section-start=.tohost=0x80001000 -e _start build/ISA2/p9.o -o build/ISA2/p9.elf
+
+$ spike --help 2>&1 | head -1
+Spike RISC-V ISA Simulator 1.1.1-dev
+$ timeout 1 spike --isa=rv32i --priv=m -m0x2000:0x1000,0x80000000:0x10000 -l --log-commits --log=build/ISA2/p9.spike build/ISA2/p9.elf
+
+  80000000 000100b7 x1  00010000 mem=-  lui x1, 0x10
+  80000004 00508093 x1  00010005 mem=-  addi x1, x1, 5
+  80000008 00300113 x2  00000003 mem=-  addi x2, x0, 3
+  8000000c 002081b3 x3  00010008 mem=-  add x3, x1, x2
+  80000010 00313233 x4  00000001 mem=-  sltu x4, x2, x3
+  80000014 00000297 x5  80000014 mem=-  auipc x5, 0
+  80000018 00020463 x0  00000000 mem=-  beq x4, x0, .+8
+  8000001c 00900313 x6  00000009 mem=-  addi x6, x0, 9
+  80000020 004003ef x7  80000024 mem=-  jal x7, .+4
+  80000024 00038413 x8  80000024 mem=-  addi x8, x7, 0
+  80000028 00300493 x9  00000003 mem=-  addi x9, x0, 3
+  8000002c 00000513 x10 00000000 mem=-  addi x10, x0, 0
+  80000030 00950533 x10 00000003 mem=-  add x10, x10, x9
+  80000034 fff48493 x9  00000002 mem=-  addi x9, x9, -1
+  80000038 fe049ce3 x0  00000000 mem=-  bne x9, x0, .-8
+  80000030 00950533 x10 00000005 mem=-  add x10, x10, x9
+  80000034 fff48493 x9  00000001 mem=-  addi x9, x9, -1
+  80000038 fe049ce3 x0  00000000 mem=-  bne x9, x0, .-8
+  80000030 00950533 x10 00000006 mem=-  add x10, x10, x9
+  80000034 fff48493 x9  00000000 mem=-  addi x9, x9, -1
+  80000038 fe049ce3 x0  00000000 mem=-  bne x9, x0, .-8
+  8000003c fff00593 x11 ffffffff mem=-  addi x11, x0, -1
+  80000040 0025c463 x0  00000000 mem=-  blt x11, x2, .+8
+  80000048 0025e463 x0  00000000 mem=-  bltu x11, x2, .+8
+  8000004c 00200693 x13 00000002 mem=-  addi x13, x0, 2
+  80000050 00c000ef x1  80000054 mem=-  jal x1, .+12
+  8000005c 02800713 x14 00000028 mem=-  addi x14, x0, 40
+  80000060 00008067 x0  00000000 mem=-  jalr x0, 0(x1)
+  80000054 00170793 x15 00000029 mem=-  addi x15, x14, 1
+  80000058 00c0006f x0  00000000 mem=-  jal x0, .+12
+PASS ISA9 Spike (mini-project Bab 9): 30 instruksi dibandingkan (PC, kata, rd, nilai, alamat memori), 0 beda []

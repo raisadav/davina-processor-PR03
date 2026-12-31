@@ -1,8 +1,8 @@
 # Ringkasan bukti
 
-Dibuat `tools/ringkas.py`, 2026-12-29 18:24 UTC.
+Dibuat `tools/ringkas.py`, 2026-12-31 07:05 UTC.
 
-**34/34 latihan RTL lulus, 96 mutan diuji.** Kolom SVA: uji temporal atau invariant di simulator kedua (Verilator).
+**56/56 latihan RTL lulus, 206 mutan diuji.** Kolom SVA: uji temporal atau invariant di simulator kedua (Verilator).
 
 | Latihan | Hasil | Pemeriksaan | Mutan tertangkap | SVA | Bukti |
 |---|---|---|---|---|---|
@@ -40,6 +40,28 @@ Dibuat `tools/ringkas.py`, 2026-12-29 18:24 UTC.
 | RTL6-003 | LULUS | 2032 | 4/4 | - | [log](chapter06/RTL6-003.log) |
 | RTL6-004 | LULUS | 2032 | 2/2 | - | [log](chapter06/RTL6-004.log) |
 | RTL6-005 | LULUS | 1020 | 3/3 | - | [log](chapter06/RTL6-005.log) |
+| RTL7-001 | LULUS | 850 | 4/4 | OK | [log](chapter07/RTL7-001.log) |
+| RTL7-002 | LULUS | 2112 | 4/4 | - | [log](chapter07/RTL7-002.log) |
+| RTL7-003 | LULUS | 3180 | 8/8 | OK | [log](chapter07/RTL7-003.log) |
+| RTL7-004 | LULUS | 1597 | 3/3 | - | [log](chapter07/RTL7-004.log) |
+| RTL7-005 | LULUS | 1047 | 8/8 | - | [log](chapter07/RTL7-005.log) |
+| RTL8-001 | LULUS | 1220 | 2/2 | - | [log](chapter08/RTL8-001.log) |
+| RTL8-002 | LULUS | 2410 | 2/2 | - | [log](chapter08/RTL8-002.log) |
+| RTL8-003 | LULUS | 1220 | 3/3 | - | [log](chapter08/RTL8-003.log) |
+| RTL8-004 | LULUS | 108 | 3/3 | - | [log](chapter08/RTL8-004.log) |
+| RTL8-005 | LULUS | 5281 | 10/10 | OK | [log](chapter08/RTL8-005.log) |
+| RTL9-001 | LULUS | 16384 | 9/9 | - | [log](chapter09/RTL9-001.log) |
+| RTL9-002 | LULUS | 65536 | 4/4 | OK | [log](chapter09/RTL9-002.log) |
+| RTL9-003 | LULUS | 1590 | 3/3 | - | [log](chapter09/RTL9-003.log) |
+| RTL9-004 | LULUS | 1611 | 4/4 | - | [log](chapter09/RTL9-004.log) |
+| RTL9-005 | LULUS | 5075 | 9/9 | OK | [log](chapter09/RTL9-005.log) |
+| MP09-PROGRAM | LULUS | 31 | 4/4 | - | [log](chapter09/MP09-PROGRAM.log) |
+| RTL10-001 | LULUS | 1024 | 3/3 | - | [log](chapter10/RTL10-001.log) |
+| RTL10-002 | LULUS | 4224 | 5/5 | - | [log](chapter10/RTL10-002.log) |
+| RTL10-003 | LULUS | 2016 | 4/4 | - | [log](chapter10/RTL10-003.log) |
+| RTL10-004 | LULUS | 4224 | 4/4 | - | [log](chapter10/RTL10-004.log) |
+| RTL10-005 | LULUS | 6117 | 11/11 | OK | [log](chapter10/RTL10-005.log) |
+| MP10-PROGRAM | LULUS | 37 | 3/3 | - | [log](chapter10/MP10-PROGRAM.log) |
 
 ## SHA-256 RTL
 
@@ -79,3 +101,22 @@ Dibuat `tools/ringkas.py`, 2026-12-29 18:24 UTC.
 | `CH06/rtl/edurv32_decode_rf_alu_slice.sv` | `4a60b30eec7b405045afdb9fbe0f0f3d4f9a971561a8394105e6d16cd1b3f95c` |
 | `CH06/rtl/edurv32_imm_gen.sv` | `9a8ba5e81cea6d8039563e2d1354677054d70d9548d7a7a85621895bb7b97add` |
 | `CH06/rtl/edurv32_instruction_fields.sv` | `1d7f6b480d407994cefc0f3484efa8bc54dac8b2c969c2e217bc1fa9a216efc6` |
+| `CH07/rtl/edurv32_branch_compare.sv` | `d705049d3eb14f454ba69a23eee0e50c58bfbb974074d4ac473ce7f8106241a0` |
+| `CH07/rtl/edurv32_control_decode.sv` | `37461ee6110146edfcb4bc3ca45107eebdb250b991918bffd85378a25911cc3f` |
+| `CH07/rtl/edurv32_control_flow.sv` | `b4439e542da27193fff93e2cbf570bde1561d160c42a9ed17005407abb05c4e2` |
+| `CH07/rtl/edurv32_control_flow_slice.sv` | `f6551df4651ed1ab2e0bccbcf5ee2480f5da4587dba70a27b74c5392a796764d` |
+| `CH07/rtl/edurv32_pc.sv` | `5b602826072124f6fbe45d773b54573b9fdbc3bae072da68fb7ca6bee1c84365` |
+| `CH08/rtl/edurv32_alu_a_select.sv` | `51afc2932458143a7a3e74e4f39e0c4d3e23a054a631c9d55f92d85f97faf8b1` |
+| `CH08/rtl/edurv32_alu_b_select.sv` | `dcdb93dd2efe9a48d12385774c90f17f90787f5965490ed82812f09bf84024ff` |
+| `CH08/rtl/edurv32_datapath_select.sv` | `a7818fa2bbc9f3343fdf9ab1a865eca401eb450dbb51117c7260e83797a5fc7b` |
+| `CH08/rtl/edurv32_single_cycle_datapath.sv` | `b07f3f0605dfe7419b3241edc86c4b0506328406b7fd25fd00cb115c71eac014` |
+| `CH08/rtl/edurv32_wb_select.sv` | `2aacb11afb33d29423f60a02a5f9f2928473c9e0598bab7a379fcf5580c8c378` |
+| `CH09/rtl/edurv32_control_datapath_slice.sv` | `e4518d9cdb187c168c3f7073a055af6758cb0554d7be5b9b5a8f2d01a8795c76` |
+| `CH09/rtl/edurv32_control_unit.sv` | `7c280122a1320e55afd9125f236fef194988fba43b15d74047b94e0b33a1d7f8` |
+| `CH09/rtl/edurv32_exec_slice.sv` | `f84106fdf23b508bf9e6cde11b0864d4f1b47825c5120e8ab4e73544018fc472` |
+| `CH10/rtl/edurv32_load_unit.sv` | `b525ded47930af4857332d41753f44864ab5e82c4763a8b96ef5f97f692e17c3` |
+| `CH10/rtl/edurv32_mem_compose.sv` | `2bc2e30bc7208300bee69992bf87315ebc876b45fa358a4788315f95a5dc2df4` |
+| `CH10/rtl/edurv32_mem_decode.sv` | `c8bf3f5d0279e3c77e57ebea63545b0f466a27025dbd6add5101c2e0e82e85bd` |
+| `CH10/rtl/edurv32_mem_path.sv` | `ed31df80b03d986084bc615b1d195f8fa6b8c6719b4f63c2f3fca1d59681d779` |
+| `CH10/rtl/edurv32_mem_slice.sv` | `77b58cb6f5e6ceb47bef74dc915696563c43c9805477e1b93d2d1c3d664a70db` |
+| `CH10/rtl/edurv32_store_unit.sv` | `ddbc59355bf2a8c652fa4bd18dbb9344feff26478e0357e764db9715cf05235e` |

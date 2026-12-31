@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Membuat final/LAPORAN_HARI1.docx dari isi.md dan berkas bukti. Jalankan dari akar PR-03 di container."""
+"""Membuat final/LAPORAN_HARIn.docx dari isi.md (Hari 1) atau isi2.md (Hari 2) dan berkas bukti. Pemakaian: buat.py [1|2]"""
 import csv, glob, os, re, subprocess, sys, zipfile
 from lxml import etree
+HARI = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+BAB = range(7) if HARI == 1 else range(7, 11)
 B = "build/lap"; os.makedirs(B, exist_ok=True)
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"; q = lambda t: "{%s}%s" % (W, t)
 baca = lambda p: open(p, encoding="utf-8").read()
@@ -17,13 +19,17 @@ w->f;f->d[label="opcode\nfunct3\nfunct7"];f->r[label="rs1, rs2"];d->a[label="kod
 {rank=same;s;IDLE;x}s[shape=point,width=.14];x[label="kode 4-7",style="filled,dashed",fillcolor="#FDECEA",color="#C62828"];s->IDLE[label=" reset"];x->IDLE[label=" pulih"];IDLE->LOAD[label="start_i"];LOAD->EXECUTE[label="load_\ncomplete_i"];EXECUTE->DONE[label="execute_\ncomplete_i"];DONE->IDLE[label="selalu"];}'''}
 for n, s in DOT.items(): subprocess.run(["dot", "-Tpng", "-Gdpi=220", "-o", f"{B}/{n}.png"], input=s.encode(), check=True)
 
+if HARI == 2:
+    import cairosvg
+    for n, s in dict(bab7="CH07/diagram/next_pc", bab8="CH08/diagram/datapath", bab9="CH09/diagram/kontrol", bab9s="CH09/diagram/status", bab10="CH10/diagram/jalur_memori", bab10b="CH10/diagram/jalur_byte").items(): cairosvg.svg2png(url=s + ".svg", write_to=f"{B}/{n}.png", output_width=1800)
+
 # ---- data bukti
 mani, mutan = {}, []
-for p in sorted(glob.glob("evidence/chapter0?/manifest.csv")):
-    for r in csv.DictReader(open(p, encoding="utf-8")): mani.setdefault((int(p[17]), r["latihan"]), []).append(r)
+for b in BAB:
+    for r in csv.DictReader(open(f"evidence/chapter{b:02}/manifest.csv", encoding="utf-8")): mani.setdefault((b, r["latihan"]), []).append(r)
 NAMA = {}
 for (b, i) in mani:
-    t = baca(f"evidence/chapter0{b}/{i}.log")
+    t = baca(f"evidence/chapter{b:02}/{i}.log")
     NAMA[i] = re.search(r"LATIHAN\s*: \S+ - (.+)", t)[1]
     for m in re.finditer(r"^  \[OK   \] mutan (\w+) FAIL -> (.+?) \| (FAIL.*)$", t, re.M): mutan.append((b, i, m[1], m[2], m[3]))
     galat = [r for r in mani[b, i] if r["hasil"] != "OK"]
@@ -31,21 +37,26 @@ for (b, i) in mani:
 for (b, i), r in mani.items(): assert sum(m[1] == i for m in mutan) == sum(bool(re.fullmatch(r"mutan \w+ FAIL", x["pemeriksaan"])) for x in r), i
 cek = lambda b, i: next(int(re.search(r"(\d+) pemeriksaan", r["rincian"])[1]) for r in mani[b, i] if r["pemeriksaan"].startswith("PASS awal"))
 nmut = lambda i: sum(m[1] == i for m in mutan)
-sva = {r["latihan"] for p in glob.glob("evidence/chapter0?/manifest_sva.csv") for r in csv.DictReader(open(p, encoding="utf-8"))}
+sva = {r["latihan"] for p in glob.glob("evidence/chapter??/manifest_sva.csv") for r in csv.DictReader(open(p, encoding="utf-8"))}
 cov = list(csv.reader(open("evidence/coverage_hari1.csv", encoding="utf-8")))
 kecil = lambda i: re.sub(r"\s*\(release candidate\)", "", i)
 ribu = lambda n: f"{n:,}".replace(",", ".")
-m80 = re.search(r"(\d+)/(\d+) latihan dan mini-project", baca("evidence/chapter00/REPRODUKSI.log"))
-nb = sum(int(x) for x in re.findall(r"PASS NB CH0\d: \d+/(\d+)", baca("evidence/chapter00/REPRODUKSI.log")))
+if HARI == 1:
+    m80 = re.search(r"(\d+)/(\d+) latihan dan mini-project", baca("evidence/chapter00/REPRODUKSI.log")).groups()
+    nb = sum(int(x) for x in re.findall(r"PASS NB CH0\d: \d+/(\d+)", baca("evidence/chapter00/REPRODUKSI.log")))
+else:
+    s = [x for x in re.findall(r"^\| ((?:NB|RTL|ISA)(?:7|8|9|10)-\d+|Mini-project [^|]+?) \| (\w+) \|", baca("final/MATRIKS_TUGAS.md").split("## Bab 7 ")[1], re.M)]
+    m80 = (sum(x[1] == "DONE" for x in s), len(s)); k = [re.search(r"PASS NB CH\d\d: (\d+)/(\d+)", baca(f"CH{b:02}/notebook/NB_CH{b:02}.ipynb")).groups() for b in BAB]
+    assert all(x == y for x, y in k); nb = sum(int(x) for x, _ in k)
 
 def ringkas():
-    J = {0: "Sebelum membangun prosesor", 1: "Bit menjadi perangkat keras", 2: "Logika kombinasional", 3: "Logika sekuensial", 4: "Aritmetika dan ALU", 5: "Register file", 6: "Encoding dan decode"}
+    J = {0: "Sebelum membangun prosesor", 1: "Bit menjadi perangkat keras", 2: "Logika kombinasional", 3: "Logika sekuensial", 4: "Aritmetika dan ALU", 5: "Register file", 6: "Encoding dan decode", 7: "Program counter dan alur kontrol", 8: "Datapath satu siklus", 9: "Unit kontrol", 10: "Load, store, dan memori"}
     R = []
-    for b in range(7):
+    for b in BAB:
         L = [i for (x, i) in mani if x == b]
         R.append((b, J[b], f"{len(L)} dari {len(L)} lulus", ribu(sum(cek(b, i) for i in L)), f"{sum(nmut(i) for i in L)} dari {sum(nmut(i) for i in L)}"))
     n = len(mani); R.append(("", "**Jumlah**", f"**{n} dari {n} lulus**", f"**{ribu(sum(cek(*k) for k in mani))}**", f"**{len(mutan)} dari {len(mutan)}**"))
-    return tab(["Bab", "Materi", "Uji RTL", "Pemeriksaan", "Mutan tertangkap"], R) + f"\n\nSelain uji RTL, notebook menjalankan {nb} pemeriksaan otomatis dan semuanya lulus. Dari {m80[2]} latihan dan mini-project Bab 0 sampai 6 di buku, {m80[1]} punya bukti lulus."
+    return tab(["Bab", "Materi", "Uji RTL", "Pemeriksaan", "Mutan tertangkap"], R) + f"\n\nSelain uji RTL, notebook menjalankan {nb} pemeriksaan otomatis dan semuanya lulus. Dari {m80[1]} latihan dan mini-project Bab {BAB[0]} sampai {BAB[-1]} di buku, {m80[0]} punya bukti lulus."
 def hasil(b):
     b = int(b); return "{{TABEL Hasil uji RTL Bab %d}}\n" % b + tab(["Latihan", "Isi", "Pemeriksaan", "Mutan tertangkap", "Hasil"], [(i, esc(kecil(NAMA[i])), ribu(cek(b, i)), f"{nmut(i)} dari {nmut(i)}", "LULUS") for (x, i) in mani if x == b])
 def tmutan(b, *ids):
@@ -85,21 +96,38 @@ def coverage(b):
             d = list(csv.DictReader(open(f"evidence/chapter06/{i}_matriks.csv", encoding="utf-8"))); assert all(x["beda"] == "0" for x in d)
             r.append((f"{n}: kombinasi sah / ilegal", f"{sum(x['rtl_sah'] == '1' for x in d)} / {sum(x['rtl_ilegal'] == '1' for x in d)}"))
     return tab(["Titik coverage", "Hasil"], r)
+def jprog(a):
+    b = int(a); R = []
+    for x in csv.DictReader(open(f"evidence/chapter{b:02}/MP{b:02}-PROGRAM_jejak.csv", encoding="utf-8")):
+        tulis = x["tulis" if b == 9 else "tulis_rf"] == "1"; r = [x["pc"].upper(), "`" + x["instruksi"].replace("_", " ").replace(".-", ".\u2011") + "`", f"x{x['rd']} = {x['writeback'].upper()}" if tulis else "-"]
+        if b == 10: r.append(f"tulis {x['mem_addr'].upper()}, strobe {x['wstrb']}" if x["tulis_mem"] == "1" else f"baca {x['mem_addr'].upper()}" if x["baca"] == "1" else "-")
+        R.append(r + [x["next_pc"].upper() if x["commit"] == "1" else "berhenti"])
+    return tab(["PC", "Instruksi", "Register ditulis"] + (["Memori"] if b == 10 else []) + ["PC berikutnya"], R)
+def cov2(a):
+    if a == "8":
+        r = list(csv.reader(open("evidence/chapter08/RTL8-005_coverage.csv", encoding="utf-8")))[1:]; K = {}
+        for k, b, n in r: K.setdefault(k, []).append(int(n))
+        N = {"ALU-A": "Sumber ALU-A", "ALU-B": "Sumber ALU-B", "WB": "Sumber writeback", "alias": "Hubungan rd dengan rs1, rs2, x0", "we": "Izin tulis 0 dan 1", "ALU": "Kode operasi ALU ilegal", "PC + imm": "Tanda immediate pada PC + imm", "A x B": "ALU-A x ALU-B", "WB x we": "Writeback x izin tulis", "alias x WB": "Hubungan rd x writeback", "operasi x rute": "Operasi ALU x rute"}
+        return tab(["Kelompok", "Bin", "Terisi", "Paling sedikit"], [(N[k], len(v), sum(n > 0 for n in v), min(v)) for k, v in K.items()])
+    r = list(csv.DictReader(open("evidence/chapter10/RTL10-005_coverage.csv", encoding="utf-8"))); assert all(int(x["jumlah"]) for x in r); f = lambda p: [int(x["jumlah"]) for x in r if re.search(p, x["bin"])]
+    K = [("Load dan store di setiap offset yang sah", r"^[LS]\w+ offset"), ("Akses ditolak karena alamat", "ditolak"), ("Bit tanda data load 0 dan 1", "bit tanda"), ("Offset negatif, positif, dan alamat berputar", "offset (neg|pos)|2\\^32"), ("Load ke x0 dan rd = rs1", "^load "), ("funct3 memori yang ilegal", "funct3 ilegal"), ("Kelas non-memori", "^kelas"), ("Status", "^status")]
+    assert sum(len(f(p)) for _, p in K) == len(r), (sum(len(f(p)) for _, p in K), len(r)); return tab(["Yang dicakup", "Bin", "Terisi", "Paling sedikit"], [(n, len(f(p)), len(f(p)), min(f(p))) for n, p in K])
 def kode(a):
     p, x, y, j = a.split("|"); t = baca(p).split("\n"); s = next(k for k, l in enumerate(t) if x in l); e = next(k for k in range(s, len(t)) if y in t[k])
+    if HARI == 2: t = [re.sub(r" {3,}//", "  //", l) for l in t]
     return f"::: {{custom-style=\"KodeJudul\"}}\nKode: {j} (`{p}`)\n:::\n\n```\n" + "\n".join(t[s:e + 1]) + "\n```"
 
-F = dict(RINGKAS=lambda a: ringkas(), HASIL=hasil, MUTAN=lambda a: tmutan(*a.split()), CSV=lambda a: tcsv(*a.split()), ALUOPS=lambda a: aluops(), IMM=lambda a: imm(), JEJAK=lambda a: jejak(), COVERAGE=coverage, KODE=kode,
+F = dict(JPROG=jprog, COV2=cov2, RINGKAS=lambda a: ringkas(), HASIL=hasil, MUTAN=lambda a: tmutan(*a.split()), CSV=lambda a: tcsv(*a.split()), ALUOPS=lambda a: aluops(), IMM=lambda a: imm(), JEJAK=lambda a: jejak(), COVERAGE=coverage, KODE=kode,
          SEMUAMUTAN=lambda a: tab(["Latihan", "Mutan", "Kesalahan yang disisipkan"], [(i, m, esc(d)) for _, i, m, d, _ in mutan]))
-isi = baca("tools/laporan/isi.md")
-isi = re.sub(r"\{\{([A-Z]+)(?: ([^}]*(?:\}(?!\})[^}]*)*))?\}\}", lambda m: F[m[1]](m[2] or "") if m[1] in F else m[0], isi)
+isi = baca("tools/laporan/isi.md" if HARI == 1 else "tools/laporan/isi2.md")
+isi = re.sub(r"\{\{([A-Z][A-Z0-9]*)(?: ([^}]*(?:\}(?!\})[^}]*)*))?\}\}", lambda m: F[m[1]](m[2] or "") if m[1] in F else m[0], isi)
 G = {k: n for n, k in enumerate(re.findall(r"\{\{GAMBAR ([^|]+)\|", isi), 1)}; nt = 0
 def cap(m):
     global nt; nt += 1; return f"::: {{custom-style=\"JudulTabel\"}}\nTabel {nt}. {m[1]}\n:::\n"
 bab, n2 = None, 0
 def nomor(m):
     global bab, n2
-    if m[1] == "#": k = re.match(r"Bab (\d)", m[2]); bab, n2 = (k[1] if k else None), 0; return m[0]
+    if m[1] == "#": k = re.match(r"Bab (\d+)", m[2]); bab, n2 = (k[1] if k else None), 0; return m[0]
     n2 += 1; return f"## {bab}.{n2} {m[2]}" if bab else m[0]
 isi = re.sub(r"^(##?) (.+)$", nomor, isi, flags=re.M)
 isi = re.sub(r"\{\{TABEL (.+?)\}\}\n", cap, isi)
@@ -170,23 +198,23 @@ for t in body.findall(q("tbl")):
             s = X('<w:spacing w:before="200"/>')[0]; pp.find(q("pStyle")).addnext(s) if pp.find(q("keepNext")) is None else pp.find(q("keepNext")).addnext(s)
 P = lambda t, s, r="": f'<w:p><w:pPr><w:pStyle w:val="{s}"/></w:pPr><w:r><w:rPr>{r}</w:rPr><w:t xml:space="preserve">{t}</w:t></w:r></w:p>'
 fld = lambda c, i="": f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> {c} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>{i}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
-sampul = '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="2600"/></w:pPr></w:p>' + P("LAPORAN HARI 1", "Sampul", "<w:b/>" + sz(24)) + P("Processor Design Bab 0 sampai 6", "Sampul", "<w:b/>" + sz(16)) + P("Dari gerbang logika sampai kata mesin yang memilih operasi ALU", "Sampul", "<w:i/>" + sz(13)) \
-    + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("Disusun oleh", "Sampul") + P("Davina Raisa Azahra", "Sampul", "<w:b/>" + sz(14)) + P("Portofolio PR-03", "Sampul") + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("30 Desember 2026", "Sampul") \
+sampul = '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="2600"/></w:pPr></w:p>' + P(f"LAPORAN HARI {HARI}", "Sampul", "<w:b/>" + sz(24)) + P(f"Processor Design Bab {BAB[0]} sampai {BAB[-1]}", "Sampul", "<w:b/>" + sz(16)) + P("Dari gerbang logika sampai kata mesin yang memilih operasi ALU" if HARI == 1 else "Dari program counter sampai program yang membaca dan menulis memori", "Sampul", "<w:i/>" + sz(13)) \
+    + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("Disusun oleh", "Sampul") + P("Davina Raisa Azahra", "Sampul", "<w:b/>" + sz(14)) + P("Portofolio PR-03", "Sampul") + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P(f"{29 + HARI} Desember 2026", "Sampul") \
     + '<w:p><w:pPr><w:pStyle w:val="JudulIsi"/><w:pageBreakBefore/></w:pPr><w:r><w:t>Daftar Isi</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr>' + fld('TOC \\o "1-2" \\h \\z \\u', "Klik kanan, lalu Update Field.") + "</w:p>"
 for k, e in enumerate(X(sampul)): body.insert(k, e)
 o = body.find(q("sectPr")); body.remove(o) if o is not None else None
 R_ = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 body.append(X('<w:sectPr><w:headerReference w:type="default" r:id="rIdH1"/><w:footerReference w:type="default" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1304" w:left="1418" w:header="709" w:footer="624" w:gutter="0"/><w:titlePg/></w:sectPr>')[0])
 hf = lambda t, s: f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:{t} xmlns:w="{W}">{s}</w:{t}>'.encode()
-D["word/header1.xml"] = hf("hdr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/></w:pPr><w:r><w:t>Laporan Hari 1, PR-03</w:t></w:r></w:p>')
+D["word/header1.xml"] = hf("hdr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/></w:pPr><w:r><w:t>Laporan Hari %d, PR-03</w:t></w:r></w:p>' % HARI)
 D["word/footer1.xml"] = hf("ftr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/><w:jc w:val="center"/></w:pPr>' + fld("PAGE", "1") + "</w:p>")
 rel = D["word/_rels/document.xml.rels"].decode(); D["word/_rels/document.xml.rels"] = rel.replace("</Relationships>", f'<Relationship Id="rIdH1" Type="{R_}/header" Target="header1.xml"/><Relationship Id="rIdF1" Type="{R_}/footer" Target="footer1.xml"/></Relationships>').encode()
 ct = D["[Content_Types].xml"].decode(); m = "application/vnd.openxmlformats-officedocument.wordprocessingml."
 D["[Content_Types].xml"] = ct.replace("</Types>", f'<Override PartName="/word/header1.xml" ContentType="{m}header+xml"/><Override PartName="/word/footer1.xml" ContentType="{m}footer+xml"/></Types>').encode()
-D["docProps/core.xml"] = b'<?xml version="1.0" encoding="UTF-8"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Laporan Hari 1 PR-03</dc:title><dc:creator>Davina Raisa Azahra</dc:creator><dc:language>id-ID</dc:language></cp:coreProperties>'
+D["docProps/core.xml"] = b'<?xml version="1.0" encoding="UTF-8"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Laporan Hari %d PR-03</dc:title><dc:creator>Davina Raisa Azahra</dc:creator><dc:language>id-ID</dc:language></cp:coreProperties>' % HARI
 alt = {v: k for k, v in G.items()}; wp = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr"; judul = re.findall(r"Gambar \d+\. (.+)", isi)
 for k, e in enumerate(doc.iter(wp)): e.set("descr", judul[k])
 D["word/document.xml"] = etree.tostring(doc, xml_declaration=True, encoding="UTF-8", standalone=True); D["word/styles.xml"] = etree.tostring(sty, xml_declaration=True, encoding="UTF-8", standalone=True)
-with zipfile.ZipFile("final/LAPORAN_HARI1.docx", "w", zipfile.ZIP_DEFLATED) as o:
+with zipfile.ZipFile(f"final/LAPORAN_HARI{HARI}.docx", "w", zipfile.ZIP_DEFLATED) as o:
     for n in sorted(D, key=lambda n: n != "[Content_Types].xml"): o.writestr(n, D[n])
-print("final/LAPORAN_HARI1.docx", len(G), "gambar", nt, "tabel", len(mutan), "mutan", nb, "notebook")
+print(f"final/LAPORAN_HARI{HARI}.docx", len(G), "gambar", nt, "tabel", len(mutan), "mutan", nb, "notebook")

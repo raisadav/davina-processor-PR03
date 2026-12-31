@@ -1,0 +1,18 @@
+$ riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 build/ISA2/p8.s -o build/ISA2/p8.o && riscv64-unknown-elf-ld -n -m elf32lriscv -Ttext=0x80000000 --section-start=.tohost=0x80001000 -e _start build/ISA2/p8.o -o build/ISA2/p8.elf
+
+$ spike --help 2>&1 | head -1
+Spike RISC-V ISA Simulator 1.1.1-dev
+$ timeout 1 spike --isa=rv32i --priv=m -m0x2000:0x1000,0x80000000:0x10000 -l --log-commits --log=build/ISA2/p8.spike build/ISA2/p8.elf
+
+  80000000 00700293 x5  00000007 mem=-  addi x5, x0, 7
+  80000004 00b00613 x12 0000000b mem=-  addi x12, x0, 11
+  80000008 00c283b3 x7  00000012 mem=-  add x7, x5, x12
+  8000000c 00c28393 x7  00000013 mem=-  addi x7, x5, 12
+  80000010 12345537 x10 12345000 mem=-  lui x10, 0x12345
+  80000014 12345517 x10 92345014 mem=-  auipc x10, 0x12345
+  80000018 008000ef x1  8000001c mem=-  jal x1, .+8
+  80000020 00c28463 x0  00000000 mem=-  beq x5, x12, .+8
+  80000024 00700613 x12 00000007 mem=-  addi x12, x0, 7
+  80000028 00c28463 x0  00000000 mem=-  beq x5, x12, .+8
+  80000030 00c282b3 x5  0000000e mem=-  add x5, x5, x12
+PASS ISA8 Spike (rute datapath): 11 instruksi dibandingkan (PC, kata, rd, nilai, alamat memori), 0 beda []

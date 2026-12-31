@@ -1,0 +1,120 @@
+LATIHAN  : RTL7-002 - Pembanding cabang, enam relasi
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 7002
+SHA256   : d705049d3eb14f454ba69a23eee0e50c58bfbb974074d4ac473ce7f8106241a0  CH07/rtl/edurv32_branch_compare.sv
+SHA256   : 09715ec207b6d955fe8510271681c29e005a01f57451fd708f8f909eaf1ea23f  CH07/tb/tb_branch_compare.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL7-002: 2112 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> BLT dan BGE memakai banding unsigned | FAIL t=365 BLT-batas f3=100 rs1=00000000 rs2=80000000 dapat taken=1 illegal=0 harap 0 0
+  [OK   ] gelombang -> evidence/chapter07/RTL7-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> funct3 010 diterima diam-diam | FAIL t=25 ilegal-batas f3=010 rs1=00000000 rs2=00000000 dapat taken=0 illegal=0 harap 0 1
+  [OK   ] mutan M3 FAIL -> BGEU menjadi lebih besar saja (sama tidak dihitung) | FAIL t=75 BGEU-batas f3=111 rs1=00000000 rs2=00000000 dapat taken=0 illegal=0 harap 1 0
+  [OK   ] mutan M4 FAIL -> BNE sama dengan BEQ | FAIL t=15 BNE-batas f3=001 rs1=00000000 rs2=00000000 dapat taken=1 illegal=0 harap 0 0
+  [OK   ] PASS setelah repair -> PASS RTL7-002: 2112 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH07/model/control_flow_model.py banding evidence/chapter07/RTL7-002_vektor.txt 7002 200
+2112 vektor -> evidence/chapter07/RTL7-002_vektor.txt (seed 7002)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_branch_compare -o build/CH07/RTL7-002/bersih.vvp CH07/rtl/edurv32_branch_compare.sv CH07/tb/tb_branch_compare.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-002/bersih.vvp +seed=7002 +vec=evidence/chapter07/RTL7-002_vektor.txt +csv=evidence/chapter07/RTL7-002_hasil.csv
+PASS RTL7-002: 2112 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 21120 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_branch_compare CH07/rtl/edurv32_branch_compare.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH07/rtl/edurv32_branch_compare.sv; hierarchy -check -top edurv32_branch_compare; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_branch_compare; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH07/RTL7-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_branch_compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      191 wires
+      255 wire bits
+        5 public wires
+       69 public wire bits
+        5 ports
+       69 port bits
+      188 cells
+       10   $_ANDNOT_
+       62   $_AND_
+        1   $_MUX_
+       44   $_NAND_
+        4   $_NOR_
+        1   $_NOT_
+       55   $_ORNOT_
+        3   $_OR_
+        8   $_XNOR_
+
+== MUTAN M1: BLT dan BGE memakai banding unsigned ==
+berkas  : edurv32_branch_compare.sv
+semula  : ($signed(rs1_i) < $signed(rs2_i))
+menjadi : (rs1_i < rs2_i)
+$ iverilog -g2012 -Wall -Itools -s tb_branch_compare -o build/CH07/RTL7-002/M1.vvp build/CH07/RTL7-002/M1/edurv32_branch_compare.sv CH07/tb/tb_branch_compare.sv
+build/CH07/RTL7-002/M1/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-002/M1.vvp +seed=7002 +vec=evidence/chapter07/RTL7-002_vektor.txt +csv=evidence/chapter07/RTL7-002_hasil.csv +vcd=build/CH07/RTL7-002/M1.vcd
+FAIL t=365 BLT-batas f3=100 rs1=00000000 rs2=80000000 dapat taken=1 illegal=0 harap 0 0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 365  Scope: tb_branch_compare.gagal
+[kode keluar 1]
+gelombang: evidence/chapter07/RTL7-002_M1_gelombang.svg
+
+== MUTAN M2: funct3 010 diterima diam-diam ==
+berkas  : edurv32_branch_compare.sv
+semula  : default: illegal_o = 1'b1;
+menjadi : default: illegal_o = 1'b0;
+$ iverilog -g2012 -Wall -Itools -s tb_branch_compare -o build/CH07/RTL7-002/M2.vvp build/CH07/RTL7-002/M2/edurv32_branch_compare.sv CH07/tb/tb_branch_compare.sv
+build/CH07/RTL7-002/M2/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-002/M2.vvp +seed=7002 +vec=evidence/chapter07/RTL7-002_vektor.txt +csv=evidence/chapter07/RTL7-002_hasil.csv
+FAIL t=25 ilegal-batas f3=010 rs1=00000000 rs2=00000000 dapat taken=0 illegal=0 harap 0 1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 25  Scope: tb_branch_compare.gagal
+[kode keluar 1]
+
+== MUTAN M3: BGEU menjadi lebih besar saja (sama tidak dihitung) ==
+berkas  : edurv32_branch_compare.sv
+semula  : taken_o = !kurang_unsigned;
+menjadi : taken_o = !kurang_unsigned && !sama;
+$ iverilog -g2012 -Wall -Itools -s tb_branch_compare -o build/CH07/RTL7-002/M3.vvp build/CH07/RTL7-002/M3/edurv32_branch_compare.sv CH07/tb/tb_branch_compare.sv
+build/CH07/RTL7-002/M3/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-002/M3.vvp +seed=7002 +vec=evidence/chapter07/RTL7-002_vektor.txt +csv=evidence/chapter07/RTL7-002_hasil.csv
+FAIL t=75 BGEU-batas f3=111 rs1=00000000 rs2=00000000 dapat taken=0 illegal=0 harap 1 0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 75  Scope: tb_branch_compare.gagal
+[kode keluar 1]
+
+== MUTAN M4: BNE sama dengan BEQ ==
+berkas  : edurv32_branch_compare.sv
+semula  : taken_o = !sama;
+menjadi : taken_o = sama;
+$ iverilog -g2012 -Wall -Itools -s tb_branch_compare -o build/CH07/RTL7-002/M4.vvp build/CH07/RTL7-002/M4/edurv32_branch_compare.sv CH07/tb/tb_branch_compare.sv
+build/CH07/RTL7-002/M4/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-002/M4.vvp +seed=7002 +vec=evidence/chapter07/RTL7-002_vektor.txt +csv=evidence/chapter07/RTL7-002_hasil.csv
+FAIL t=15 BNE-batas f3=001 rs1=00000000 rs2=00000000 dapat taken=1 illegal=0 harap 0 0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 15  Scope: tb_branch_compare.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_branch_compare -o build/CH07/RTL7-002/repair.vvp CH07/rtl/edurv32_branch_compare.sv CH07/tb/tb_branch_compare.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-002/repair.vvp +seed=7002 +vec=evidence/chapter07/RTL7-002_vektor.txt +csv=evidence/chapter07/RTL7-002_hasil.csv
+PASS RTL7-002: 2112 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 21120 (1s)
+[kode keluar 0]

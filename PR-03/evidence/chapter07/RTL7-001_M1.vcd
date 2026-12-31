@@ -1,0 +1,66 @@
+$date
+	Thu Dec 31 08:03:58 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_pc $end
+$var wire 32 ! pc_o [31:0] $end
+$var reg 1 " clk_i $end
+$var reg 32 # lama [31:0] $end
+$var reg 32 $ next_pc_i [31:0] $end
+$var reg 32 % rng [31:0] $end
+$var reg 1 & rst_ni $end
+$var reg 32 ' v [31:0] $end
+$var integer 32 ( fd [31:0] $end
+$var reg 32 ) n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 " clk_i $end
+$var wire 32 * next_pc_i [31:0] $end
+$var wire 1 & rst_ni $end
+$var parameter 32 + PC_RESET $end
+$var reg 32 , pc_o [31:0] $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$scope task periksa $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b0 +
+$end
+#0
+$dumpvars
+bx ,
+b10010001101000101011001111000 *
+b0 )
+b10000000000000000000000000000011 (
+bx '
+1&
+b1101101011001 %
+b10010001101000101011001111000 $
+bx #
+0"
+bx !
+$end
+#5
+b10010001101000101011001111000 !
+b10010001101000101011001111000 ,
+1"
+#10
+0"
+#12
+0&
+#13
+b1 )

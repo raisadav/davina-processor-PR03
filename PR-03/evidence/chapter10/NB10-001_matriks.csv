@@ -1,0 +1,11 @@
+tanggung jawab,komponen,antarmuka,HDS-MEM,fungsi model,bukti
+decode kelas memori,edurv32_mem_decode,"opcode, funct3 -> size, unsigned, status",004 005 006,decode_memori,RTL10-001
+alamat efektif rs1 + offset bertanda,"edurv32_mem_slice (ALU beku, B = immediate)","rs1, imm -> EA",001 002,alamat_efektif,"RTL10-005 M1, NB10-002"
+alignment dan permintaan,edurv32_mem_path,"EA, size, kelas -> addr, read, write, misaligned",007 017 018 019 020 021 022,rata,"RTL10-004, RTL10-005 M8 M9"
+ambil dan perluas data load,edurv32_load_unit,"rdata, offset, size, unsigned -> load_data",003 008 009 010 011 012 013,muat_byte,RTL10-002
+letak data store dan strobe,edurv32_store_unit,"rs2, offset, size -> wdata, wstrb",003 008 014 015 016,simpan_byte,RTL10-003
+komposisi status dan commit,edurv32_mem_compose,"status Bab 9 + memori -> supported, deferred, illegal, commit",021 023 026 027,IntiMemori.langkah,"RTL10-005 M11, sva_mem a_status"
+mux commit tahap kedua,edurv32_mem_slice,"load_commit, load_data, writeback Bab 8 -> data rd",024 025,IntiMemori.langkah,RTL10-005 M10
+memori pengajaran tanpa wait state,"tb_mem_slice (testbench, bukan RTL)",addr -> rdata pada siklus yang sama,029,IntiMemori.m,citra memori akhir RTL10-005
+nilai pasti untuk semua masukan,semua blok Bab 10,tidak ada x pada keluaran,028,-,"RTL10-001 habis, Yosys tanpa latch"
+batas lingkup,dokumen,"FENCE, cache, bus, trap, timing tidak diklaim",030,-,"JAWABAN.md, OPEN_NOT_RUN.md"

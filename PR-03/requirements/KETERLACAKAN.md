@@ -26,3 +26,27 @@
 | HDS-DEC-013 | edurv32_alu_decode | tabel | RTL6-003 | LOAD ditandai ilegal |
 | HDS-DEC-014 | edurv32_alu_decode | tabel | RTL6-004 | SLLI cacat diterima |
 | HDS-DEC-015 | alu, regfile | tidak berlaku | hash berkas di log RTL6-005 | tidak ada |
+
+## Hari 2
+
+| Requirement | RTL | Oracle | Bukti | Defect |
+|---|---|---|---|---|
+| HDS-PC-001, 002, 002A | edurv32_pc | nilai literal | RTL7-001 dan SVA | reset sinkron, alamat reset 4 |
+| HDS-PC-003 | edurv32_control_flow | control_flow_model.py | RTL7-003 | PC+8 |
+| HDS-CF-001 sampai 003 | edurv32_branch_compare | control_flow_model.py | RTL7-002 | BLT unsigned, BNE = BEQ |
+| HDS-CF-004 sampai 008 | edurv32_control_flow | control_flow_model.py, Spike | RTL7-003, 005 | dasar PC+4, bit 0, link, keputusan terbalik |
+| HDS-CF-009, 010 | edurv32_control_flow, slice | control_flow_model.py | RTL7-003 M8, RTL7-004 M3 | misaligned disembunyikan atau di-commit |
+| HDS-CF-011, 012 | edurv32_control_flow | control_flow_model.py | RTL7-002 M2, RTL7-003 M7 | diterima diam-diam |
+| HDS-CF-013, HDS-DP-017 | Bab 4 sampai 7 | tidak berlaku | hash RTL di [RINGKASAN](../evidence/RINGKASAN.md) | tidak ada |
+| HDS-DP-001 sampai 003 | edurv32_alu_a_select | datapath_model.py | RTL8-001 | sumber tertukar, kode ilegal diteruskan |
+| HDS-DP-004, 005 | edurv32_alu_b_select | datapath_model.py | RTL8-002, 004 | selector diabaikan |
+| HDS-DP-006 sampai 009, 013 | edurv32_wb_select | datapath_model.py | RTL8-003 | link dari ALU, link = PC |
+| HDS-DP-010 sampai 012 | single_cycle_datapath | datapath_model.py | RTL8-005 dan SVA | M8, M9, M10 |
+| HDS-DP-014 | semua selector | tidak berlaku | Yosys tanpa latch | tidak ada |
+| HDS-DP-015, 016 | tidak ada port memori | tidak berlaku | inspeksi | tidak ada |
+| HDS-CTL-001 sampai 010 | edurv32_control_unit | kontrol_model.py | RTL9-001 habis, RTL9-005 | M1 sampai M5, M9 |
+| HDS-CTL-011 sampai 013 | edurv32_control_unit | kontrol_model.py | RTL9-001, 004, 005 | M7 |
+| HDS-CTL-014 sampai 016 | edurv32_control_unit | kontrol_model.py | RTL9-001, 004 | M6, M8 |
+| HDS-CTL-017, 018 | control_unit, exec_slice | kontrol_model.py | RTL9-002, sva_exec | tulis saat deferred, status ganda |
+| HDS-CTL-019, 020 | edurv32_control_unit | tidak berlaku | Yosys, inspeksi | tidak ada |
+| HDS-MEM-001 sampai 030 | Bab 10 | memori_model.py | [NB10-001_matriks.csv](../evidence/chapter10/NB10-001_matriks.csv) per requirement | sebelas mutan Tabel 10.12 |

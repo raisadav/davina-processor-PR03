@@ -1,0 +1,28 @@
+LATIHAN  : RTL7-001 - Register PC: reset asinkron dan tepi naik
+TANGGAL  : 2026-12-31 07:04 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 7001
+SHA256   : 5b602826072124f6fbe45d773b54573b9fdbc3bae072da68fb7ca6bee1c84365  CH07/rtl/edurv32_pc.sv
+SHA256   : 88dd5c7582eb55dc90579d6099158798fa6fe549e6245ad39a5363a9a743d26f  CH07/tb/tb_pc.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M2 -> [45] %Error: sva_pc.sv:9: Assertion failed in tb_pc.a.a_terima: SVA a_terima: PC bukan next PC tepi sebelumnya
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_pc --prefix Vsim --Mdir /tmp/verilator/RTL7-001_bersih -o sim CH07/rtl/edurv32_pc.sv CH07/assertions/sva_pc.sv CH07/tb/tb_pc.sv
+$ /tmp/verilator/RTL7-001_bersih/sim +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt 
+PASS RTL7-001: 850 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M2 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_pc --prefix Vsim --Mdir /tmp/verilator/RTL7-001_M2 -o sim build/CH07/RTL7-001_sva/M2/edurv32_pc.sv CH07/assertions/sva_pc.sv CH07/tb/tb_pc.sv
+$ /tmp/verilator/RTL7-001_M2/sim +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt +hanya_sva
+[45] %Error: sva_pc.sv:9: Assertion failed in tb_pc.a.a_terima: SVA a_terima: PC bukan next PC tepi sebelumnya
+%Error: CH07/assertions/sva_pc.sv:9: Verilog $stop
+Aborting...
+[kode keluar 1]

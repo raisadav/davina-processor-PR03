@@ -1,0 +1,184 @@
+$date
+	Thu Dec 31 08:04:01 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_control_flow $end
+$var wire 1 ! target_misaligned_o $end
+$var wire 1 " redirect_o $end
+$var wire 32 # next_pc_o [31:0] $end
+$var wire 32 $ link_o [31:0] $end
+$var wire 1 % illegal_o $end
+$var wire 1 & branch_taken_o $end
+$var reg 1 ' cek $end
+$var reg 3 ( funct3_i [2:0] $end
+$var reg 4 ) h [3:0] $end
+$var reg 32 * h_link [31:0] $end
+$var reg 32 + h_next [31:0] $end
+$var reg 32 , imm_i [31:0] $end
+$var reg 1 - is_branch_i $end
+$var reg 1 . is_jal_i $end
+$var reg 1 / is_jalr_i $end
+$var reg 3 0 k3 [2:0] $end
+$var reg 32 1 pc_i [31:0] $end
+$var reg 32 2 rng [31:0] $end
+$var reg 32 3 rs1_i [31:0] $end
+$var reg 32 4 rs2_i [31:0] $end
+$var integer 32 5 fc [31:0] $end
+$var integer 32 6 fd [31:0] $end
+$var reg 32 7 n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 & branch_taken_o $end
+$var wire 3 8 funct3_i [2:0] $end
+$var wire 1 % illegal_o $end
+$var wire 32 9 imm_i [31:0] $end
+$var wire 1 - is_branch_i $end
+$var wire 1 . is_jal_i $end
+$var wire 1 / is_jalr_i $end
+$var wire 1 : kelas_ganda $end
+$var wire 32 ; link_o [31:0] $end
+$var wire 32 < pc_i [31:0] $end
+$var wire 1 " redirect_o $end
+$var wire 32 = rs1_i [31:0] $end
+$var wire 32 > rs2_i [31:0] $end
+$var wire 32 ? target_jalr [31:0] $end
+$var wire 1 ! target_misaligned_o $end
+$var wire 1 @ terpenuhi $end
+$var wire 32 A target_pc [31:0] $end
+$var wire 32 B target [31:0] $end
+$var wire 32 C pc_berurutan [31:0] $end
+$var wire 32 D next_pc_o [31:0] $end
+$var wire 1 E f3_ilegal $end
+$scope module u_banding $end
+$var wire 3 F funct3_i [2:0] $end
+$var wire 32 G rs1_i [31:0] $end
+$var wire 32 H rs2_i [31:0] $end
+$var wire 1 I sama $end
+$var wire 1 J kurang_unsigned $end
+$var wire 1 K kurang_signed $end
+$var reg 1 E illegal_o $end
+$var reg 1 @ taken_o $end
+$upscope $end
+$upscope $end
+$scope module inv $end
+$var wire 1 ' cek_i $end
+$var wire 1 % illegal_o $end
+$var wire 1 - is_branch_i $end
+$var wire 1 . is_jal_i $end
+$var wire 1 / is_jalr_i $end
+$var wire 32 L link_o [31:0] $end
+$var wire 32 M next_pc_o [31:0] $end
+$var wire 32 N pc_i [31:0] $end
+$var wire 1 " redirect_o $end
+$var wire 1 ! target_misaligned_o $end
+$scope begin i_ilegal $end
+$upscope $end
+$scope begin i_jalr $end
+$upscope $end
+$scope begin i_kelas $end
+$upscope $end
+$scope begin i_link $end
+$upscope $end
+$scope begin i_mis $end
+$upscope $end
+$scope begin i_urut $end
+$upscope $end
+$scope task langgar $end
+$upscope $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b100000000 N
+b100000100 M
+b100000100 L
+0K
+0J
+1I
+b0 H
+b0 G
+b0 F
+0E
+b100000100 D
+b100000100 C
+b100000100 B
+b100000100 A
+1@
+b0 ?
+b0 >
+b0 =
+b100000000 <
+b100000100 ;
+0:
+b0 9
+b0 8
+b0 7
+b10000000000000000000000000000011 6
+b10000000000000000000000000000100 5
+b0 4
+b0 3
+b1101101011011 2
+b100000000 1
+b0 0
+0/
+0.
+0-
+b0 ,
+b100000100 +
+b100000100 *
+b0 )
+b0 (
+0'
+0&
+0%
+b100000100 $
+b100000100 #
+0"
+0!
+$end
+#4
+1'
+b1 7
+#6
+0'
+#10
+b11111100 #
+b11111100 D
+b11111100 M
+1"
+1&
+b11111100 B
+b11111111111111111111111111111110 ?
+1@
+1-
+b1100 )
+b11111000 +
+b100 0
+b11111100 A
+b11111111111111111111111111111000 ,
+b11111111111111111111111111111000 9
+b111 4
+b111 >
+b111 H
+1I
+b111 3
+b111 =
+b111 G
+#14
+b10 7

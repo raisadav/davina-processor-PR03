@@ -1,0 +1,277 @@
+$date
+	Thu Dec 31 08:04:08 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_mem_decode $end
+$var wire 1 ! supported_o $end
+$var wire 2 " size_o [1:0] $end
+$var wire 1 # load_unsigned_o $end
+$var wire 1 $ is_store_o $end
+$var wire 1 % is_load_o $end
+$var wire 1 & illegal_o $end
+$var reg 3 ' funct3_i [2:0] $end
+$var reg 2 ( h_kelas [1:0] $end
+$var reg 2 ) h_size [1:0] $end
+$var reg 3 * h_status [2:0] $end
+$var reg 7 + opcode_i [6:0] $end
+$var reg 32 , rng [31:0] $end
+$var integer 32 - fd [31:0] $end
+$var reg 32 . n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 3 / funct3_i [2:0] $end
+$var wire 1 & illegal_o $end
+$var wire 1 # load_unsigned_o $end
+$var wire 7 0 opcode_i [6:0] $end
+$var wire 2 1 size_o [1:0] $end
+$var wire 1 2 lebar_sah $end
+$var wire 1 $ is_store_o $end
+$var wire 1 % is_load_o $end
+$var parameter 7 3 OPC_LOAD $end
+$var parameter 7 4 OPC_STORE $end
+$var reg 1 ! supported_o $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b100011 4
+b11 3
+$end
+#0
+$dumpvars
+12
+b0 1
+b0 0
+b0 /
+b0 .
+b10000000000000000000000000000011 -
+b1 ,
+b0 +
+b0 *
+b0 )
+b0 (
+b0 '
+0&
+0%
+0$
+0#
+b0 "
+0!
+$end
+#5
+b1 .
+#10
+b1 '
+b1 /
+#15
+b10 .
+#20
+b10 '
+b10 /
+#25
+b11 .
+#30
+02
+b11 '
+b11 /
+#35
+b100 .
+#40
+12
+b100 '
+b100 /
+#45
+b101 .
+#50
+b101 '
+b101 /
+#55
+b110 .
+#60
+b110 '
+b110 /
+#65
+b111 .
+#70
+02
+b111 '
+b111 /
+#75
+b1000 .
+#80
+12
+b0 '
+b0 /
+b1 +
+b1 0
+#85
+b1001 .
+#90
+b1 '
+b1 /
+#95
+b1010 .
+#100
+b10 '
+b10 /
+#105
+b1011 .
+#110
+02
+b11 '
+b11 /
+#115
+b1100 .
+#120
+12
+b100 '
+b100 /
+#125
+b1101 .
+#130
+b101 '
+b101 /
+#135
+b1110 .
+#140
+b110 '
+b110 /
+#145
+b1111 .
+#150
+02
+b111 '
+b111 /
+#155
+b10000 .
+#160
+12
+b0 '
+b0 /
+b10 +
+b10 0
+#165
+b10001 .
+#170
+b1 '
+b1 /
+#175
+b10010 .
+#180
+b10 '
+b10 /
+#185
+b10011 .
+#190
+02
+b11 '
+b11 /
+#195
+b10100 .
+#200
+12
+b100 '
+b100 /
+#205
+b10101 .
+#210
+b101 '
+b101 /
+#215
+b10110 .
+#220
+b110 '
+b110 /
+#225
+b10111 .
+#230
+02
+b111 '
+b111 /
+#235
+b11000 .
+#240
+1!
+0&
+12
+b10 *
+b10 (
+b0 '
+b0 /
+1%
+b11 +
+b11 0
+#245
+b11001 .
+#250
+b1 "
+b1 1
+1!
+b1 )
+b1 '
+b1 /
+#255
+b11010 .
+#260
+b10 "
+b10 1
+1!
+b10 )
+b10 '
+b10 /
+#265
+b11011 .
+#270
+1&
+b0 "
+b0 1
+0!
+02
+b1 *
+b0 )
+b11 '
+b11 /
+#275
+b11100 .
+#280
+1#
+0&
+1!
+12
+b110 *
+b100 '
+b100 /
+#285
+b11101 .
+#290
+b1 "
+b1 1
+1!
+b1 )
+b101 '
+b101 /
+#295
+b11110 .
+#300
+b10 "
+b10 1
+1!
+b1 *
+b0 )
+b110 '
+b110 /
+#305
+b11111 .

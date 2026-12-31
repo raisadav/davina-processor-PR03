@@ -1,0 +1,137 @@
+LATIHAN  : RTL10-002 - Unit load: ambil dan perluas
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : b525ded47930af4857332d41753f44864ab5e82c4763a8b96ef5f97f692e17c3  CH10/rtl/edurv32_load_unit.sv
+SHA256   : 64a70538507206a8ce4379e6cb600175c9ebfc816f90c4158eeeebc4a63dc11a  CH10/tb/tb_load_unit.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL10-002: 4224 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> LB mengisi nol | FAIL t=5 LB word=a1b2c3d4 offset=0 size=0 unsigned=0 dapat=000000d4 harap=ffffffd4
+  [OK   ] gelombang -> evidence/chapter10/RTL10-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> LBU menyalin tanda | FAIL t=45 LBU word=a1b2c3d4 offset=0 size=0 unsigned=1 dapat=ffffffd4 harap=000000d4
+  [OK   ] mutan M3 FAIL -> LH/LHU memakai bit offset yang salah | FAIL t=105 LH word=a1b2c3d4 offset=2 size=1 unsigned=0 dapat=ffffc3d4 harap=ffffa1b2
+  [OK   ] mutan M4 FAIL -> urutan byte big-endian | FAIL t=5 LB word=a1b2c3d4 offset=0 size=0 unsigned=0 dapat=ffffffa1 harap=ffffffd4
+  [OK   ] mutan M5 FAIL -> LHU menyalin tanda | FAIL t=125 LHU word=a1b2c3d4 offset=0 size=1 unsigned=1 dapat=ffffc3d4 harap=0000c3d4
+  [OK   ] PASS setelah repair -> PASS RTL10-002: 4224 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH10/model/memori_model.py muat build/CH10_muat.txt 10002 120
+4224 vektor -> build/CH10_muat.txt (seed 10002)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/bersih.vvp CH10/rtl/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/bersih.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv
+PASS RTL10-002: 4224 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 42240 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_load_unit CH10/rtl/edurv32_load_unit.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH10/rtl/edurv32_load_unit.sv; hierarchy -check -top edurv32_load_unit; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_load_unit; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH10/RTL10-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_load_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      124 wires
+      188 wire bits
+        5 public wires
+       69 public wire bits
+        5 ports
+       69 port bits
+      151 cells
+        3   $_ANDNOT_
+        9   $_AND_
+       32   $_MUX_
+       88   $_NAND_
+       16   $_ORNOT_
+        3   $_OR_
+
+== MUTAN M1: LB mengisi nol ==
+berkas  : edurv32_load_unit.sv
+semula  : tanda_b = geser[7]  && !unsigned_i
+menjadi : tanda_b = 1'b0
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/M1.vvp build/CH10/RTL10-002/M1/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+build/CH10/RTL10-002/M1/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+build/CH10/RTL10-002/M1/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/M1.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv +vcd=build/CH10/RTL10-002/M1.vcd
+FAIL t=5 LB word=a1b2c3d4 offset=0 size=0 unsigned=0 dapat=000000d4 harap=ffffffd4
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5  Scope: tb_load_unit.gagal
+[kode keluar 1]
+gelombang: evidence/chapter10/RTL10-002_M1_gelombang.svg
+
+== MUTAN M2: LBU menyalin tanda ==
+berkas  : edurv32_load_unit.sv
+semula  : tanda_b = geser[7]  && !unsigned_i
+menjadi : tanda_b = geser[7]
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/M2.vvp build/CH10/RTL10-002/M2/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+build/CH10/RTL10-002/M2/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+build/CH10/RTL10-002/M2/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/M2.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv
+FAIL t=45 LBU word=a1b2c3d4 offset=0 size=0 unsigned=1 dapat=ffffffd4 harap=000000d4
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 45  Scope: tb_load_unit.gagal
+[kode keluar 1]
+
+== MUTAN M3: LH/LHU memakai bit offset yang salah ==
+berkas  : edurv32_load_unit.sv
+semula  : {byte_offset_i, 3'b000}
+menjadi : {size_i == 2'd1 ? {1'b0, byte_offset_i[0]} : byte_offset_i, 3'b000}
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/M3.vvp build/CH10/RTL10-002/M3/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+build/CH10/RTL10-002/M3/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+build/CH10/RTL10-002/M3/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/M3.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv
+FAIL t=105 LH word=a1b2c3d4 offset=2 size=1 unsigned=0 dapat=ffffc3d4 harap=ffffa1b2
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 105  Scope: tb_load_unit.gagal
+[kode keluar 1]
+
+== MUTAN M4: urutan byte big-endian ==
+berkas  : edurv32_load_unit.sv
+semula  : {byte_offset_i, 3'b000}
+menjadi : {~byte_offset_i, 3'b000}
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/M4.vvp build/CH10/RTL10-002/M4/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+build/CH10/RTL10-002/M4/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+build/CH10/RTL10-002/M4/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/M4.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv
+FAIL t=5 LB word=a1b2c3d4 offset=0 size=0 unsigned=0 dapat=ffffffa1 harap=ffffffd4
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5  Scope: tb_load_unit.gagal
+[kode keluar 1]
+
+== MUTAN M5: LHU menyalin tanda ==
+berkas  : edurv32_load_unit.sv
+semula  : tanda_h = geser[15] && !unsigned_i
+menjadi : tanda_h = geser[15]
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/M5.vvp build/CH10/RTL10-002/M5/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+build/CH10/RTL10-002/M5/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+build/CH10/RTL10-002/M5/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/M5.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv
+FAIL t=125 LHU word=a1b2c3d4 offset=0 size=1 unsigned=1 dapat=ffffc3d4 harap=0000c3d4
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 125  Scope: tb_load_unit.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_load_unit -o build/CH10/RTL10-002/repair.vvp CH10/rtl/edurv32_load_unit.sv CH10/tb/tb_load_unit.sv
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-002/repair.vvp  +vec=build/CH10_muat.txt +csv=evidence/chapter10/RTL10-002_tabel.csv
+PASS RTL10-002: 4224 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 42240 (1s)
+[kode keluar 0]

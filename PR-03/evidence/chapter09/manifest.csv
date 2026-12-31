@@ -1,0 +1,69 @@
+latihan,pemeriksaan,hasil,rincian
+RTL9-001,vektor,OK,
+RTL9-001,PASS awal,OK,"PASS RTL9-001: 16384 pemeriksaan, 0 kegagalan"
+RTL9-001,lint,OK,
+RTL9-001,sintesis,OK,
+RTL9-001,mutan M1 FAIL,OK,OP-IMM memakai rs2 | FAIL t=24325 OP-IMM opcode=0010011 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000001000000001
+RTL9-001,mutan M2 FAIL,OK,LUI menulis hasil ALU | FAIL t=70405 LUI opcode=0110111 f3=000 dec=0/00 dapat imm=3 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap 0110000000101000100
+RTL9-001,mutan M3 FAIL,OK,AUIPC memakai rs1 | FAIL t=29445 AUIPC opcode=0010111 f3=000 dec=0/00 dapat imm=3 op=0 A=0 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap 0110000011001000100
+RTL9-001,mutan M4 FAIL,OK,JAL tidak menulis PC+4 | FAIL t=142085 JAL opcode=1101111 f3=000 dec=0/00 dapat imm=4 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=010 sup/def/ill=100 harap 1000000000011010100
+RTL9-001,mutan M5 FAIL,OK,BRANCH menulis rd | FAIL t=126725 BRANCH opcode=1100011 f3=000 dec=0/00 dapat imm=2 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=100 sup/def/ill=100 harap 0100000000000100100
+RTL9-001,gelombang,OK,evidence/chapter09/RTL9-001_M5_gelombang.svg
+RTL9-001,mutan M6 FAIL,OK,JALR menerima funct3 apa pun | FAIL t=132005 JALR opcode=1100111 f3=001 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=100 harap 0000000000000000001
+RTL9-001,mutan M7 FAIL,OK,LOAD dianggap ilegal | FAIL t=3845 LOAD opcode=0000011 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000000000000010
+RTL9-001,mutan M8 FAIL,OK,opcode tak dikenal dianggap deferred | FAIL t=5 tidak-dikenal opcode=0000000 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010 harap 0000000000000000001
+RTL9-001,mutan M9 FAIL,OK,kode ALU ADD dinomori ulang | FAIL t=5 tidak-dikenal opcode=0000000 f3=000 dec=0/00 dapat imm=0 op=1 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000000000000001
+RTL9-001,PASS setelah repair,OK,"PASS RTL9-001: 16384 pemeriksaan, 0 kegagalan"
+RTL9-002,PASS awal,OK,"PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan"
+RTL9-002,lint,OK,
+RTL9-002,sintesis,OK,
+RTL9-002,mutan M1 FAIL,OK,BRANCH menulis rd | FAIL t=199 invariant p_branch: opcode=1100011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=100
+RTL9-002,gelombang,OK,evidence/chapter09/RTL9-002_M1_gelombang.svg
+RTL9-002,mutan M2 FAIL,OK,LOAD dianggap ilegal | FAIL t=7 invariant p_tunda: opcode=0000011 f3=000 sup/def/ill=001 we=0 wb=0 kelas=000
+RTL9-002,mutan M3 FAIL,OK,JAL tidak menulis PC+4 | FAIL t=223 invariant p_link: opcode=1101111 f3=000 sup/def/ill=100 we=1 wb=0 kelas=010
+RTL9-002,mutan M4 FAIL,OK,OP-IMM memakai rs2 | FAIL t=4135 invariant p_opimm: opcode=0010011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=000
+RTL9-002,PASS setelah repair,OK,"PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan"
+RTL9-003,vektor,OK,
+RTL9-003,PASS awal,OK,"PASS RTL9-003: 1590 pemeriksaan, 0 kegagalan"
+RTL9-003,lint,OK,
+RTL9-003,sintesis,OK,
+RTL9-003,mutan M1 FAIL,OK,OP-IMM memakai rs2 | FAIL t=22 init kontrol: instr=fff08093 dapat imm=0 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap imm=0 op=0 A=0 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100
+RTL9-003,mutan M2 FAIL,OK,LUI menulis hasil ALU | FAIL t=12 init kontrol: instr=000000b7 dapat imm=3 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap imm=3 op=0 A=0 B=0 WB=2 we=1 br/jal/jalr=000 sup/def/ill=100
+RTL9-003,mutan M3 FAIL,OK,AUIPC memakai rs1 | FAIL t=662 auipc kontrol: instr=00012497 dapat imm=3 op=0 A=0 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap imm=3 op=0 A=1 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100
+RTL9-003,gelombang,OK,evidence/chapter09/RTL9-003_M3_gelombang.svg
+RTL9-003,PASS setelah repair,OK,"PASS RTL9-003: 1590 pemeriksaan, 0 kegagalan"
+RTL9-004,vektor,OK,
+RTL9-004,PASS awal,OK,"PASS RTL9-004: 1611 pemeriksaan, 0 kegagalan"
+RTL9-004,lint,OK,
+RTL9-004,sintesis,OK,
+RTL9-004,mutan M1 FAIL,OK,JAL tidak menulis PC+4 | FAIL t=1002 jal-maju kontrol: instr=040003ef dapat imm=4 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=010 sup/def/ill=100 harap imm=4 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=010 sup/def/ill=100
+RTL9-004,gelombang,OK,evidence/chapter09/RTL9-004_M1_gelombang.svg
+RTL9-004,mutan M2 FAIL,OK,BRANCH menulis rd | FAIL t=642 beq-sama kontrol: instr=fe5280e3 dapat imm=2 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=100 sup/def/ill=100 harap imm=2 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=100 sup/def/ill=100
+RTL9-004,mutan M3 FAIL,OK,JALR menerima funct3 apa pun | FAIL t=1122 jalr-f3-001 kontrol: instr=00059767 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=101 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+RTL9-004,mutan M4 FAIL,OK,target misaligned tetap commit | FAIL t=1052 jalr-misaligned next PC: pc=00002008 instr=00068767 dapat next=00001002 taken=0 redirect=1 misaligned=1 commit=1 harap next=00001002 011 commit=0
+RTL9-004,PASS setelah repair,OK,"PASS RTL9-004: 1611 pemeriksaan, 0 kegagalan"
+RTL9-005,vektor,OK,
+RTL9-005,PASS awal,OK,"PASS RTL9-005: 5075 pemeriksaan, 0 kegagalan"
+RTL9-005,lint,OK,
+RTL9-005,sintesis,OK,
+RTL9-005,mutan M1 FAIL,OK,OP-IMM memakai rs2 | FAIL t=36 init state sesudah tepi: instr=fff08093 x1=xxxxxxxx harap=ffffffff
+RTL9-005,mutan M2 FAIL,OK,LUI menulis hasil ALU | FAIL t=66 init state sesudah tepi: instr=800001b7 x3=00000000 harap=80000000
+RTL9-005,mutan M3 FAIL,OK,AUIPC memakai rs1 | FAIL t=666 auipc state sesudah tepi: instr=00012497 x9=00012001 harap=00012100
+RTL9-005,mutan M4 FAIL,OK,JAL tidak menulis PC+4 | FAIL t=676 jal state sesudah tepi: instr=040003ef x7=00000000 harap=00000108
+RTL9-005,mutan M5 FAIL,OK,BRANCH menulis rd | FAIL t=696 branch state sesudah tepi: instr=02c29663 x12=00000012 harap=0000000b
+RTL9-005,gelombang,OK,evidence/chapter09/RTL9-005_M5_gelombang.svg
+RTL9-005,mutan M6 FAIL,OK,JALR menerima funct3 apa pun | FAIL t=702 jalr-cacat kontrol: instr=00059767 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=101 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+RTL9-005,mutan M7 FAIL,OK,LOAD dianggap ilegal | FAIL t=712 load kontrol: instr=00c2a703 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010
+RTL9-005,mutan M8 FAIL,OK,opcode tak dikenal dianggap deferred | FAIL t=752 tak-dikenal kontrol: instr=0000007f dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+RTL9-005,mutan M9 FAIL,OK,kode ALU ADD dinomori ulang | FAIL t=666 auipc state sesudah tepi: instr=00012497 x9=fffee100 harap=00012100
+RTL9-005,PASS setelah repair,OK,"PASS RTL9-005: 5075 pemeriksaan, 0 kegagalan"
+MP09-PROGRAM,vektor,OK,
+MP09-PROGRAM,PASS awal,OK,"PASS MP09-PROGRAM: 31 pemeriksaan, 0 kegagalan"
+MP09-PROGRAM,lint,OK,
+MP09-PROGRAM,sintesis,OK,
+MP09-PROGRAM,mutan M1 FAIL,OK,"OP-IMM memakai rs2 | FAIL t=32 addi_x1,_x1,_5 kontrol: instr=00508093 dapat imm=0 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap imm=0 op=0 A=0 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100"
+MP09-PROGRAM,mutan M2 FAIL,OK,"JAL tidak menulis PC+4 | FAIL t=102 jal_x7,_.+4 kontrol: instr=004003ef dapat imm=4 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=010 sup/def/ill=100 harap imm=4 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=010 sup/def/ill=100"
+MP09-PROGRAM,gelombang,OK,evidence/chapter09/MP09-PROGRAM_M2_gelombang.svg
+MP09-PROGRAM,mutan M3 FAIL,OK,"BRANCH menulis rd | FAIL t=82 beq_x4,_x0,_.+8 kontrol: instr=00020463 dapat imm=2 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=100 sup/def/ill=100 harap imm=2 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=100 sup/def/ill=100"
+MP09-PROGRAM,mutan M4 FAIL,OK,"LOAD dianggap ilegal | FAIL t=322 lw_x10,_12(x5) kontrol: instr=00c2a503 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010"
+MP09-PROGRAM,PASS setelah repair,OK,"PASS MP09-PROGRAM: 31 pemeriksaan, 0 kegagalan"

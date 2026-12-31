@@ -1,0 +1,3 @@
+latihan,pemeriksaan,hasil,rincian
+RTL8-005,Verilator+SVA PASS,OK,PASS
+RTL8-005,SVA menangkap M5,OK,[365] %Error: sva_datapath.sv:25: Assertion failed in tb_single_cycle_datapath.a.a_wb_link: SVA a_wb_link: writeback bukan PC+4

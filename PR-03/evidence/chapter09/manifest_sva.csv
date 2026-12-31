@@ -1,0 +1,5 @@
+latihan,pemeriksaan,hasil,rincian
+RTL9-002,Verilator+SVA PASS,OK,PASS
+RTL9-002,SVA menangkap M1,OK,FAIL t=199 invariant p_branch: opcode=1100011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=100
+RTL9-005,Verilator+SVA PASS,OK,PASS
+RTL9-005,SVA menangkap M4,OK,[675] %Error: sva_exec.sv:24: Assertion failed in tb_exec_slice.a.a_link: SVA a_link: jump tidak menulis PC+4

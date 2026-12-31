@@ -1,0 +1,88 @@
+LATIHAN  : RTL8-001 - Selector operand A: rs1 atau PC
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 8001
+SHA256   : 51afc2932458143a7a3e74e4f39e0c4d3e23a054a631c9d55f92d85f97faf8b1  CH08/rtl/edurv32_alu_a_select.sv
+SHA256   : a820f70f1d4239c7a3ec6ab075d77b876761e1cb342719baae4b5b6b5b24046e  CH08/tb/tb_alu_a_select.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL8-001: 1220 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> arti rs1 dan PC tertukar | FAIL t=5 sel=00 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=11223344 0
+  [OK   ] gelombang -> evidence/chapter08/RTL8-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> kode ilegal diteruskan sebagai PC | FAIL t=25 sel=10 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=00000000 1
+  [OK   ] PASS setelah repair -> PASS RTL8-001: 1220 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH08/model/datapath_model.py a evidence/chapter08/RTL8-001_vektor.txt 8001 300
+1220 vektor -> evidence/chapter08/RTL8-001_vektor.txt (seed 8001)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu_a_select -o build/CH08/RTL8-001/bersih.vvp CH08/rtl/edurv32_alu_a_select.sv CH08/tb/tb_alu_a_select.sv
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH08/RTL8-001/bersih.vvp +seed=8001 +vec=evidence/chapter08/RTL8-001_vektor.txt
+PASS RTL8-001: 1220 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 12200 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_alu_a_select CH08/rtl/edurv32_alu_a_select.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH08/rtl/edurv32_alu_a_select.sv; hierarchy -check -top edurv32_alu_a_select; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_alu_a_select; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH08/RTL8-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_alu_a_select ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       71 wires
+      165 wire bits
+        5 public wires
+       99 public wire bits
+        5 ports
+       99 port bits
+       98 cells
+        1   $_ANDNOT_
+       96   $_NAND_
+        1   $_NOR_
+
+== MUTAN M1: arti rs1 dan PC tertukar ==
+berkas  : edurv32_alu_a_select.sv
+semula  : ASEL_RS1 = 2'd0, ASEL_PC = 2'd1
+menjadi : ASEL_RS1 = 2'd1, ASEL_PC = 2'd0
+$ iverilog -g2012 -Wall -Itools -s tb_alu_a_select -o build/CH08/RTL8-001/M1.vvp build/CH08/RTL8-001/M1/edurv32_alu_a_select.sv CH08/tb/tb_alu_a_select.sv
+build/CH08/RTL8-001/M1/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH08/RTL8-001/M1.vvp +seed=8001 +vec=evidence/chapter08/RTL8-001_vektor.txt +vcd=build/CH08/RTL8-001/M1.vcd
+FAIL t=5 sel=00 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=11223344 0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5  Scope: tb_alu_a_select.gagal
+[kode keluar 1]
+gelombang: evidence/chapter08/RTL8-001_M1_gelombang.svg
+
+== MUTAN M2: kode ilegal diteruskan sebagai PC ==
+berkas  : edurv32_alu_a_select.sv
+semula  : default:  illegal_o = 1'b1;
+menjadi : default:  alu_a_o = pc_i;
+$ iverilog -g2012 -Wall -Itools -s tb_alu_a_select -o build/CH08/RTL8-001/M2.vvp build/CH08/RTL8-001/M2/edurv32_alu_a_select.sv CH08/tb/tb_alu_a_select.sv
+build/CH08/RTL8-001/M2/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH08/RTL8-001/M2.vvp +seed=8001 +vec=evidence/chapter08/RTL8-001_vektor.txt
+FAIL t=25 sel=10 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=00000000 1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 25  Scope: tb_alu_a_select.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu_a_select -o build/CH08/RTL8-001/repair.vvp CH08/rtl/edurv32_alu_a_select.sv CH08/tb/tb_alu_a_select.sv
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH08/RTL8-001/repair.vvp +seed=8001 +vec=evidence/chapter08/RTL8-001_vektor.txt
+PASS RTL8-001: 1220 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 12200 (1s)
+[kode keluar 0]

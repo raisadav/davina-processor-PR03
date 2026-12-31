@@ -1,0 +1,133 @@
+LATIHAN  : RTL10-003 - Unit store: jalur byte dan strobe
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : ddbc59355bf2a8c652fa4bd18dbb9344feff26478e0357e764db9715cf05235e  CH10/rtl/edurv32_store_unit.sv
+SHA256   : ae0a45869027883522a7a2fbcda714b08c5facc6a7356e6f04fa1704670d4c8e  CH10/tb/tb_store_unit.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL10-003: 2016 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> strobe SB tidak bergeser | FAIL t=15 SB wstrb: rs2=a1b2c3d4 offset=1 dapat=0001 harap=0010
+  [OK   ] gelombang -> evidence/chapter10/RTL10-003_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> SH hanya menulis jalur rendah | FAIL t=65 SH wstrb: rs2=a1b2c3d4 offset=2 dapat=0000 harap=1100
+  [OK   ] mutan M3 FAIL -> strobe SW 0011 | FAIL t=85 SW wstrb: rs2=a1b2c3d4 offset=0 dapat=0011 harap=1111
+  [OK   ] mutan M4 FAIL -> data tidak bergeser, strobe benar | FAIL t=15 SB wdata: rs2=a1b2c3d4 offset=1 dapat=000000d4 harap=0000d400
+  [OK   ] PASS setelah repair -> PASS RTL10-003: 2016 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH10/model/memori_model.py simpan build/CH10_simpan.txt 10003 120
+2016 vektor -> build/CH10_simpan.txt (seed 10003)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_store_unit -o build/CH10/RTL10-003/bersih.vvp CH10/rtl/edurv32_store_unit.sv CH10/tb/tb_store_unit.sv
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-003/bersih.vvp  +vec=build/CH10_simpan.txt +csv=evidence/chapter10/RTL10-003_jalur.csv
+PASS RTL10-003: 2016 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 20160 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_store_unit CH10/rtl/edurv32_store_unit.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH10/rtl/edurv32_store_unit.sv; hierarchy -check -top edurv32_store_unit; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_store_unit; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH10/RTL10-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_store_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      122 wires
+      192 wire bits
+        6 public wires
+       76 public wire bits
+        5 ports
+       72 port bits
+      152 cells
+       12   $_ANDNOT_
+       28   $_AND_
+       11   $_MUX_
+       77   $_NAND_
+        2   $_NOR_
+        2   $_NOT_
+        9   $_ORNOT_
+       10   $_OR_
+        1   $_XOR_
+
+== MUTAN M1: strobe SB tidak bergeser ==
+berkas  : edurv32_store_unit.sv
+semula  : mem_wstrb_o = (size_i == 2'd2) ? jalur : jalur << byte_offset_i;
+menjadi : mem_wstrb_o = jalur;
+$ iverilog -g2012 -Wall -Itools -s tb_store_unit -o build/CH10/RTL10-003/M1.vvp build/CH10/RTL10-003/M1/edurv32_store_unit.sv CH10/tb/tb_store_unit.sv
+build/CH10/RTL10-003/M1/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M1/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M1/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-003/M1.vvp  +vec=build/CH10_simpan.txt +csv=evidence/chapter10/RTL10-003_jalur.csv +vcd=build/CH10/RTL10-003/M1.vcd
+FAIL t=15 SB wstrb: rs2=a1b2c3d4 offset=1 dapat=0001 harap=0010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 15  Scope: tb_store_unit.gagal
+[kode keluar 1]
+gelombang: evidence/chapter10/RTL10-003_M1_gelombang.svg
+
+== MUTAN M2: SH hanya menulis jalur rendah ==
+berkas  : edurv32_store_unit.sv
+semula  : 2'd1: begin isi = {16'd0, rs2_data_i[15:0]}; jalur = 4'b0011;
+menjadi : 2'd1: begin isi = {16'd0, rs2_data_i[15:0]}; jalur = byte_offset_i[1] ? 4'b0000 : 4'b0011;
+$ iverilog -g2012 -Wall -Itools -s tb_store_unit -o build/CH10/RTL10-003/M2.vvp build/CH10/RTL10-003/M2/edurv32_store_unit.sv CH10/tb/tb_store_unit.sv
+build/CH10/RTL10-003/M2/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M2/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M2/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'byte_offset_i[1:0]').
+build/CH10/RTL10-003/M2/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-003/M2.vvp  +vec=build/CH10_simpan.txt +csv=evidence/chapter10/RTL10-003_jalur.csv
+FAIL t=65 SH wstrb: rs2=a1b2c3d4 offset=2 dapat=0000 harap=1100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 65  Scope: tb_store_unit.gagal
+[kode keluar 1]
+
+== MUTAN M3: strobe SW 0011 ==
+berkas  : edurv32_store_unit.sv
+semula  : jalur = 4'b1111
+menjadi : jalur = 4'b0011
+$ iverilog -g2012 -Wall -Itools -s tb_store_unit -o build/CH10/RTL10-003/M3.vvp build/CH10/RTL10-003/M3/edurv32_store_unit.sv CH10/tb/tb_store_unit.sv
+build/CH10/RTL10-003/M3/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M3/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M3/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-003/M3.vvp  +vec=build/CH10_simpan.txt +csv=evidence/chapter10/RTL10-003_jalur.csv
+FAIL t=85 SW wstrb: rs2=a1b2c3d4 offset=0 dapat=0011 harap=1111
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 85  Scope: tb_store_unit.gagal
+[kode keluar 1]
+
+== MUTAN M4: data tidak bergeser, strobe benar ==
+berkas  : edurv32_store_unit.sv
+semula  : isi << {byte_offset_i, 3'b000}
+menjadi : isi
+$ iverilog -g2012 -Wall -Itools -s tb_store_unit -o build/CH10/RTL10-003/M4.vvp build/CH10/RTL10-003/M4/edurv32_store_unit.sv CH10/tb/tb_store_unit.sv
+build/CH10/RTL10-003/M4/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M4/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+build/CH10/RTL10-003/M4/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-003/M4.vvp  +vec=build/CH10_simpan.txt +csv=evidence/chapter10/RTL10-003_jalur.csv
+FAIL t=15 SB wdata: rs2=a1b2c3d4 offset=1 dapat=000000d4 harap=0000d400
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 15  Scope: tb_store_unit.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_store_unit -o build/CH10/RTL10-003/repair.vvp CH10/rtl/edurv32_store_unit.sv CH10/tb/tb_store_unit.sv
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-003/repair.vvp  +vec=build/CH10_simpan.txt +csv=evidence/chapter10/RTL10-003_jalur.csv
+PASS RTL10-003: 2016 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 20160 (1s)
+[kode keluar 0]

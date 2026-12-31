@@ -46,3 +46,35 @@ Tabel keputusan di akhir tiap bab, dan cara paket ini memenuhinya. Tidak ada pen
 | 6 | field dan immediate | irisan tetap; blok immediate terpisah | ADR-DEC-001, 002 | ISA atau datapath berubah |
 | 6 | nomor kode ALU | peta beku Bab 4 | RTL6-003 M4 | ADR yang disetujui |
 | 6 | opcode lain, OP-IMM, writeback | tidak ilegal; hanya niat; tidak ada | ADR-DEC-003, 004 | Bab 8 dan 9 |
+
+## Hari 2 (Bab 7 sampai 10)
+
+| ADR | Keputusan | Alasan | Alternatif | Bukti | Risiko | Ditinjau ulang bila |
+|---|---|---|---|---|---|---|
+| ADR-PC-001 | PC reset asinkron aktif rendah ke 0 | HDS-PC-002, 002A | reset sinkron; vektor lain | RTL7-001 M1, M4 | pelepasan reset belum dianalisis | peta memori SoC atau boot berubah |
+| ADR-CF-001 | pembanding cabang terpisah dari ALU | ALU beku; target dan banding dibutuhkan bersamaan | memakai SUB di ALU | RTL7-002 | tambahan area | bukti PPA mendukung berbagi |
+| ADR-CF-002 | calon misaligned atau ilegal tetap terlihat di `next_pc_o`, tetapi PC ditahan | bukti tetap bisa diamati tanpa merusak state | tetap melompat; memaksa PC+4 | RTL7-004 M3 | program berhenti di tempat | trap Bab 25 |
+| ADR-DP-001 | selector atau operasi ilegal menahan tulis register | kontrol rusak tidak boleh mengubah state | menulis nol yang aman | RTL8-005 M7, M8 | legalitas ikut di jalur write enable | legalitas dan trap lengkap |
+| ADR-CTL-001 | kontrol memakai decode Bab 6, bukan decoder kedua | satu sumber kebenaran untuk operasi ALU | satu decoder besar | RTL9-001 M9 | jalur decode bertingkat | hierarki terbukti menjadi masalah |
+| ADR-CTL-002 | illegal, deferred, atau target misaligned: PC dan register tetap | HDS-CTL-017 | melewati instruksi | RTL9-004 M4, RTL9-005 M7, M8 | program berhenti di tempat | trap Bab 25 |
+| ADR-MEM-001 | alamat efektif memakai ALU beku; lapis Bab 10 memaksa ALU-B = immediate | tidak ada penjumlah kedua; kontrol Bab 9 tidak diubah | penjumlah alamat sendiri | RTL10-005 M1 | jalur ALU ke memori panjang | multi-siklus atau pipeline |
+| ADR-MEM-002 | akses misaligned: tanpa permintaan, tanpa commit | HDS-MEM-020, 021 | memecah menjadi dua akses | RTL10-004 M2, RTL10-005 M8 | program berhenti di tempat | trap Bab 25 atau dukungan misaligned |
+| ADR-MEM-003 | data load masuk lewat mux kedua sesudah selector Bab 8 | HDS-MEM-025 | memakai kode 3 | RTL10-005 M10 | satu mux tambahan di jalur writeback | desain ulang writeback |
+
+Keputusan lain mengikuti tabel buku (7.10, 8.13, 9.14, 10.14) tanpa penyimpangan: langkah PC+4, tanpa prediksi cabang, selector ilegal bernilai nol, dan memori tanpa wait state.
+
+### Tinjauan Davina, 2026-12-31
+
+Disalin dari tulisan tangan Davina, setelah membaca panduan belajar yang disusun dengan bantuan AI. Persetujuan pembimbing: OPEN. Sebelas ADR Hari 1 belum ditinjau.
+
+| ADR | Pendapat | Alasan | Ruginya |
+|---|---|---|---|
+| ADR-PC-001 | setuju | PC harus langsung kembali ke 0 agar program dimulai dari alamat yang pasti | waktu pelepasan reset belum dianalisis |
+| ADR-CF-001 | setuju | pembanding terpisah membuat ALU tetap bisa melakukan perhitungan lain | rangkaian menjadi lebih banyak |
+| ADR-CF-002 | setuju | PC tidak boleh berpindah jika alamat tujuan salah | program berhenti di tempat |
+| ADR-DP-001 | setuju | register tidak ditulis jika kode kendali salah agar data tidak berubah sembarangan | perlu pemeriksaan tambahan |
+| ADR-CTL-001 | setuju | decoder lama digunakan agar arti operasi ALU tetap konsisten | sinyal harus melewati dua tingkat |
+| ADR-CTL-002 | setuju | instruksi yang tidak bisa diproses sebaiknya tidak mengubah PC dan register | program berhenti sampai ada mekanisme trap |
+| ADR-MEM-001 | setuju | ALU yang sudah ada digunakan untuk menghitung alamat agar tidak perlu penjumlah baru | jalur menuju memori menjadi lebih panjang |
+| ADR-MEM-002 | setuju | alamat tidak rata ditolak agar akses memori lebih sederhana | program tidak bisa melanjutkan akses tersebut |
+| ADR-MEM-003 | setuju | mux tambahan digunakan agar kode pemilih Bab 8 tidak perlu diubah | rangkaian menjadi lebih kompleks |

@@ -1,0 +1,634 @@
+id,assembly,prediksi,gnu,opcode,rd,funct3,rs1,rs2,funct7,sama
+ISA9-001,"add x7, x5, x12",00c283b3,00c283b3,51,7,0,5,12,0,True
+ISA9-001,"addi x7, x5, 12",00c28393,00c28393,19,7,0,5,12,0,True
+ISA9-002,"lui x10, 0x12345",12345537,12345537,55,10,5,8,3,9,True
+ISA9-002,"auipc x10, 0x12345",12345517,12345517,23,10,5,8,3,9,True
+ISA9-003,"jal x1, .+64",040000ef,040000ef,111,1,0,0,0,2,True
+ISA9-003,"jalr x1, 8(x5)",008280e7,008280e7,103,1,0,5,8,0,True
+ISA9-004,"beq x5, x12, .+44",02c28663,02c28663,99,12,0,5,12,1,True
+ISA9-005,"lw x10, 12(x5)",00c2a503,00c2a503,3,10,2,5,12,0,True
+program mini-project Bab 9,"lui x1, 0x10",000100b7,000100b7,55,1,0,2,0,0,True
+program mini-project Bab 9,"addi x1, x1, 5",00508093,00508093,19,1,0,1,5,0,True
+program mini-project Bab 9,"addi x2, x0, 3",00300113,00300113,19,2,0,0,3,0,True
+program mini-project Bab 9,"add x3, x1, x2",002081b3,002081b3,51,3,0,1,2,0,True
+program mini-project Bab 9,"sltu x4, x2, x3",00313233,00313233,51,4,3,2,3,0,True
+program mini-project Bab 9,"auipc x5, 0",00000297,00000297,23,5,0,0,0,0,True
+program mini-project Bab 9,"beq x4, x0, .+8",00020463,00020463,99,8,0,4,0,0,True
+program mini-project Bab 9,"addi x6, x0, 9",00900313,00900313,19,6,0,0,9,0,True
+program mini-project Bab 9,"jal x7, .+4",004003ef,004003ef,111,7,0,0,4,0,True
+program mini-project Bab 9,"addi x8, x7, 0",00038413,00038413,19,8,0,7,0,0,True
+program mini-project Bab 9,"addi x9, x0, 3",00300493,00300493,19,9,0,0,3,0,True
+program mini-project Bab 9,"addi x10, x0, 0",00000513,00000513,19,10,0,0,0,0,True
+program mini-project Bab 9,"add x10, x10, x9",00950533,00950533,51,10,0,10,9,0,True
+program mini-project Bab 9,"addi x9, x9, -1",fff48493,fff48493,19,9,0,9,31,127,True
+program mini-project Bab 9,"bne x9, x0, .-8",fe049ce3,fe049ce3,99,25,1,9,0,127,True
+program mini-project Bab 9,"addi x11, x0, -1",fff00593,fff00593,19,11,0,0,31,127,True
+program mini-project Bab 9,"blt x11, x2, .+8",0025c463,0025c463,99,8,4,11,2,0,True
+program mini-project Bab 9,"addi x12, x0, 1",00100613,00100613,19,12,0,0,1,0,True
+program mini-project Bab 9,"bltu x11, x2, .+8",0025e463,0025e463,99,8,6,11,2,0,True
+program mini-project Bab 9,"addi x13, x0, 2",00200693,00200693,19,13,0,0,2,0,True
+program mini-project Bab 9,"jal x1, .+12",00c000ef,00c000ef,111,1,0,0,12,0,True
+program mini-project Bab 9,"addi x15, x14, 1",00170793,00170793,19,15,0,14,1,0,True
+program mini-project Bab 9,"jal x0, .+12",00c0006f,00c0006f,111,0,0,0,12,0,True
+program mini-project Bab 9,"addi x14, x0, 40",02800713,02800713,19,14,0,0,8,1,True
+program mini-project Bab 9,"jalr x0, 0(x1)",00008067,00008067,103,0,0,1,0,0,True
+acak,"add x20, x27, x25",019d8a33,019d8a33,51,20,0,27,25,0,True
+acak,"andi x20, x27, 119",077dfa13,077dfa13,19,20,7,27,23,3,True
+acak,"srli x20, x27, 25",019dda13,019dda13,19,20,5,27,25,0,True
+acak,"auipc x20, 0xcb920",cb920a17,cb920a17,23,20,0,4,25,101,True
+acak,"sll x21, x7, x8",00839ab3,00839ab3,51,21,1,7,8,0,True
+acak,"sltiu x21, x7, -769",cff3ba93,cff3ba93,19,21,3,7,31,103,True
+acak,"slli x21, x7, 8",00839a93,00839a93,19,21,1,7,8,0,True
+acak,"auipc x21, 0xe86c8",e86c8a97,e86c8a97,23,21,0,25,6,116,True
+acak,"sll x19, x19, x5",005999b3,005999b3,51,19,1,19,5,0,True
+acak,"addi x19, x19, 1885",75d98993,75d98993,19,19,0,19,29,58,True
+acak,"srli x19, x19, 5",0059d993,0059d993,19,19,5,19,5,0,True
+acak,"auipc x19, 0x1650c",1650c997,1650c997,23,19,4,1,5,11,True
+acak,"slt x0, x0, x25",01902033,01902033,51,0,2,0,25,0,True
+acak,"xori x0, x0, 1200",4b004013,4b004013,19,0,4,0,16,37,True
+acak,"slli x0, x0, 25",01901013,01901013,19,0,1,0,25,0,True
+acak,"auipc x0, 0xda3cd",da3cd017,da3cd017,23,0,5,25,3,109,True
+acak,"xor x10, x23, x7",007bc533,007bc533,51,10,4,23,7,0,True
+acak,"sltiu x10, x23, -1797",8fbbb513,8fbbb513,19,10,3,23,27,71,True
+acak,"slli x10, x23, 7",007b9513,007b9513,19,10,1,23,7,0,True
+acak,"auipc x10, 0x4af83",4af83517,4af83517,23,10,3,16,15,37,True
+acak,"sltu x15, x30, x7",007f37b3,007f37b3,51,15,3,30,7,0,True
+acak,"ori x15, x30, 1839",72ff6793,72ff6793,19,15,6,30,15,57,True
+acak,"slli x15, x30, 7",007f1793,007f1793,19,15,1,30,7,0,True
+acak,"auipc x15, 0x4446",04446797,04446797,23,15,6,8,4,2,True
+acak,"sltu x10, x11, x12",00c5b533,00c5b533,51,10,3,11,12,0,True
+acak,"andi x10, x11, 269",10d5f513,10d5f513,19,10,7,11,13,8,True
+acak,"srai x10, x11, 12",40c5d513,40c5d513,19,10,5,11,12,32,True
+acak,"auipc x10, 0x24e2c",24e2c517,24e2c517,23,10,4,5,14,18,True
+acak,"sltu x7, x10, x25",019533b3,019533b3,51,7,3,10,25,0,True
+acak,"addi x7, x10, -899",c7d50393,c7d50393,19,7,0,10,29,99,True
+acak,"srai x7, x10, 25",41955393,41955393,19,7,5,10,25,32,True
+acak,"auipc x7, 0x97196",97196397,97196397,23,7,6,18,17,75,True
+acak,"or x12, x10, x1",00156633,00156633,51,12,6,10,1,0,True
+acak,"sltiu x12, x10, -1618",9ae53613,9ae53613,19,12,3,10,14,77,True
+acak,"slli x12, x10, 1",00151613,00151613,19,12,1,10,1,0,True
+acak,"auipc x12, 0x3ded4",3ded4617,3ded4617,23,12,4,26,30,30,True
+acak,"sltu x25, x27, x26",01adbcb3,01adbcb3,51,25,3,27,26,0,True
+acak,"addi x25, x27, 1023",3ffd8c93,3ffd8c93,19,25,0,27,31,31,True
+acak,"srai x25, x27, 26",41addc93,41addc93,19,25,5,27,26,32,True
+acak,"auipc x25, 0xb9a0f",b9a0fc97,b9a0fc97,23,25,7,1,26,92,True
+acak,"add x22, x5, x10",00a28b33,00a28b33,51,22,0,5,10,0,True
+acak,"addi x22, x5, -1306",ae628b13,ae628b13,19,22,0,5,6,87,True
+acak,"slli x22, x5, 10",00a29b13,00a29b13,19,22,1,5,10,0,True
+acak,"auipc x22, 0x37a7a",37a7ab17,37a7ab17,23,22,2,15,26,27,True
+acak,"sltu x25, x1, x1",0010bcb3,0010bcb3,51,25,3,1,1,0,True
+acak,"xori x25, x1, -352",ea00cc93,ea00cc93,19,25,4,1,0,117,True
+acak,"srli x25, x1, 1",0010dc93,0010dc93,19,25,5,1,1,0,True
+acak,"auipc x25, 0x1a86b",1a86bc97,1a86bc97,23,25,3,13,8,13,True
+acak,"or x18, x31, x26",01afe933,01afe933,51,18,6,31,26,0,True
+acak,"addi x18, x31, 779",30bf8913,30bf8913,19,18,0,31,11,24,True
+acak,"slli x18, x31, 26",01af9913,01af9913,19,18,1,31,26,0,True
+acak,"auipc x18, 0x22f90",22f90917,22f90917,23,18,0,18,15,17,True
+acak,"slt x13, x21, x14",00eaa6b3,00eaa6b3,51,13,2,21,14,0,True
+acak,"xori x13, x21, 1491",5d3ac693,5d3ac693,19,13,4,21,19,46,True
+acak,"srli x13, x21, 14",00ead693,00ead693,19,13,5,21,14,0,True
+acak,"auipc x13, 0x8244e",8244e697,8244e697,23,13,6,9,4,65,True
+acak,"sra x26, x13, x23",4176dd33,4176dd33,51,26,5,13,23,32,True
+acak,"xori x26, x13, -1659",9856cd13,9856cd13,19,26,4,13,5,76,True
+acak,"srai x26, x13, 23",4176dd13,4176dd13,19,26,5,13,23,32,True
+acak,"auipc x26, 0x2c038",2c038d17,2c038d17,23,26,0,7,0,22,True
+acak,"sll x9, x1, x23",017094b3,017094b3,51,9,1,1,23,0,True
+acak,"slti x9, x1, -117",f8b0a493,f8b0a493,19,9,2,1,11,124,True
+acak,"srai x9, x1, 23",4170d493,4170d493,19,9,5,1,23,32,True
+acak,"auipc x9, 0x9a740",9a740497,9a740497,23,9,0,8,7,77,True
+acak,"or x8, x29, x23",017ee433,017ee433,51,8,6,29,23,0,True
+acak,"addi x8, x29, -1433",a67e8413,a67e8413,19,8,0,29,7,83,True
+acak,"slli x8, x29, 23",017e9413,017e9413,19,8,1,29,23,0,True
+acak,"auipc x8, 0xf80d3",f80d3417,f80d3417,23,8,3,26,0,124,True
+acak,"sltu x5, x23, x8",008bb2b3,008bb2b3,51,5,3,23,8,0,True
+acak,"sltiu x5, x23, -1037",bf3bb293,bf3bb293,19,5,3,23,19,95,True
+acak,"srai x5, x23, 8",408bd293,408bd293,19,5,5,23,8,32,True
+acak,"auipc x5, 0x8c442",8c442297,8c442297,23,5,2,8,4,70,True
+acak,"srl x7, x10, x6",006553b3,006553b3,51,7,5,10,6,0,True
+acak,"xori x7, x10, 1166",48e54393,48e54393,19,7,4,10,14,36,True
+acak,"srli x7, x10, 6",00655393,00655393,19,7,5,10,6,0,True
+acak,"auipc x7, 0x83690",83690397,83690397,23,7,0,18,22,65,True
+acak,"sra x3, x19, x0",4009d1b3,4009d1b3,51,3,5,19,0,32,True
+acak,"andi x3, x19, -1055",be19f193,be19f193,19,3,7,19,1,95,True
+acak,"slli x3, x19, 0",00099193,00099193,19,3,1,19,0,0,True
+acak,"auipc x3, 0xd99b0",d99b0197,d99b0197,23,3,0,22,25,108,True
+acak,"sll x18, x25, x15",00fc9933,00fc9933,51,18,1,25,15,0,True
+acak,"xori x18, x25, 1652",674cc913,674cc913,19,18,4,25,20,51,True
+acak,"srai x18, x25, 15",40fcd913,40fcd913,19,18,5,25,15,32,True
+acak,"auipc x18, 0xf18dc",f18dc917,f18dc917,23,18,4,27,24,120,True
+acak,"sra x27, x26, x25",419d5db3,419d5db3,51,27,5,26,25,32,True
+acak,"sltiu x27, x26, 1318",526d3d93,526d3d93,19,27,3,26,6,41,True
+acak,"srai x27, x26, 25",419d5d93,419d5d93,19,27,5,26,25,32,True
+acak,"auipc x27, 0xbb3e2",bb3e2d97,bb3e2d97,23,27,2,28,19,93,True
+acak,"or x16, x5, x5",0052e833,0052e833,51,16,6,5,5,0,True
+acak,"addi x16, x5, -281",ee728813,ee728813,19,16,0,5,7,119,True
+acak,"slli x16, x5, 5",00529813,00529813,19,16,1,5,5,0,True
+acak,"auipc x16, 0x317c2",317c2817,317c2817,23,16,2,24,23,24,True
+acak,"xor x3, x1, x8",0080c1b3,0080c1b3,51,3,4,1,8,0,True
+acak,"addi x3, x1, 1702",6a608193,6a608193,19,3,0,1,6,53,True
+acak,"srai x3, x1, 8",4080d193,4080d193,19,3,5,1,8,32,True
+acak,"auipc x3, 0xab7d6",ab7d6197,ab7d6197,23,3,6,26,23,85,True
+acak,"srl x25, x24, x25",019c5cb3,019c5cb3,51,25,5,24,25,0,True
+acak,"addi x25, x24, 187",0bbc0c93,0bbc0c93,19,25,0,24,27,5,True
+acak,"srli x25, x24, 25",019c5c93,019c5c93,19,25,5,24,25,0,True
+acak,"auipc x25, 0xb344",0b344c97,0b344c97,23,25,4,8,19,5,True
+acak,"sltu x3, x22, x29",01db31b3,01db31b3,51,3,3,22,29,0,True
+acak,"ori x3, x22, 987",3dbb6193,3dbb6193,19,3,6,22,27,30,True
+acak,"slli x3, x22, 29",01db1193,01db1193,19,3,1,22,29,0,True
+acak,"auipc x3, 0xd72e5",d72e5197,d72e5197,23,3,5,28,18,107,True
+acak,"sll x16, x25, x5",005c9833,005c9833,51,16,1,25,5,0,True
+acak,"sltiu x16, x25, 781",30dcb813,30dcb813,19,16,3,25,13,24,True
+acak,"srai x16, x25, 5",405cd813,405cd813,19,16,5,25,5,32,True
+acak,"auipc x16, 0xe7d78",e7d78817,e7d78817,23,16,0,15,29,115,True
+acak,"sra x8, x20, x25",419a5433,419a5433,51,8,5,20,25,32,True
+acak,"sltiu x8, x20, 372",174a3413,174a3413,19,8,3,20,20,11,True
+acak,"slli x8, x20, 25",019a1413,019a1413,19,8,1,20,25,0,True
+acak,"auipc x8, 0x2306a",2306a417,2306a417,23,8,2,13,16,17,True
+acak,"sra x12, x12, x31",41f65633,41f65633,51,12,5,12,31,32,True
+acak,"slti x12, x12, 1760",6e062613,6e062613,19,12,2,12,0,55,True
+acak,"slli x12, x12, 31",01f61613,01f61613,19,12,1,12,31,0,True
+acak,"auipc x12, 0x30f72",30f72617,30f72617,23,12,2,14,15,24,True
+acak,"or x27, x23, x5",005bedb3,005bedb3,51,27,6,23,5,0,True
+acak,"xori x27, x23, 1236",4d4bcd93,4d4bcd93,19,27,4,23,20,38,True
+acak,"slli x27, x23, 5",005b9d93,005b9d93,19,27,1,23,5,0,True
+acak,"auipc x27, 0x238af",238afd97,238afd97,23,27,7,21,24,17,True
+acak,"sra x27, x22, x11",40bb5db3,40bb5db3,51,27,5,22,11,32,True
+acak,"addi x27, x22, -1414",a7ab0d93,a7ab0d93,19,27,0,22,26,83,True
+acak,"srai x27, x22, 11",40bb5d93,40bb5d93,19,27,5,22,11,32,True
+acak,"auipc x27, 0x3c00b",3c00bd97,3c00bd97,23,27,3,1,0,30,True
+acak,"or x22, x10, x22",01656b33,01656b33,51,22,6,10,22,0,True
+acak,"xori x22, x10, 785",31154b13,31154b13,19,22,4,10,17,24,True
+acak,"srli x22, x10, 22",01655b13,01655b13,19,22,5,10,22,0,True
+acak,"auipc x22, 0xbf7de",bf7deb17,bf7deb17,23,22,6,27,23,95,True
+acak,"sltu x6, x30, x23",017f3333,017f3333,51,6,3,30,23,0,True
+acak,"xori x6, x30, 442",1baf4313,1baf4313,19,6,4,30,26,13,True
+acak,"srai x6, x30, 23",417f5313,417f5313,19,6,5,30,23,32,True
+acak,"auipc x6, 0x77e42",77e42317,77e42317,23,6,2,8,30,59,True
+acak,"sll x15, x9, x7",007497b3,007497b3,51,15,1,9,7,0,True
+acak,"xori x15, x9, -1123",b9d4c793,b9d4c793,19,15,4,9,29,92,True
+acak,"srli x15, x9, 7",0074d793,0074d793,19,15,5,9,7,0,True
+acak,"auipc x15, 0x7d37e",7d37e797,7d37e797,23,15,6,15,19,62,True
+acak,"sra x14, x6, x0",40035733,40035733,51,14,5,6,0,32,True
+acak,"sltiu x14, x6, 678",2a633713,2a633713,19,14,3,6,6,21,True
+acak,"srai x14, x6, 0",40035713,40035713,19,14,5,6,0,32,True
+acak,"auipc x14, 0x36a62",36a62717,36a62717,23,14,2,12,10,27,True
+acak,"add x14, x18, x5",00590733,00590733,51,14,0,18,5,0,True
+acak,"ori x14, x18, 344",15896713,15896713,19,14,6,18,24,10,True
+acak,"srli x14, x18, 5",00595713,00595713,19,14,5,18,5,0,True
+acak,"auipc x14, 0xe332c",e332c717,e332c717,23,14,4,5,19,113,True
+acak,"sra x7, x29, x13",40ded3b3,40ded3b3,51,7,5,29,13,32,True
+acak,"slti x7, x29, 1005",3edea393,3edea393,19,7,2,29,13,31,True
+acak,"srli x7, x29, 13",00ded393,00ded393,19,7,5,29,13,0,True
+acak,"auipc x7, 0xdc9a2",dc9a2397,dc9a2397,23,7,2,20,9,110,True
+acak,"sltu x1, x27, x23",017db0b3,017db0b3,51,1,3,27,23,0,True
+acak,"xori x1, x27, 374",176dc093,176dc093,19,1,4,27,22,11,True
+acak,"srai x1, x27, 23",417dd093,417dd093,19,1,5,27,23,32,True
+acak,"auipc x1, 0xa5d7d",a5d7d097,a5d7d097,23,1,5,15,29,82,True
+acak,"sltu x9, x3, x3",0031b4b3,0031b4b3,51,9,3,3,3,0,True
+acak,"addi x9, x3, -1713",94f18493,94f18493,19,9,0,3,15,74,True
+acak,"slli x9, x3, 3",00319493,00319493,19,9,1,3,3,0,True
+acak,"auipc x9, 0x50f79",50f79497,50f79497,23,9,1,15,15,40,True
+acak,"or x12, x28, x15",00fe6633,00fe6633,51,12,6,28,15,0,True
+acak,"addi x12, x28, 926",39ee0613,39ee0613,19,12,0,28,30,28,True
+acak,"slli x12, x28, 15",00fe1613,00fe1613,19,12,1,28,15,0,True
+acak,"auipc x12, 0xe293a",e293a617,e293a617,23,12,2,7,9,113,True
+acak,"sra x26, x9, x7",4074dd33,4074dd33,51,26,5,9,7,32,True
+acak,"sltiu x26, x9, -1107",bad4bd13,bad4bd13,19,26,3,9,13,93,True
+acak,"srai x26, x9, 7",4074dd13,4074dd13,19,26,5,9,7,32,True
+acak,"auipc x26, 0x9caaf",9caafd17,9caafd17,23,26,7,21,10,78,True
+acak,"xor x3, x1, x8",0080c1b3,0080c1b3,51,3,4,1,8,0,True
+acak,"xori x3, x1, 788",3140c193,3140c193,19,3,4,1,20,24,True
+acak,"srli x3, x1, 8",0080d193,0080d193,19,3,5,1,8,0,True
+acak,"auipc x3, 0x8efbb",8efbb197,8efbb197,23,3,3,23,15,71,True
+acak,"xor x24, x5, x6",0062cc33,0062cc33,51,24,4,5,6,0,True
+acak,"sltiu x24, x5, -1824",8e02bc13,8e02bc13,19,24,3,5,0,71,True
+acak,"slli x24, x5, 6",00629c13,00629c13,19,24,1,5,6,0,True
+acak,"auipc x24, 0xb0210",b0210c17,b0210c17,23,24,0,2,2,88,True
+acak,"and x18, x10, x7",00757933,00757933,51,18,7,10,7,0,True
+acak,"slti x18, x10, -668",d6452913,d6452913,19,18,2,10,4,107,True
+acak,"slli x18, x10, 7",00751913,00751913,19,18,1,10,7,0,True
+acak,"auipc x18, 0xd190f",d190f917,d190f917,23,18,7,1,25,104,True
+acak,"and x6, x12, x3",00367333,00367333,51,6,7,12,3,0,True
+acak,"ori x6, x12, -1586",9ce66313,9ce66313,19,6,6,12,14,78,True
+acak,"srai x6, x12, 3",40365313,40365313,19,6,5,12,3,32,True
+acak,"auipc x6, 0x10bb8",10bb8317,10bb8317,23,6,0,23,11,8,True
+acak,"sra x17, x6, x2",402358b3,402358b3,51,17,5,6,2,32,True
+acak,"sltiu x17, x6, 406",19633893,19633893,19,17,3,6,22,12,True
+acak,"slli x17, x6, 2",00231893,00231893,19,17,1,6,2,0,True
+acak,"auipc x17, 0x386",00386897,00386897,23,17,6,16,3,0,True
+acak,"sll x7, x13, x26",01a693b3,01a693b3,51,7,1,13,26,0,True
+acak,"sltiu x7, x13, -1102",bb26b393,bb26b393,19,7,3,13,18,93,True
+acak,"srli x7, x13, 26",01a6d393,01a6d393,19,7,5,13,26,0,True
+acak,"auipc x7, 0x74748",74748397,74748397,23,7,0,9,7,58,True
+acak,"sltu x23, x14, x4",00473bb3,00473bb3,51,23,3,14,4,0,True
+acak,"addi x23, x14, -1854",8c270b93,8c270b93,19,23,0,14,2,70,True
+acak,"slli x23, x14, 4",00471b93,00471b93,19,23,1,14,4,0,True
+acak,"auipc x23, 0x33ce6",33ce6b97,33ce6b97,23,23,6,28,28,25,True
+acak,"xor x7, x30, x1",001f43b3,001f43b3,51,7,4,30,1,0,True
+acak,"andi x7, x30, 656",290f7393,290f7393,19,7,7,30,16,20,True
+acak,"slli x7, x30, 1",001f1393,001f1393,19,7,1,30,1,0,True
+acak,"auipc x7, 0x2c34d",2c34d397,2c34d397,23,7,5,9,3,22,True
+acak,"or x11, x31, x29",01dfe5b3,01dfe5b3,51,11,6,31,29,0,True
+acak,"slti x11, x31, -1577",9d7fa593,9d7fa593,19,11,2,31,23,78,True
+acak,"srli x11, x31, 29",01dfd593,01dfd593,19,11,5,31,29,0,True
+acak,"auipc x11, 0xe03ad",e03ad597,e03ad597,23,11,5,21,3,112,True
+acak,"add x24, x12, x15",00f60c33,00f60c33,51,24,0,12,15,0,True
+acak,"xori x24, x12, 1673",68964c13,68964c13,19,24,4,12,9,52,True
+acak,"slli x24, x12, 15",00f61c13,00f61c13,19,24,1,12,15,0,True
+acak,"auipc x24, 0x16298",16298c17,16298c17,23,24,0,19,2,11,True
+acak,"sll x22, x0, x29",01d01b33,01d01b33,51,22,1,0,29,0,True
+acak,"ori x22, x0, 1387",56b06b13,56b06b13,19,22,6,0,11,43,True
+acak,"slli x22, x0, 29",01d01b13,01d01b13,19,22,1,0,29,0,True
+acak,"auipc x22, 0xf155c",f155cb17,f155cb17,23,22,4,11,21,120,True
+acak,"xor x2, x1, x17",0110c133,0110c133,51,2,4,1,17,0,True
+acak,"sltiu x2, x1, -1004",c140b113,c140b113,19,2,3,1,20,96,True
+acak,"srai x2, x1, 17",4110d113,4110d113,19,2,5,1,17,32,True
+acak,"auipc x2, 0xca45d",ca45d117,ca45d117,23,2,5,11,4,101,True
+acak,"add x17, x10, x1",001508b3,001508b3,51,17,0,10,1,0,True
+acak,"sltiu x17, x10, 277",11553893,11553893,19,17,3,10,21,8,True
+acak,"srli x17, x10, 1",00155893,00155893,19,17,5,10,1,0,True
+acak,"auipc x17, 0x354b1",354b1897,354b1897,23,17,1,22,20,26,True
+acak,"sll x2, x23, x25",019b9133,019b9133,51,2,1,23,25,0,True
+acak,"xori x2, x23, 2004",7d4bc113,7d4bc113,19,2,4,23,20,62,True
+acak,"srli x2, x23, 25",019bd113,019bd113,19,2,5,23,25,0,True
+acak,"auipc x2, 0x71ec8",71ec8117,71ec8117,23,2,0,25,30,56,True
+acak,"sub x8, x7, x29",41d38433,41d38433,51,8,0,7,29,32,True
+acak,"slti x8, x7, 1696",6a03a413,6a03a413,19,8,2,7,0,53,True
+acak,"srai x8, x7, 29",41d3d413,41d3d413,19,8,5,7,29,32,True
+acak,"auipc x8, 0x16719",16719417,16719417,23,8,1,3,7,11,True
+acak,"sll x9, x28, x17",011e14b3,011e14b3,51,9,1,28,17,0,True
+acak,"addi x9, x28, -486",e1ae0493,e1ae0493,19,9,0,28,26,112,True
+acak,"srai x9, x28, 17",411e5493,411e5493,19,9,5,28,17,32,True
+acak,"auipc x9, 0x4d926",4d926497,4d926497,23,9,6,4,25,38,True
+acak,"sll x27, x25, x4",004c9db3,004c9db3,51,27,1,25,4,0,True
+acak,"ori x27, x25, -1703",959ced93,959ced93,19,27,6,25,25,74,True
+acak,"srli x27, x25, 4",004cdd93,004cdd93,19,27,5,25,4,0,True
+acak,"auipc x27, 0xe6d33",e6d33d97,e6d33d97,23,27,3,6,13,115,True
+acak,"add x13, x14, x13",00d706b3,00d706b3,51,13,0,14,13,0,True
+acak,"sltiu x13, x14, -528",df073693,df073693,19,13,3,14,16,111,True
+acak,"srai x13, x14, 13",40d75693,40d75693,19,13,5,14,13,32,True
+acak,"auipc x13, 0x64673",64673697,64673697,23,13,3,14,6,50,True
+acak,"and x4, x15, x3",0037f233,0037f233,51,4,7,15,3,0,True
+acak,"xori x4, x15, -376",e887c213,e887c213,19,4,4,15,8,116,True
+acak,"slli x4, x15, 3",00379213,00379213,19,4,1,15,3,0,True
+acak,"auipc x4, 0x23108",23108217,23108217,23,4,0,1,17,17,True
+acak,"sltu x6, x10, x22",01653333,01653333,51,6,3,10,22,0,True
+acak,"slti x6, x10, 1518",5ee52313,5ee52313,19,6,2,10,14,47,True
+acak,"srli x6, x10, 22",01655313,01655313,19,6,5,10,22,0,True
+acak,"auipc x6, 0x96634",96634317,96634317,23,6,4,6,6,75,True
+acak,"srl x23, x25, x14",00ecdbb3,00ecdbb3,51,23,5,25,14,0,True
+acak,"slti x23, x25, -822",ccacab93,ccacab93,19,23,2,25,10,102,True
+acak,"srai x23, x25, 14",40ecdb93,40ecdb93,19,23,5,25,14,32,True
+acak,"auipc x23, 0x9925a",9925ab97,9925ab97,23,23,2,11,18,76,True
+acak,"add x30, x1, x9",00908f33,00908f33,51,30,0,1,9,0,True
+acak,"xori x30, x1, 893",37d0cf13,37d0cf13,19,30,4,1,29,27,True
+acak,"srai x30, x1, 9",4090df13,4090df13,19,30,5,1,9,32,True
+acak,"auipc x30, 0xe2279",e2279f17,e2279f17,23,30,1,15,2,113,True
+acak,"sltu x7, x20, x10",00aa33b3,00aa33b3,51,7,3,20,10,0,True
+acak,"xori x7, x20, 162",0a2a4393,0a2a4393,19,7,4,20,2,5,True
+acak,"srli x7, x20, 10",00aa5393,00aa5393,19,7,5,20,10,0,True
+acak,"auipc x7, 0x5ca89",5ca89397,5ca89397,23,7,1,17,10,46,True
+acak,"srl x22, x3, x2",0021db33,0021db33,51,22,5,3,2,0,True
+acak,"sltiu x22, x3, 873",3691bb13,3691bb13,19,22,3,3,9,27,True
+acak,"srli x22, x3, 2",0021db13,0021db13,19,22,5,3,2,0,True
+acak,"auipc x22, 0x3081b",3081bb17,3081bb17,23,22,3,3,8,24,True
+acak,"sub x21, x1, x21",41508ab3,41508ab3,51,21,0,1,21,32,True
+acak,"addi x21, x1, 977",3d108a93,3d108a93,19,21,0,1,17,30,True
+acak,"srai x21, x1, 21",4150da93,4150da93,19,21,5,1,21,32,True
+acak,"auipc x21, 0x56970",56970a97,56970a97,23,21,0,14,9,43,True
+acak,"sll x10, x13, x28",01c69533,01c69533,51,10,1,13,28,0,True
+acak,"slti x10, x13, 903",3876a513,3876a513,19,10,2,13,7,28,True
+acak,"srli x10, x13, 28",01c6d513,01c6d513,19,10,5,13,28,0,True
+acak,"auipc x10, 0x1565e",1565e517,1565e517,23,10,6,11,22,10,True
+acak,"sll x26, x28, x17",011e1d33,011e1d33,51,26,1,28,17,0,True
+acak,"xori x26, x28, -1171",b6de4d13,b6de4d13,19,26,4,28,13,91,True
+acak,"srli x26, x28, 17",011e5d13,011e5d13,19,26,5,28,17,0,True
+acak,"auipc x26, 0xc89fa",c89fad17,c89fad17,23,26,2,31,9,100,True
+acak,"xor x28, x25, x15",00fcce33,00fcce33,51,28,4,25,15,0,True
+acak,"sltiu x28, x25, 1307",51bcbe13,51bcbe13,19,28,3,25,27,40,True
+acak,"slli x28, x25, 15",00fc9e13,00fc9e13,19,28,1,25,15,0,True
+acak,"auipc x28, 0xa8908",a8908e17,a8908e17,23,28,0,1,9,84,True
+acak,"and x2, x0, x8",00807133,00807133,51,2,7,0,8,0,True
+acak,"xori x2, x0, 14",00e04113,00e04113,19,2,4,0,14,0,True
+acak,"srli x2, x0, 8",00805113,00805113,19,2,5,0,8,0,True
+acak,"auipc x2, 0x48604",48604117,48604117,23,2,4,0,6,36,True
+acak,"or x25, x3, x17",0111ecb3,0111ecb3,51,25,6,3,17,0,True
+acak,"sltiu x25, x3, -276",eec1bc93,eec1bc93,19,25,3,3,12,119,True
+acak,"srai x25, x3, 17",4111dc93,4111dc93,19,25,5,3,17,32,True
+acak,"auipc x25, 0x8194d",8194dc97,8194dc97,23,25,5,9,25,64,True
+acak,"sll x5, x23, x4",004b92b3,004b92b3,51,5,1,23,4,0,True
+acak,"sltiu x5, x23, -20",fecbb293,fecbb293,19,5,3,23,12,127,True
+acak,"srai x5, x23, 4",404bd293,404bd293,19,5,5,23,4,32,True
+acak,"auipc x5, 0xce3b5",ce3b5297,ce3b5297,23,5,5,22,3,103,True
+acak,"xor x0, x10, x17",01154033,01154033,51,0,4,10,17,0,True
+acak,"slti x0, x10, 1366",55652013,55652013,19,0,2,10,22,42,True
+acak,"slli x0, x10, 17",01151013,01151013,19,0,1,10,17,0,True
+acak,"auipc x0, 0x52b4",052b4017,052b4017,23,0,4,22,18,2,True
+acak,"xor x5, x21, x10",00aac2b3,00aac2b3,51,5,4,21,10,0,True
+acak,"xori x5, x21, 1087",43fac293,43fac293,19,5,4,21,31,33,True
+acak,"srli x5, x21, 10",00aad293,00aad293,19,5,5,21,10,0,True
+acak,"auipc x5, 0xb6732",b6732297,b6732297,23,5,2,6,7,91,True
+acak,"sub x1, x11, x8",408580b3,408580b3,51,1,0,11,8,32,True
+acak,"sltiu x1, x11, 268",10c5b093,10c5b093,19,1,3,11,12,8,True
+acak,"srli x1, x11, 8",0085d093,0085d093,19,1,5,11,8,0,True
+acak,"auipc x1, 0x1a4f1",1a4f1097,1a4f1097,23,1,1,30,4,13,True
+acak,"srl x26, x14, x26",01a75d33,01a75d33,51,26,5,14,26,0,True
+acak,"slti x26, x14, 603",25b72d13,25b72d13,19,26,2,14,27,18,True
+acak,"slli x26, x14, 26",01a71d13,01a71d13,19,26,1,14,26,0,True
+acak,"auipc x26, 0x2ddb8",2ddb8d17,2ddb8d17,23,26,0,23,29,22,True
+acak,"xor x23, x5, x17",0112cbb3,0112cbb3,51,23,4,5,17,0,True
+acak,"addi x23, x5, -1615",9b128b93,9b128b93,19,23,0,5,17,77,True
+acak,"srai x23, x5, 17",4112db93,4112db93,19,23,5,5,17,32,True
+acak,"auipc x23, 0x878f",0878fb97,0878fb97,23,23,7,17,7,4,True
+acak,"sub x15, x0, x6",406007b3,406007b3,51,15,0,0,6,32,True
+acak,"ori x15, x0, -830",cc206793,cc206793,19,15,6,0,2,102,True
+acak,"srli x15, x0, 6",00605793,00605793,19,15,5,0,6,0,True
+acak,"auipc x15, 0x51996",51996797,51996797,23,15,6,18,25,40,True
+acak,"slt x20, x16, x13",00d82a33,00d82a33,51,20,2,16,13,0,True
+acak,"andi x20, x16, -565",dcb87a13,dcb87a13,19,20,7,16,11,110,True
+acak,"srli x20, x16, 13",00d85a13,00d85a13,19,20,5,16,13,0,True
+acak,"auipc x20, 0xdbd5a",dbd5aa17,dbd5aa17,23,20,2,11,29,109,True
+acak,"and x30, x31, x24",018fff33,018fff33,51,30,7,31,24,0,True
+acak,"addi x30, x31, -1873",8aff8f13,8aff8f13,19,30,0,31,15,69,True
+acak,"srli x30, x31, 24",018fdf13,018fdf13,19,30,5,31,24,0,True
+acak,"auipc x30, 0xbb47a",bb47af17,bb47af17,23,30,2,15,20,93,True
+acak,"slt x3, x25, x27",01bca1b3,01bca1b3,51,3,2,25,27,0,True
+acak,"andi x3, x25, -625",d8fcf193,d8fcf193,19,3,7,25,15,108,True
+acak,"srai x3, x25, 27",41bcd193,41bcd193,19,3,5,25,27,32,True
+acak,"auipc x3, 0xd8d21",d8d21197,d8d21197,23,3,1,4,13,108,True
+acak,"xor x2, x7, x14",00e3c133,00e3c133,51,2,4,7,14,0,True
+acak,"slti x2, x7, -905",c773a113,c773a113,19,2,2,7,23,99,True
+acak,"srli x2, x7, 14",00e3d113,00e3d113,19,2,5,7,14,0,True
+acak,"auipc x2, 0x852b",0852b117,0852b117,23,2,3,5,5,4,True
+acak,"and x16, x31, x6",006ff833,006ff833,51,16,7,31,6,0,True
+acak,"addi x16, x31, 1272",4f8f8813,4f8f8813,19,16,0,31,24,39,True
+acak,"srli x16, x31, 6",006fd813,006fd813,19,16,5,31,6,0,True
+acak,"auipc x16, 0xd78c4",d78c4817,d78c4817,23,16,4,24,24,107,True
+acak,"sra x3, x0, x7",407051b3,407051b3,51,3,5,0,7,32,True
+acak,"andi x3, x0, -126",f8207193,f8207193,19,3,7,0,2,124,True
+acak,"slli x3, x0, 7",00701193,00701193,19,3,1,0,7,0,True
+acak,"auipc x3, 0x20b6a",20b6a197,20b6a197,23,3,2,13,11,16,True
+acak,"xor x24, x15, x23",0177cc33,0177cc33,51,24,4,15,23,0,True
+acak,"andi x24, x15, 1759",6df7fc13,6df7fc13,19,24,7,15,31,54,True
+acak,"srai x24, x15, 23",4177dc13,4177dc13,19,24,5,15,23,32,True
+acak,"auipc x24, 0xa8048",a8048c17,a8048c17,23,24,0,9,0,84,True
+acak,"and x14, x23, x29",01dbf733,01dbf733,51,14,7,23,29,0,True
+acak,"sltiu x14, x23, -1917",883bb713,883bb713,19,14,3,23,3,68,True
+acak,"slli x14, x23, 29",01db9713,01db9713,19,14,1,23,29,0,True
+acak,"auipc x14, 0xfe1c2",fe1c2717,fe1c2717,23,14,2,24,1,127,True
+acak,"xor x13, x11, x10",00a5c6b3,00a5c6b3,51,13,4,11,10,0,True
+acak,"ori x13, x11, 112",0705e693,0705e693,19,13,6,11,16,3,True
+acak,"slli x13, x11, 10",00a59693,00a59693,19,13,1,11,10,0,True
+acak,"auipc x13, 0xd9c6a",d9c6a697,d9c6a697,23,13,2,13,28,108,True
+acak,"srl x5, x21, x27",01bad2b3,01bad2b3,51,5,5,21,27,0,True
+acak,"addi x5, x21, -1363",aada8293,aada8293,19,5,0,21,13,85,True
+acak,"srli x5, x21, 27",01bad293,01bad293,19,5,5,21,27,0,True
+acak,"auipc x5, 0x41c1b",41c1b297,41c1b297,23,5,3,3,28,32,True
+acak,"sll x6, x5, x5",00529333,00529333,51,6,1,5,5,0,True
+acak,"slti x6, x5, 1035",40b2a313,40b2a313,19,6,2,5,11,32,True
+acak,"srai x6, x5, 5",4052d313,4052d313,19,6,5,5,5,32,True
+acak,"auipc x6, 0x4176e",4176e317,4176e317,23,6,6,13,23,32,True
+acak,"or x29, x1, x16",0100eeb3,0100eeb3,51,29,6,1,16,0,True
+acak,"ori x29, x1, -240",f100ee93,f100ee93,19,29,6,1,16,120,True
+acak,"srli x29, x1, 16",0100de93,0100de93,19,29,5,1,16,0,True
+acak,"auipc x29, 0x3a6a2",3a6a2e97,3a6a2e97,23,29,2,20,6,29,True
+acak,"sub x20, x11, x21",41558a33,41558a33,51,20,0,11,21,32,True
+acak,"ori x20, x11, 795",31b5ea13,31b5ea13,19,20,6,11,27,24,True
+acak,"slli x20, x11, 21",01559a13,01559a13,19,20,1,11,21,0,True
+acak,"auipc x20, 0x7b426",7b426a17,7b426a17,23,20,6,4,20,61,True
+acak,"and x31, x8, x6",00647fb3,00647fb3,51,31,7,8,6,0,True
+acak,"andi x31, x8, 165",0a547f93,0a547f93,19,31,7,8,5,5,True
+acak,"srai x31, x8, 6",40645f93,40645f93,19,31,5,8,6,32,True
+acak,"auipc x31, 0xdfd39",dfd39f97,dfd39f97,23,31,1,7,29,111,True
+acak,"or x12, x31, x24",018fe633,018fe633,51,12,6,31,24,0,True
+acak,"ori x12, x31, 1694",69efe613,69efe613,19,12,6,31,30,52,True
+acak,"srai x12, x31, 24",418fd613,418fd613,19,12,5,31,24,32,True
+acak,"auipc x12, 0x90c98",90c98617,90c98617,23,12,0,19,12,72,True
+acak,"and x28, x12, x4",00467e33,00467e33,51,28,7,12,4,0,True
+acak,"andi x28, x12, 153",09967e13,09967e13,19,28,7,12,25,4,True
+acak,"slli x28, x12, 4",00461e13,00461e13,19,28,1,12,4,0,True
+acak,"auipc x28, 0xa499c",a499ce17,a499ce17,23,28,4,19,9,82,True
+acak,"sra x17, x17, x27",41b8d8b3,41b8d8b3,51,17,5,17,27,32,True
+acak,"sltiu x17, x17, 363",16b8b893,16b8b893,19,17,3,17,11,11,True
+acak,"srai x17, x17, 27",41b8d893,41b8d893,19,17,5,17,27,32,True
+acak,"auipc x17, 0x6f9d8",6f9d8897,6f9d8897,23,17,0,27,25,55,True
+acak,"sra x17, x31, x7",407fd8b3,407fd8b3,51,17,5,31,7,32,True
+acak,"andi x17, x31, -2021",81bff893,81bff893,19,17,7,31,27,64,True
+acak,"srai x17, x31, 7",407fd893,407fd893,19,17,5,31,7,32,True
+acak,"auipc x17, 0xcf32c",cf32c897,cf32c897,23,17,4,5,19,103,True
+acak,"sltu x0, x26, x10",00ad3033,00ad3033,51,0,3,26,10,0,True
+acak,"andi x0, x26, -10",ff6d7013,ff6d7013,19,0,7,26,22,127,True
+acak,"slli x0, x26, 10",00ad1013,00ad1013,19,0,1,26,10,0,True
+acak,"auipc x0, 0xa5dec",a5dec017,a5dec017,23,0,4,29,29,82,True
+acak,"sub x30, x10, x11",40b50f33,40b50f33,51,30,0,10,11,32,True
+acak,"slti x30, x10, 762",2fa52f13,2fa52f13,19,30,2,10,26,23,True
+acak,"srli x30, x10, 11",00b55f13,00b55f13,19,30,5,10,11,0,True
+acak,"auipc x30, 0x5be20",5be20f17,5be20f17,23,30,0,4,30,45,True
+acak,"sll x29, x22, x5",005b1eb3,005b1eb3,51,29,1,22,5,0,True
+acak,"andi x29, x22, -483",e1db7e93,e1db7e93,19,29,7,22,29,112,True
+acak,"srli x29, x22, 5",005b5e93,005b5e93,19,29,5,22,5,0,True
+acak,"auipc x29, 0xcc2c4",cc2c4e97,cc2c4e97,23,29,4,24,2,102,True
+acak,"add x29, x3, x21",01518eb3,01518eb3,51,29,0,3,21,0,True
+acak,"addi x29, x3, -38",fda18e93,fda18e93,19,29,0,3,26,126,True
+acak,"srai x29, x3, 21",4151de93,4151de93,19,29,5,3,21,32,True
+acak,"auipc x29, 0xab1ff",ab1ffe97,ab1ffe97,23,29,7,31,17,85,True
+acak,"slt x9, x6, x21",015324b3,015324b3,51,9,2,6,21,0,True
+acak,"sltiu x9, x6, -353",e9f33493,e9f33493,19,9,3,6,31,116,True
+acak,"srli x9, x6, 21",01535493,01535493,19,9,5,6,21,0,True
+acak,"auipc x9, 0xf8fbd",f8fbd497,f8fbd497,23,9,5,23,15,124,True
+acak,"and x15, x9, x20",0144f7b3,0144f7b3,51,15,7,9,20,0,True
+acak,"xori x15, x9, 1869",74d4c793,74d4c793,19,15,4,9,13,58,True
+acak,"slli x15, x9, 20",01449793,01449793,19,15,1,9,20,0,True
+acak,"auipc x15, 0x6606a",6606a797,6606a797,23,15,2,13,0,51,True
+acak,"sll x16, x19, x10",00a99833,00a99833,51,16,1,19,10,0,True
+acak,"sltiu x16, x19, -1539",9fd9b813,9fd9b813,19,16,3,19,29,79,True
+acak,"srli x16, x19, 10",00a9d813,00a9d813,19,16,5,19,10,0,True
+acak,"auipc x16, 0xa4509",a4509817,a4509817,23,16,1,1,5,82,True
+acak,"sra x4, x25, x28",41ccd233,41ccd233,51,4,5,25,28,32,True
+acak,"andi x4, x25, -645",d7bcf213,d7bcf213,19,4,7,25,27,107,True
+acak,"srai x4, x25, 28",41ccd213,41ccd213,19,4,5,25,28,32,True
+acak,"auipc x4, 0x8f3a1",8f3a1217,8f3a1217,23,4,1,20,19,71,True
+acak,"sltu x0, x4, x24",01823033,01823033,51,0,3,4,24,0,True
+acak,"ori x0, x4, -759",d0926013,d0926013,19,0,6,4,9,104,True
+acak,"srli x0, x4, 24",01825013,01825013,19,0,5,4,24,0,True
+acak,"auipc x0, 0x7aa07",7aa07017,7aa07017,23,0,7,0,10,61,True
+acak,"srl x0, x18, x17",01195033,01195033,51,0,5,18,17,0,True
+acak,"xori x0, x18, -1570",9de94013,9de94013,19,0,4,18,30,78,True
+acak,"slli x0, x18, 17",01191013,01191013,19,0,1,18,17,0,True
+acak,"auipc x0, 0x1acce",1acce017,1acce017,23,0,6,25,12,13,True
+acak,"slt x4, x3, x12",00c1a233,00c1a233,51,4,2,3,12,0,True
+acak,"xori x4, x3, -266",ef61c213,ef61c213,19,4,4,3,22,119,True
+acak,"srai x4, x3, 12",40c1d213,40c1d213,19,4,5,3,12,32,True
+acak,"auipc x4, 0x9520a",9520a217,9520a217,23,4,2,1,18,74,True
+acak,"sub x22, x20, x6",406a0b33,406a0b33,51,22,0,20,6,32,True
+acak,"slti x22, x20, 883",373a2b13,373a2b13,19,22,2,20,19,27,True
+acak,"srli x22, x20, 6",006a5b13,006a5b13,19,22,5,20,6,0,True
+acak,"auipc x22, 0x96469",96469b17,96469b17,23,22,1,13,4,75,True
+acak,"slt x17, x13, x28",01c6a8b3,01c6a8b3,51,17,2,13,28,0,True
+acak,"ori x17, x13, 591",24f6e893,24f6e893,19,17,6,13,15,18,True
+acak,"srli x17, x13, 28",01c6d893,01c6d893,19,17,5,13,28,0,True
+acak,"auipc x17, 0x4b3be",4b3be897,4b3be897,23,17,6,23,19,37,True
+acak,"sll x2, x18, x30",01e91133,01e91133,51,2,1,18,30,0,True
+acak,"addi x2, x18, 628",27490113,27490113,19,2,0,18,20,19,True
+acak,"srli x2, x18, 30",01e95113,01e95113,19,2,5,18,30,0,True
+acak,"auipc x2, 0x37c10",37c10117,37c10117,23,2,0,2,28,27,True
+acak,"add x26, x21, x18",012a8d33,012a8d33,51,26,0,21,18,0,True
+acak,"addi x26, x21, 1973",7b5a8d13,7b5a8d13,19,26,0,21,21,61,True
+acak,"slli x26, x21, 18",012a9d13,012a9d13,19,26,1,21,18,0,True
+acak,"auipc x26, 0xc86ed",c86edd17,c86edd17,23,26,5,29,6,100,True
+acak,"sub x2, x19, x14",40e98133,40e98133,51,2,0,19,14,32,True
+acak,"andi x2, x19, 117",0759f113,0759f113,19,2,7,19,21,3,True
+acak,"srai x2, x19, 14",40e9d113,40e9d113,19,2,5,19,14,32,True
+acak,"auipc x2, 0x5687e",5687e117,5687e117,23,2,6,15,8,43,True
+acak,"sltu x31, x5, x4",0042bfb3,0042bfb3,51,31,3,5,4,0,True
+acak,"ori x31, x5, 1252",4e42ef93,4e42ef93,19,31,6,5,4,39,True
+acak,"srli x31, x5, 4",0042df93,0042df93,19,31,5,5,4,0,True
+acak,"auipc x31, 0xa8508",a8508f97,a8508f97,23,31,0,1,5,84,True
+acak,"sra x31, x17, x3",4038dfb3,4038dfb3,51,31,5,17,3,32,True
+acak,"sltiu x31, x17, 1868",74c8bf93,74c8bf93,19,31,3,17,12,58,True
+acak,"slli x31, x17, 3",00389f93,00389f93,19,31,1,17,3,0,True
+acak,"auipc x31, 0xcc5b0",cc5b0f97,cc5b0f97,23,31,0,22,5,102,True
+acak,"or x14, x1, x5",0050e733,0050e733,51,14,6,1,5,0,True
+acak,"sltiu x14, x1, 217",0d90b713,0d90b713,19,14,3,1,25,6,True
+acak,"srai x14, x1, 5",4050d713,4050d713,19,14,5,1,5,32,True
+acak,"auipc x14, 0x9dd03",9dd03717,9dd03717,23,14,3,0,29,78,True
+acak,"slt x2, x17, x18",0128a133,0128a133,51,2,2,17,18,0,True
+acak,"slti x2, x17, -175",f518a113,f518a113,19,2,2,17,17,122,True
+acak,"srai x2, x17, 18",4128d113,4128d113,19,2,5,17,18,32,True
+acak,"auipc x2, 0x5f2c5",5f2c5117,5f2c5117,23,2,5,24,18,47,True
+acak,"srl x16, x17, x10",00a8d833,00a8d833,51,16,5,17,10,0,True
+acak,"sltiu x16, x17, -165",f5b8b813,f5b8b813,19,16,3,17,27,122,True
+acak,"slli x16, x17, 10",00a89813,00a89813,19,16,1,17,10,0,True
+acak,"auipc x16, 0xf574f",f574f817,f574f817,23,16,7,9,23,122,True
+acak,"sub x12, x4, x7",40720633,40720633,51,12,0,4,7,32,True
+acak,"slti x12, x4, 1283",50322613,50322613,19,12,2,4,3,40,True
+acak,"srli x12, x4, 7",00725613,00725613,19,12,5,4,7,0,True
+acak,"auipc x12, 0x7f423",7f423617,7f423617,23,12,3,4,20,63,True
+acak,"sltu x7, x0, x23",017033b3,017033b3,51,7,3,0,23,0,True
+acak,"slti x7, x0, 891",37b02393,37b02393,19,7,2,0,27,27,True
+acak,"srai x7, x0, 23",41705393,41705393,19,7,5,0,23,32,True
+acak,"auipc x7, 0xbf454",bf454397,bf454397,23,7,4,10,20,95,True
+acak,"xor x7, x16, x10",00a843b3,00a843b3,51,7,4,16,10,0,True
+acak,"slti x7, x16, 144",09082393,09082393,19,7,2,16,16,4,True
+acak,"srli x7, x16, 10",00a85393,00a85393,19,7,5,16,10,0,True
+acak,"auipc x7, 0xfe957",fe957397,fe957397,23,7,7,10,9,127,True
+acak,"or x10, x8, x9",00946533,00946533,51,10,6,8,9,0,True
+acak,"xori x10, x8, -780",cf444513,cf444513,19,10,4,8,20,103,True
+acak,"srli x10, x8, 9",00945513,00945513,19,10,5,8,9,0,True
+acak,"auipc x10, 0xd91e",0d91e517,0d91e517,23,10,6,3,25,6,True
+acak,"or x5, x8, x9",009462b3,009462b3,51,5,6,8,9,0,True
+acak,"addi x5, x8, -1582",9d240293,9d240293,19,5,0,8,18,78,True
+acak,"srai x5, x8, 9",40945293,40945293,19,5,5,8,9,32,True
+acak,"auipc x5, 0x2f69d",2f69d297,2f69d297,23,5,5,19,22,23,True
+acak,"sltu x19, x26, x4",004d39b3,004d39b3,51,19,3,26,4,0,True
+acak,"addi x19, x26, -5",ffbd0993,ffbd0993,19,19,0,26,27,127,True
+acak,"srli x19, x26, 4",004d5993,004d5993,19,19,5,26,4,0,True
+acak,"auipc x19, 0xeb721",eb721997,eb721997,23,19,1,4,23,117,True
+acak,"xor x22, x20, x16",010a4b33,010a4b33,51,22,4,20,16,0,True
+acak,"addi x22, x20, -1972",84ca0b13,84ca0b13,19,22,0,20,12,66,True
+acak,"srai x22, x20, 16",410a5b13,410a5b13,19,22,5,20,16,32,True
+acak,"auipc x22, 0x4e6a1",4e6a1b17,4e6a1b17,23,22,1,20,6,39,True
+acak,"slt x17, x9, x30",01e4a8b3,01e4a8b3,51,17,2,9,30,0,True
+acak,"sltiu x17, x9, -1993",8374b893,8374b893,19,17,3,9,23,65,True
+acak,"srli x17, x9, 30",01e4d893,01e4d893,19,17,5,9,30,0,True
+acak,"auipc x17, 0x74f66",74f66897,74f66897,23,17,6,12,15,58,True
+acak,"sub x14, x27, x5",405d8733,405d8733,51,14,0,27,5,32,True
+acak,"andi x14, x27, 1121",461df713,461df713,19,14,7,27,1,35,True
+acak,"slli x14, x27, 5",005d9713,005d9713,19,14,1,27,5,0,True
+acak,"auipc x14, 0x339a1",339a1717,339a1717,23,14,1,20,25,25,True
+acak,"slt x12, x21, x25",019aa633,019aa633,51,12,2,21,25,0,True
+acak,"sltiu x12, x21, -1689",967ab613,967ab613,19,12,3,21,7,75,True
+acak,"srli x12, x21, 25",019ad613,019ad613,19,12,5,21,25,0,True
+acak,"auipc x12, 0x7149f",7149f617,7149f617,23,12,7,19,20,56,True
+acak,"sra x21, x10, x5",40555ab3,40555ab3,51,21,5,10,5,32,True
+acak,"addi x21, x10, -766",d0250a93,d0250a93,19,21,0,10,2,104,True
+acak,"srli x21, x10, 5",00555a93,00555a93,19,21,5,10,5,0,True
+acak,"auipc x21, 0xda583",da583a97,da583a97,23,21,3,16,5,109,True
+acak,"sltu x7, x11, x16",0105b3b3,0105b3b3,51,7,3,11,16,0,True
+acak,"slti x7, x11, -69",fbb5a393,fbb5a393,19,7,2,11,27,125,True
+acak,"srai x7, x11, 16",4105d393,4105d393,19,7,5,11,16,32,True
+acak,"auipc x7, 0xa494a",a494a397,a494a397,23,7,2,9,9,82,True
+acak,"srl x13, x26, x29",01dd56b3,01dd56b3,51,13,5,26,29,0,True
+acak,"slti x13, x26, 501",1f5d2693,1f5d2693,19,13,2,26,21,15,True
+acak,"srai x13, x26, 29",41dd5693,41dd5693,19,13,5,26,29,32,True
+acak,"auipc x13, 0xd9890",d9890697,d9890697,23,13,0,18,24,108,True
+acak,"slt x19, x16, x17",011829b3,011829b3,51,19,2,16,17,0,True
+acak,"ori x19, x16, 1035",40b86993,40b86993,19,19,6,16,11,32,True
+acak,"slli x19, x16, 17",01181993,01181993,19,19,1,16,17,0,True
+acak,"auipc x19, 0xdb49d",db49d997,db49d997,23,19,5,19,20,109,True
+acak,"or x4, x28, x10",00ae6233,00ae6233,51,4,6,28,10,0,True
+acak,"ori x4, x28, 1959",7a7e6213,7a7e6213,19,4,6,28,7,61,True
+acak,"srai x4, x28, 10",40ae5213,40ae5213,19,4,5,28,10,32,True
+acak,"auipc x4, 0x143d9",143d9217,143d9217,23,4,1,27,3,10,True
+acak,"or x28, x6, x23",01736e33,01736e33,51,28,6,6,23,0,True
+acak,"sltiu x28, x6, -1146",b8633e13,b8633e13,19,28,3,6,6,92,True
+acak,"srai x28, x6, 23",41735e13,41735e13,19,28,5,6,23,32,True
+acak,"auipc x28, 0xf5c27",f5c27e17,f5c27e17,23,28,7,4,28,122,True
+acak,"srl x8, x9, x13",00d4d433,00d4d433,51,8,5,9,13,0,True
+acak,"sltiu x8, x9, 544",2204b413,2204b413,19,8,3,9,0,17,True
+acak,"slli x8, x9, 13",00d49413,00d49413,19,8,1,9,13,0,True
+acak,"auipc x8, 0x4ba05",4ba05417,4ba05417,23,8,5,0,26,37,True
+acak,"xor x12, x21, x16",010ac633,010ac633,51,12,4,21,16,0,True
+acak,"andi x12, x21, -786",ceeaf613,ceeaf613,19,12,7,21,14,103,True
+acak,"srai x12, x21, 16",410ad613,410ad613,19,12,5,21,16,32,True
+acak,"auipc x12, 0x43367",43367617,43367617,23,12,7,12,19,33,True
+acak,"sll x17, x27, x31",01fd98b3,01fd98b3,51,17,1,27,31,0,True
+acak,"slti x17, x27, -459",e35da893,e35da893,19,17,2,27,21,113,True
+acak,"srai x17, x27, 31",41fdd893,41fdd893,19,17,5,27,31,32,True
+acak,"auipc x17, 0x9d84c",9d84c897,9d84c897,23,17,4,9,24,78,True
+acak,"xor x27, x20, x26",01aa4db3,01aa4db3,51,27,4,20,26,0,True
+acak,"sltiu x27, x20, 1068",42ca3d93,42ca3d93,19,27,3,20,12,33,True
+acak,"slli x27, x20, 26",01aa1d93,01aa1d93,19,27,1,20,26,0,True
+acak,"auipc x27, 0x6e0aa",6e0aad97,6e0aad97,23,27,2,21,0,55,True
+acak,"sll x0, x8, x7",00741033,00741033,51,0,1,8,7,0,True
+acak,"slti x0, x8, 170",0aa42013,0aa42013,19,0,2,8,10,5,True
+acak,"srli x0, x8, 7",00745013,00745013,19,0,5,8,7,0,True
+acak,"auipc x0, 0x7726",07726017,07726017,23,0,6,4,23,3,True
+acak,"sltu x30, x31, x0",000fbf33,000fbf33,51,30,3,31,0,0,True
+acak,"addi x30, x31, 1945",799f8f13,799f8f13,19,30,0,31,25,60,True
+acak,"srai x30, x31, 0",400fdf13,400fdf13,19,30,5,31,0,32,True
+acak,"auipc x30, 0x9bf30",9bf30f17,9bf30f17,23,30,0,6,31,77,True
+acak,"slt x29, x14, x28",01c72eb3,01c72eb3,51,29,2,14,28,0,True
+acak,"xori x29, x14, -235",f1574e93,f1574e93,19,29,4,14,21,120,True
+acak,"slli x29, x14, 28",01c71e93,01c71e93,19,29,1,14,28,0,True
+acak,"auipc x29, 0xa5fdc",a5fdce97,a5fdce97,23,29,4,27,31,82,True
+acak,"and x15, x19, x31",01f9f7b3,01f9f7b3,51,15,7,19,31,0,True
+acak,"sltiu x15, x19, 1118",45e9b793,45e9b793,19,15,3,19,30,34,True
+acak,"srli x15, x19, 31",01f9d793,01f9d793,19,15,5,19,31,0,True
+acak,"auipc x15, 0x4f3f8",4f3f8797,4f3f8797,23,15,0,31,19,39,True
+acak,"and x21, x25, x16",010cfab3,010cfab3,51,21,7,25,16,0,True
+acak,"andi x21, x25, -1796",8fccfa93,8fccfa93,19,21,7,25,28,71,True
+acak,"srai x21, x25, 16",410cda93,410cda93,19,21,5,25,16,32,True
+acak,"auipc x21, 0xd6b3c",d6b3ca97,d6b3ca97,23,21,4,7,11,107,True
+acak,"slt x20, x14, x13",00d72a33,00d72a33,51,20,2,14,13,0,True
+acak,"addi x20, x14, -603",da570a13,da570a13,19,20,0,14,5,109,True
+acak,"srai x20, x14, 13",40d75a13,40d75a13,19,20,5,14,13,32,True
+acak,"auipc x20, 0x7ac78",7ac78a17,7ac78a17,23,20,0,15,12,61,True
+acak,"sub x17, x20, x14",40ea08b3,40ea08b3,51,17,0,20,14,32,True
+acak,"ori x17, x20, 1555",613a6893,613a6893,19,17,6,20,19,48,True
+acak,"srli x17, x20, 14",00ea5893,00ea5893,19,17,5,20,14,0,True
+acak,"auipc x17, 0xf45e0",f45e0897,f45e0897,23,17,0,28,5,122,True
+acak,"and x20, x24, x10",00ac7a33,00ac7a33,51,20,7,24,10,0,True
+acak,"slti x20, x24, 1315",523c2a13,523c2a13,19,20,2,24,3,41,True
+acak,"srli x20, x24, 10",00ac5a13,00ac5a13,19,20,5,24,10,0,True
+acak,"auipc x20, 0x5d356",5d356a17,5d356a17,23,20,6,10,19,46,True
+acak,"slt x13, x15, x6",0067a6b3,0067a6b3,51,13,2,15,6,0,True
+acak,"xori x13, x15, 1999",7cf7c693,7cf7c693,19,13,4,15,15,62,True
+acak,"slli x13, x15, 6",00679693,00679693,19,13,1,15,6,0,True
+acak,"auipc x13, 0x70b76",70b76697,70b76697,23,13,6,14,11,56,True
+acak,"or x10, x14, x6",00676533,00676533,51,10,6,14,6,0,True
+acak,"slti x10, x14, 428",1ac72513,1ac72513,19,10,2,14,12,13,True
+acak,"srai x10, x14, 6",40675513,40675513,19,10,5,14,6,32,True
+acak,"auipc x10, 0x6c337",6c337517,6c337517,23,10,7,6,3,54,True
+acak,"sll x14, x26, x14",00ed1733,00ed1733,51,14,1,26,14,0,True
+acak,"xori x14, x26, 783",30fd4713,30fd4713,19,14,4,26,15,24,True
+acak,"srai x14, x26, 14",40ed5713,40ed5713,19,14,5,26,14,32,True
+acak,"auipc x14, 0xc7008",c7008717,c7008717,23,14,0,1,16,99,True
+acak,"slt x20, x12, x16",01062a33,01062a33,51,20,2,12,16,0,True
+acak,"addi x20, x12, -1363",aad60a13,aad60a13,19,20,0,12,13,85,True
+acak,"srai x20, x12, 16",41065a13,41065a13,19,20,5,12,16,32,True
+acak,"auipc x20, 0xe9c36",e9c36a17,e9c36a17,23,20,6,6,28,116,True
+acak,"sll x21, x15, x5",00579ab3,00579ab3,51,21,1,15,5,0,True
+acak,"andi x21, x15, -831",cc17fa93,cc17fa93,19,21,7,15,1,102,True
+acak,"srai x21, x15, 5",4057da93,4057da93,19,21,5,15,5,32,True
+acak,"auipc x21, 0x275c6",275c6a97,275c6a97,23,21,6,24,21,19,True

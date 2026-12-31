@@ -1,0 +1,106 @@
+LATIHAN  : RTL7-001 - Register PC: reset asinkron dan tepi naik
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 7001
+SHA256   : 5b602826072124f6fbe45d773b54573b9fdbc3bae072da68fb7ca6bee1c84365  CH07/rtl/edurv32_pc.sv
+SHA256   : 88dd5c7582eb55dc90579d6099158798fa6fe549e6245ad39a5363a9a743d26f  CH07/tb/tb_pc.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL7-001: 850 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> reset sinkron: tidak bekerja tanpa clock | FAIL t=13 reset asinkron tanpa tepi clock: rst_ni=0 next=12345678 pc=12345678 harap=00000000
+  [OK   ] gelombang -> evidence/chapter07/RTL7-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> PC menambah 4 pada next PC yang sudah jadi | FAIL t=36 tepi pertama sesudah reset: rst_ni=1 next=00000004 pc=00000008 harap=00000004
+  [OK   ] mutan M3 FAIL -> PC berubah di tepi turun | FAIL t=31 reset dilepas, belum ada tepi: rst_ni=1 next=00000004 pc=00000004 harap=00000000
+  [OK   ] mutan M4 FAIL -> alamat reset 4, bukan 0 | FAIL t=13 reset asinkron tanpa tepi clock: rst_ni=0 next=12345678 pc=00000004 harap=00000000
+  [OK   ] PASS setelah repair -> PASS RTL7-001: 850 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH07/model/control_flow_model.py pc evidence/chapter07/RTL7-001_vektor.txt 7001 200
+211 vektor -> evidence/chapter07/RTL7-001_vektor.txt (seed 7001)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_pc -o build/CH07/RTL7-001/bersih.vvp CH07/rtl/edurv32_pc.sv CH07/tb/tb_pc.sv
+$ vvp -n build/CH07/RTL7-001/bersih.vvp +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt
+PASS RTL7-001: 850 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2158 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_pc CH07/rtl/edurv32_pc.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH07/rtl/edurv32_pc.sv; hierarchy -check -top edurv32_pc; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_pc; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH07/RTL7-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_pc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       66 wire bits
+        4 public wires
+       66 public wire bits
+        4 ports
+       66 port bits
+       32 cells
+       32   $_DFF_PN0_
+
+== MUTAN M1: reset sinkron: tidak bekerja tanpa clock ==
+berkas  : edurv32_pc.sv
+semula  : always_ff @(posedge clk_i or negedge rst_ni)
+menjadi : always_ff @(posedge clk_i)
+$ iverilog -g2012 -Wall -Itools -s tb_pc -o build/CH07/RTL7-001/M1.vvp build/CH07/RTL7-001/M1/edurv32_pc.sv CH07/tb/tb_pc.sv
+$ vvp -n build/CH07/RTL7-001/M1.vvp +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt +vcd=build/CH07/RTL7-001/M1.vcd
+FAIL t=13 reset asinkron tanpa tepi clock: rst_ni=0 next=12345678 pc=12345678 harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 13  Scope: tb_pc.gagal
+[kode keluar 1]
+gelombang: evidence/chapter07/RTL7-001_M1_gelombang.svg
+
+== MUTAN M2: PC menambah 4 pada next PC yang sudah jadi ==
+berkas  : edurv32_pc.sv
+semula  : pc_o <= next_pc_i;
+menjadi : pc_o <= next_pc_i + 32'd4;
+$ iverilog -g2012 -Wall -Itools -s tb_pc -o build/CH07/RTL7-001/M2.vvp build/CH07/RTL7-001/M2/edurv32_pc.sv CH07/tb/tb_pc.sv
+$ vvp -n build/CH07/RTL7-001/M2.vvp +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt
+FAIL t=36 tepi pertama sesudah reset: rst_ni=1 next=00000004 pc=00000008 harap=00000004
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_pc.gagal
+[kode keluar 1]
+
+== MUTAN M3: PC berubah di tepi turun ==
+berkas  : edurv32_pc.sv
+semula  : @(posedge clk_i or
+menjadi : @(negedge clk_i or
+$ iverilog -g2012 -Wall -Itools -s tb_pc -o build/CH07/RTL7-001/M3.vvp build/CH07/RTL7-001/M3/edurv32_pc.sv CH07/tb/tb_pc.sv
+$ vvp -n build/CH07/RTL7-001/M3.vvp +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt
+FAIL t=31 reset dilepas, belum ada tepi: rst_ni=1 next=00000004 pc=00000004 harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 31  Scope: tb_pc.gagal
+[kode keluar 1]
+
+== MUTAN M4: alamat reset 4, bukan 0 ==
+berkas  : edurv32_pc.sv
+semula  : PC_RESET = 32'h0000_0000
+menjadi : PC_RESET = 32'h0000_0004
+$ iverilog -g2012 -Wall -Itools -s tb_pc -o build/CH07/RTL7-001/M4.vvp build/CH07/RTL7-001/M4/edurv32_pc.sv CH07/tb/tb_pc.sv
+$ vvp -n build/CH07/RTL7-001/M4.vvp +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt
+FAIL t=13 reset asinkron tanpa tepi clock: rst_ni=0 next=12345678 pc=00000004 harap=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 13  Scope: tb_pc.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_pc -o build/CH07/RTL7-001/repair.vvp CH07/rtl/edurv32_pc.sv CH07/tb/tb_pc.sv
+$ vvp -n build/CH07/RTL7-001/repair.vvp +seed=7001 +vec=evidence/chapter07/RTL7-001_vektor.txt
+PASS RTL7-001: 850 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 2158 (1s)
+[kode keluar 0]

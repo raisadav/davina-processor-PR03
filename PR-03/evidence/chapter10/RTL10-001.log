@@ -1,0 +1,161 @@
+LATIHAN  : RTL10-001 - Decode instruksi memori
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : c8bf3f5d0279e3c77e57ebea63545b0f466a27025dbd6add5101c2e0e82e85bd  CH10/rtl/edurv32_mem_decode.sv
+SHA256   : 0857ac373b7a6627b42bf4c94e5a269aeba02dfae3abfbbc7045d90df19747af  CH10/tb/tb_mem_decode.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL10-001: 1024 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> funct3 110 (LWU) diterima | FAIL t=305 LOAD? opcode=0000011 f3=110 dapat load/store=10 size=2 uns/sup/ill=110 harap 10 0 001
+  [OK   ] gelombang -> evidence/chapter10/RTL10-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> store menerima funct3 bertanda unsigned | FAIL t=2845 STORE? opcode=0100011 f3=100 dapat load/store=01 size=0 uns/sup/ill=010 harap 01 0 001
+  [OK   ] mutan M3 FAIL -> LBU/LHU dianggap bertanda | FAIL t=285 LBU opcode=0000011 f3=100 dapat load/store=10 size=0 uns/sup/ill=010 harap 10 0 110
+  [OK   ] PASS setelah repair -> PASS RTL10-001: 1024 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH10/model/memori_model.py decode build/CH10_decode.txt 0 0
+1024 vektor -> build/CH10_decode.txt (seed 0)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mem_decode -o build/CH10/RTL10-001/bersih.vvp CH10/rtl/edurv32_mem_decode.sv CH10/tb/tb_mem_decode.sv
+CH10/rtl/edurv32_mem_decode.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'funct3_i[2:0]').
+$ vvp -n build/CH10/RTL10-001/bersih.vvp  +vec=build/CH10_decode.txt
+TABEL LB     opcode=0000011 funct3=000 load/store=10 size=0 unsigned=0 supported=1 illegal=0
+TABEL LH     opcode=0000011 funct3=001 load/store=10 size=1 unsigned=0 supported=1 illegal=0
+TABEL LW     opcode=0000011 funct3=010 load/store=10 size=2 unsigned=0 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=011 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LBU    opcode=0000011 funct3=100 load/store=10 size=0 unsigned=1 supported=1 illegal=0
+TABEL LHU    opcode=0000011 funct3=101 load/store=10 size=1 unsigned=1 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=110 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LOAD?  opcode=0000011 funct3=111 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL SB     opcode=0100011 funct3=000 load/store=01 size=0 unsigned=0 supported=1 illegal=0
+TABEL SH     opcode=0100011 funct3=001 load/store=01 size=1 unsigned=0 supported=1 illegal=0
+TABEL SW     opcode=0100011 funct3=010 load/store=01 size=2 unsigned=0 supported=1 illegal=0
+TABEL STORE? opcode=0100011 funct3=011 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=100 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=101 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=110 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=111 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+PASS RTL10-001: 1024 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10240 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mem_decode CH10/rtl/edurv32_mem_decode.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH10/rtl/edurv32_mem_decode.sv; hierarchy -check -top edurv32_mem_decode; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mem_decode; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH10/RTL10-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mem_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       21 wires
+       30 wire bits
+        8 public wires
+       17 public wire bits
+        8 ports
+       17 port bits
+       20 cells
+        3   $_ANDNOT_
+        7   $_AND_
+        4   $_NAND_
+        3   $_NOR_
+        1   $_NOT_
+        1   $_ORNOT_
+        1   $_OR_
+
+== MUTAN M1: funct3 110 (LWU) diterima ==
+berkas  : edurv32_mem_decode.sv
+semula  : lebar_sah && (funct3_i != 3'b110)
+menjadi : lebar_sah
+$ iverilog -g2012 -Wall -Itools -s tb_mem_decode -o build/CH10/RTL10-001/M1.vvp build/CH10/RTL10-001/M1/edurv32_mem_decode.sv CH10/tb/tb_mem_decode.sv
+build/CH10/RTL10-001/M1/edurv32_mem_decode.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'funct3_i[2:0]').
+$ vvp -n build/CH10/RTL10-001/M1.vvp  +vec=build/CH10_decode.txt +vcd=build/CH10/RTL10-001/M1.vcd
+TABEL LB     opcode=0000011 funct3=000 load/store=10 size=0 unsigned=0 supported=1 illegal=0
+TABEL LH     opcode=0000011 funct3=001 load/store=10 size=1 unsigned=0 supported=1 illegal=0
+TABEL LW     opcode=0000011 funct3=010 load/store=10 size=2 unsigned=0 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=011 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LBU    opcode=0000011 funct3=100 load/store=10 size=0 unsigned=1 supported=1 illegal=0
+TABEL LHU    opcode=0000011 funct3=101 load/store=10 size=1 unsigned=1 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=110 load/store=10 size=2 unsigned=1 supported=1 illegal=0
+FAIL t=305 LOAD? opcode=0000011 f3=110 dapat load/store=10 size=2 uns/sup/ill=110 harap 10 0 001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 305  Scope: tb_mem_decode.gagal
+[kode keluar 1]
+gelombang: evidence/chapter10/RTL10-001_M1_gelombang.svg
+
+== MUTAN M2: store menerima funct3 bertanda unsigned ==
+berkas  : edurv32_mem_decode.sv
+semula  : lebar_sah && !funct3_i[2]
+menjadi : lebar_sah
+$ iverilog -g2012 -Wall -Itools -s tb_mem_decode -o build/CH10/RTL10-001/M2.vvp build/CH10/RTL10-001/M2/edurv32_mem_decode.sv CH10/tb/tb_mem_decode.sv
+$ vvp -n build/CH10/RTL10-001/M2.vvp  +vec=build/CH10_decode.txt
+TABEL LB     opcode=0000011 funct3=000 load/store=10 size=0 unsigned=0 supported=1 illegal=0
+TABEL LH     opcode=0000011 funct3=001 load/store=10 size=1 unsigned=0 supported=1 illegal=0
+TABEL LW     opcode=0000011 funct3=010 load/store=10 size=2 unsigned=0 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=011 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LBU    opcode=0000011 funct3=100 load/store=10 size=0 unsigned=1 supported=1 illegal=0
+TABEL LHU    opcode=0000011 funct3=101 load/store=10 size=1 unsigned=1 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=110 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LOAD?  opcode=0000011 funct3=111 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL SB     opcode=0100011 funct3=000 load/store=01 size=0 unsigned=0 supported=1 illegal=0
+TABEL SH     opcode=0100011 funct3=001 load/store=01 size=1 unsigned=0 supported=1 illegal=0
+TABEL SW     opcode=0100011 funct3=010 load/store=01 size=2 unsigned=0 supported=1 illegal=0
+TABEL STORE? opcode=0100011 funct3=011 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=100 load/store=01 size=0 unsigned=0 supported=1 illegal=0
+FAIL t=2845 STORE? opcode=0100011 f3=100 dapat load/store=01 size=0 uns/sup/ill=010 harap 01 0 001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 2845  Scope: tb_mem_decode.gagal
+[kode keluar 1]
+
+== MUTAN M3: LBU/LHU dianggap bertanda ==
+berkas  : edurv32_mem_decode.sv
+semula  : supported_o && is_load_o && funct3_i[2]
+menjadi : 1'b0
+$ iverilog -g2012 -Wall -Itools -s tb_mem_decode -o build/CH10/RTL10-001/M3.vvp build/CH10/RTL10-001/M3/edurv32_mem_decode.sv CH10/tb/tb_mem_decode.sv
+build/CH10/RTL10-001/M3/edurv32_mem_decode.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'funct3_i[2:0]').
+$ vvp -n build/CH10/RTL10-001/M3.vvp  +vec=build/CH10_decode.txt
+TABEL LB     opcode=0000011 funct3=000 load/store=10 size=0 unsigned=0 supported=1 illegal=0
+TABEL LH     opcode=0000011 funct3=001 load/store=10 size=1 unsigned=0 supported=1 illegal=0
+TABEL LW     opcode=0000011 funct3=010 load/store=10 size=2 unsigned=0 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=011 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LBU    opcode=0000011 funct3=100 load/store=10 size=0 unsigned=0 supported=1 illegal=0
+FAIL t=285 LBU opcode=0000011 f3=100 dapat load/store=10 size=0 uns/sup/ill=010 harap 10 0 110
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 285  Scope: tb_mem_decode.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mem_decode -o build/CH10/RTL10-001/repair.vvp CH10/rtl/edurv32_mem_decode.sv CH10/tb/tb_mem_decode.sv
+CH10/rtl/edurv32_mem_decode.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'funct3_i[2:0]').
+$ vvp -n build/CH10/RTL10-001/repair.vvp  +vec=build/CH10_decode.txt
+TABEL LB     opcode=0000011 funct3=000 load/store=10 size=0 unsigned=0 supported=1 illegal=0
+TABEL LH     opcode=0000011 funct3=001 load/store=10 size=1 unsigned=0 supported=1 illegal=0
+TABEL LW     opcode=0000011 funct3=010 load/store=10 size=2 unsigned=0 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=011 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LBU    opcode=0000011 funct3=100 load/store=10 size=0 unsigned=1 supported=1 illegal=0
+TABEL LHU    opcode=0000011 funct3=101 load/store=10 size=1 unsigned=1 supported=1 illegal=0
+TABEL LOAD?  opcode=0000011 funct3=110 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL LOAD?  opcode=0000011 funct3=111 load/store=10 size=0 unsigned=0 supported=0 illegal=1
+TABEL SB     opcode=0100011 funct3=000 load/store=01 size=0 unsigned=0 supported=1 illegal=0
+TABEL SH     opcode=0100011 funct3=001 load/store=01 size=1 unsigned=0 supported=1 illegal=0
+TABEL SW     opcode=0100011 funct3=010 load/store=01 size=2 unsigned=0 supported=1 illegal=0
+TABEL STORE? opcode=0100011 funct3=011 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=100 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=101 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=110 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+TABEL STORE? opcode=0100011 funct3=111 load/store=01 size=0 unsigned=0 supported=0 illegal=1
+PASS RTL10-001: 1024 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10240 (1s)
+[kode keluar 0]

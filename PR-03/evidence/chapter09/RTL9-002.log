@@ -1,0 +1,116 @@
+LATIHAN  : RTL9-002 - Assertion status dan keamanan commit
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 7c280122a1320e55afd9125f236fef194988fba43b15d74047b94e0b33a1d7f8  CH09/rtl/edurv32_control_unit.sv
+SHA256   : 1d48c832b0b0b68eea07751835d80fa7112d2f475d20b6c49e61c15e12cea998  CH09/assertions/kontrol_invariants.sv
+SHA256   : e9d363e1534c0e4e1a0e1e58fa7b68e709a4965272874e6890391bc8f3efcda6  CH09/tb/tb_kontrol_status.sv
+
+RINGKASAN
+  [OK   ] PASS awal -> PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> BRANCH menulis rd | FAIL t=199 invariant p_branch: opcode=1100011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=100
+  [OK   ] gelombang -> evidence/chapter09/RTL9-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> LOAD dianggap ilegal | FAIL t=7 invariant p_tunda: opcode=0000011 f3=000 sup/def/ill=001 we=0 wb=0 kelas=000
+  [OK   ] mutan M3 FAIL -> JAL tidak menulis PC+4 | FAIL t=223 invariant p_link: opcode=1101111 f3=000 sup/def/ill=100 we=1 wb=0 kelas=010
+  [OK   ] mutan M4 FAIL -> OP-IMM memakai rs2 | FAIL t=4135 invariant p_opimm: opcode=0010011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=000
+  [OK   ] PASS setelah repair -> PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_kontrol_status -o build/CH09/RTL9-002/bersih.vvp CH09/rtl/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+CH09/rtl/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-002/bersih.vvp
+supported 2240, deferred 2048, illegal 61248 dari 65536 kombinasi
+PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 131072 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_control_unit CH09/rtl/edurv32_control_unit.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH09/rtl/edurv32_control_unit.sv; hierarchy -check -top edurv32_control_unit; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_control_unit; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH09/RTL9-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_control_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       56 wires
+       74 wire bits
+       17 public wires
+       35 public wire bits
+       17 ports
+       35 port bits
+       56 cells
+       11   $_ANDNOT_
+       22   $_AND_
+        7   $_NAND_
+        4   $_NOR_
+        1   $_NOT_
+        5   $_ORNOT_
+        6   $_OR_
+
+== MUTAN M1: BRANCH menulis rd ==
+berkas  : edurv32_control_unit.sv
+semula  : imm_kind_o  = IMM_B;
+menjadi : imm_kind_o  = IMM_B; rf_we_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_kontrol_status -o build/CH09/RTL9-002/M1.vvp build/CH09/RTL9-002/M1/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+build/CH09/RTL9-002/M1/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-002/M1.vvp   +vcd=build/CH09/RTL9-002/M1.vcd
+FAIL t=199 invariant p_branch: opcode=1100011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=100
+FATAL: CH09/assertions/kontrol_invariants.sv:21: invariant kontrol dilanggar
+       Time: 199  Scope: tb_kontrol_status.inv.langgar
+[kode keluar 1]
+gelombang: evidence/chapter09/RTL9-002_M1_gelombang.svg
+
+== MUTAN M2: LOAD dianggap ilegal ==
+berkas  : edurv32_control_unit.sv
+semula  : OPC_LOAD:  deferred_o = 1'b1;
+menjadi : OPC_LOAD:  illegal_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_kontrol_status -o build/CH09/RTL9-002/M2.vvp build/CH09/RTL9-002/M2/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+build/CH09/RTL9-002/M2/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-002/M2.vvp
+FAIL t=7 invariant p_tunda: opcode=0000011 f3=000 sup/def/ill=001 we=0 wb=0 kelas=000
+FATAL: CH09/assertions/kontrol_invariants.sv:21: invariant kontrol dilanggar
+       Time: 7  Scope: tb_kontrol_status.inv.langgar
+[kode keluar 1]
+
+== MUTAN M3: JAL tidak menulis PC+4 ==
+berkas  : edurv32_control_unit.sv
+semula  : is_jal_o = 1'b1; wb_sel_o = WB_LINK;
+menjadi : is_jal_o = 1'b1; wb_sel_o = WB_ALU;
+$ iverilog -g2012 -Wall -Itools -s tb_kontrol_status -o build/CH09/RTL9-002/M3.vvp build/CH09/RTL9-002/M3/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+build/CH09/RTL9-002/M3/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-002/M3.vvp
+FAIL t=223 invariant p_link: opcode=1101111 f3=000 sup/def/ill=100 we=1 wb=0 kelas=010
+FATAL: CH09/assertions/kontrol_invariants.sv:21: invariant kontrol dilanggar
+       Time: 223  Scope: tb_kontrol_status.inv.langgar
+[kode keluar 1]
+
+== MUTAN M4: OP-IMM memakai rs2 ==
+berkas  : edurv32_control_unit.sv
+semula  : alu_b_sel_o = 1'b1;                                          // B = immediate I
+menjadi : alu_b_sel_o = 1'b0;
+$ iverilog -g2012 -Wall -Itools -s tb_kontrol_status -o build/CH09/RTL9-002/M4.vvp build/CH09/RTL9-002/M4/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+build/CH09/RTL9-002/M4/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-002/M4.vvp
+FAIL t=4135 invariant p_opimm: opcode=0010011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=000
+FATAL: CH09/assertions/kontrol_invariants.sv:21: invariant kontrol dilanggar
+       Time: 4135  Scope: tb_kontrol_status.inv.langgar
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_kontrol_status -o build/CH09/RTL9-002/repair.vvp CH09/rtl/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+CH09/rtl/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-002/repair.vvp
+supported 2240, deferred 2048, illegal 61248 dari 65536 kombinasi
+PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 131072 (1s)
+[kode keluar 0]

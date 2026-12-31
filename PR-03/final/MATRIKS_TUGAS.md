@@ -1,4 +1,4 @@
-# Matriks tugas asli, Hari 1
+# Matriks tugas asli, Hari 1 dan 2
 
 Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompokan, jadi yang dihitung di sini adalah setiap tugas asli di buku. DONE berarti buktinya ada dan pemeriksaannya lulus: untuk RTL termasuk mutan yang gagal dan PASS setelah repair.
 
@@ -14,7 +14,7 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | Daftar batasan lingkungan | DONE | [OPEN_NOT_RUN.md](../final/OPEN_NOT_RUN.md) |
 | Reproduksi di folder bersih | DONE | [REPRODUKSI.log](../evidence/chapter00/REPRODUKSI.log) |
 | Repositori dan commit baseline | OPEN, Davina | [OPEN_NOT_RUN.md](../final/OPEN_NOT_RUN.md) |
-| Confidence check | jawaban tertulis 16 dari 16; pernyataan diri OPEN, 0 dari 16 | [CONFIDENCE_CHECK.md](../CH00/CONFIDENCE_CHECK.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH00/CONFIDENCE_CHECK.md) |
 
 ## Bab 1 (PR-D1.01)
 
@@ -34,8 +34,8 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
 | Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
 | Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
-| Prediksi sendiri | 5 terisi; 4 dikonfirmasi dikerjakan sendiri, 1 belum | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
-| Confidence check | jawaban tertulis 17 dari 17; pernyataan diri OPEN, 1 dari 17 | [CONFIDENCE_CHECK.md](../CH01/CONFIDENCE_CHECK.md) |
+| Prediksi sendiri | OPEN, Davina | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH01/CONFIDENCE_CHECK.md) |
 
 ## Bab 2 (PR-D1.02)
 
@@ -57,8 +57,8 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
 | Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
 | Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
-| Prediksi sendiri | 5 terisi; asal jawaban belum dikonfirmasi | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
-| Confidence check | jawaban tertulis 22 dari 22; pernyataan diri OPEN, 2 dari 22 | [CONFIDENCE_CHECK.md](../CH02/CONFIDENCE_CHECK.md) |
+| Prediksi sendiri | OPEN, Davina | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH02/CONFIDENCE_CHECK.md) |
 
 ## Bab 3 (PR-D1.03)
 
@@ -87,8 +87,8 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
 | Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
 | Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
-| Prediksi sendiri | 4 baris: 3 dijawab, 1 tidak dijawab; asal jawaban belum dikonfirmasi | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
-| Confidence check | jawaban tertulis 24 dari 24; pernyataan diri OPEN, 0 dari 24 | [CONFIDENCE_CHECK.md](../CH03/CONFIDENCE_CHECK.md) |
+| Prediksi sendiri | OPEN, Davina | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH03/CONFIDENCE_CHECK.md) |
 
 ## Bab 4 (PR-D1.04)
 
@@ -113,8 +113,8 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
 | Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
 | Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
-| Prediksi sendiri | 5 terisi; asal jawaban belum dikonfirmasi | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
-| Confidence check | jawaban tertulis 23 dari 23; pernyataan diri OPEN, 2 dari 23 | [CONFIDENCE_CHECK.md](../CH04/CONFIDENCE_CHECK.md) |
+| Prediksi sendiri | OPEN, Davina | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH04/CONFIDENCE_CHECK.md) |
 
 ## Bab 5 (PR-D1.05)
 
@@ -139,8 +139,8 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
 | Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
 | Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
-| Prediksi sendiri | 3 terisi; asal jawaban belum dikonfirmasi | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
-| Confidence check | jawaban tertulis 22 dari 22; pernyataan diri OPEN, 1 dari 22 | [CONFIDENCE_CHECK.md](../CH05/CONFIDENCE_CHECK.md) |
+| Prediksi sendiri | OPEN, Davina | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH05/CONFIDENCE_CHECK.md) |
 
 ## Bab 6 (PR-D1.06)
 
@@ -166,9 +166,117 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
 | Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
 | Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
-| Prediksi sendiri | 4 terisi, 1 keliru dan 1 sebagian; asal jawaban belum dikonfirmasi | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
-| Confidence check | jawaban tertulis 22 dari 22; pernyataan diri OPEN, 0 dari 22 | [CONFIDENCE_CHECK.md](../CH06/CONFIDENCE_CHECK.md) |
+| Prediksi sendiri | OPEN, Davina | [LEMBAR_PREDIKSI.md](../LEMBAR_PREDIKSI.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH06/CONFIDENCE_CHECK.md) |
+
+## Bab 7 (PR-D2.07)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB7-001 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [NB7-001_transisi.csv](../evidence/chapter07/NB7-001_transisi.csv) |
+| NB7-002 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [NB7-002_matriks.csv](../evidence/chapter07/NB7-002_matriks.csv) |
+| NB7-003 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [NB7-003_oracle.csv](../evidence/chapter07/NB7-003_oracle.csv) |
+| NB7-004 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [NB7-004_mutasi.csv](../evidence/chapter07/NB7-004_mutasi.csv) |
+| RTL7-001 | DONE | [RTL7-001.log](../evidence/chapter07/RTL7-001.log) |
+| RTL7-002 | DONE | [RTL7-002.log](../evidence/chapter07/RTL7-002.log) |
+| RTL7-003 | DONE | [RTL7-003.log](../evidence/chapter07/RTL7-003.log) |
+| RTL7-004 | DONE | [RTL7-004.log](../evidence/chapter07/RTL7-004.log) |
+| RTL7-005 | DONE | [RTL7-005.log](../evidence/chapter07/RTL7-005.log) |
+| ISA7-001 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [ISA7_GNU.log](../evidence/chapter07/ISA7_GNU.log), [ISA7_SPIKE.log](../evidence/chapter07/ISA7_SPIKE.log) |
+| ISA7-002 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [ISA7_GNU.log](../evidence/chapter07/ISA7_GNU.log), [ISA7_SPIKE.log](../evidence/chapter07/ISA7_SPIKE.log) |
+| ISA7-003 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [ISA7_GNU.log](../evidence/chapter07/ISA7_GNU.log), [ISA7_SPIKE.log](../evidence/chapter07/ISA7_SPIKE.log) |
+| ISA7-004 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [ISA7_GNU.log](../evidence/chapter07/ISA7_GNU.log), [ISA7_SPIKE.log](../evidence/chapter07/ISA7_SPIKE.log) |
+| ISA7-005 | DONE | [NB_CH07.ipynb](../CH07/notebook/NB_CH07.ipynb), [ISA7_GNU.log](../evidence/chapter07/ISA7_GNU.log), [ISA7_SPIKE.log](../evidence/chapter07/ISA7_SPIKE.log) |
+| Mini-project Verified Control-Flow Explorer | DONE | [RTL7-005.log](../evidence/chapter07/RTL7-005.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB7-10.md](../evidence/AI_REVIEW_BAB7-10.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI2_B.md](../LEMBAR_PREDIKSI_HARI2_B.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH07/CONFIDENCE_CHECK.md) |
+
+## Bab 8 (PR-D2.08)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB8-001 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [nb8_001_route_table.csv](../evidence/chapter08/nb8_001_route_table.csv) |
+| NB8-002 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb) |
+| NB8-003 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [NB8-003_alias.csv](../evidence/chapter08/NB8-003_alias.csv) |
+| NB8-004 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [NB8-004_sensitivitas.csv](../evidence/chapter08/NB8-004_sensitivitas.csv) |
+| RTL8-001 | DONE | [RTL8-001.log](../evidence/chapter08/RTL8-001.log) |
+| RTL8-002 | DONE | [RTL8-002.log](../evidence/chapter08/RTL8-002.log) |
+| RTL8-003 | DONE | [RTL8-003.log](../evidence/chapter08/RTL8-003.log) |
+| RTL8-004 | DONE | [RTL8-004.log](../evidence/chapter08/RTL8-004.log) |
+| RTL8-005 | DONE | [RTL8-005.log](../evidence/chapter08/RTL8-005.log) |
+| ISA8-001 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [ISA8_GNU.log](../evidence/chapter08/ISA8_GNU.log), [ISA8_SPIKE.log](../evidence/chapter08/ISA8_SPIKE.log) |
+| ISA8-002 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [ISA8_GNU.log](../evidence/chapter08/ISA8_GNU.log), [ISA8_SPIKE.log](../evidence/chapter08/ISA8_SPIKE.log) |
+| ISA8-003 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [ISA8_GNU.log](../evidence/chapter08/ISA8_GNU.log), [ISA8_SPIKE.log](../evidence/chapter08/ISA8_SPIKE.log) |
+| ISA8-004 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [ISA8_GNU.log](../evidence/chapter08/ISA8_GNU.log), [ISA8_SPIKE.log](../evidence/chapter08/ISA8_SPIKE.log) |
+| ISA8-005 | DONE | [NB_CH08.ipynb](../CH08/notebook/NB_CH08.ipynb), [ISA8_GNU.log](../evidence/chapter08/ISA8_GNU.log), [ISA8_SPIKE.log](../evidence/chapter08/ISA8_SPIKE.log) |
+| Mini-project Controlled One-Cycle Execution Slice | DONE | [RTL8-005.log](../evidence/chapter08/RTL8-005.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB7-10.md](../evidence/AI_REVIEW_BAB7-10.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI2_B.md](../LEMBAR_PREDIKSI_HARI2_B.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH08/CONFIDENCE_CHECK.md) |
+
+## Bab 9 (PR-D2.09)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB9-001 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [nb9_001_control_table.csv](../evidence/chapter09/nb9_001_control_table.csv) |
+| NB9-002 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb) |
+| NB9-003 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [NB9-003_mutasi.csv](../evidence/chapter09/NB9-003_mutasi.csv) |
+| NB9-004 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [NB9-004_jejak.csv](../evidence/chapter09/NB9-004_jejak.csv) |
+| RTL9-001 | DONE | [RTL9-001.log](../evidence/chapter09/RTL9-001.log) |
+| RTL9-002 | DONE | [RTL9-002.log](../evidence/chapter09/RTL9-002.log) |
+| RTL9-003 | DONE | [RTL9-003.log](../evidence/chapter09/RTL9-003.log) |
+| RTL9-004 | DONE | [RTL9-004.log](../evidence/chapter09/RTL9-004.log) |
+| RTL9-005 | DONE | [RTL9-005.log](../evidence/chapter09/RTL9-005.log) |
+| ISA9-001 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [ISA9_GNU.log](../evidence/chapter09/ISA9_GNU.log), [ISA9_SPIKE.log](../evidence/chapter09/ISA9_SPIKE.log) |
+| ISA9-002 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [ISA9_GNU.log](../evidence/chapter09/ISA9_GNU.log), [ISA9_SPIKE.log](../evidence/chapter09/ISA9_SPIKE.log) |
+| ISA9-003 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [ISA9_GNU.log](../evidence/chapter09/ISA9_GNU.log), [ISA9_SPIKE.log](../evidence/chapter09/ISA9_SPIKE.log) |
+| ISA9-004 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [ISA9_GNU.log](../evidence/chapter09/ISA9_GNU.log), [ISA9_SPIKE.log](../evidence/chapter09/ISA9_SPIKE.log) |
+| ISA9-005 | DONE | [NB_CH09.ipynb](../CH09/notebook/NB_CH09.ipynb), [ISA9_GNU.log](../evidence/chapter09/ISA9_GNU.log), [ISA9_SPIKE.log](../evidence/chapter09/ISA9_SPIKE.log) |
+| Mini-project Instruction-Driven Execution Slice | DONE | [MP09-PROGRAM.log](../evidence/chapter09/MP09-PROGRAM.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB7-10.md](../evidence/AI_REVIEW_BAB7-10.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI2_B.md](../LEMBAR_PREDIKSI_HARI2_B.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH09/CONFIDENCE_CHECK.md) |
+
+## Bab 10 (PR-D2.10)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB10-001 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [NB10-001_matriks.csv](../evidence/chapter10/NB10-001_matriks.csv) |
+| NB10-002 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [NB10-002_oracle.csv](../evidence/chapter10/NB10-002_oracle.csv) |
+| NB10-003 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [NB10-003_jalur.csv](../evidence/chapter10/NB10-003_jalur.csv) |
+| NB10-004 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [NB10-004_mutasi.csv](../evidence/chapter10/NB10-004_mutasi.csv) |
+| RTL10-001 | DONE | [RTL10-001.log](../evidence/chapter10/RTL10-001.log) |
+| RTL10-002 | DONE | [RTL10-002.log](../evidence/chapter10/RTL10-002.log) |
+| RTL10-003 | DONE | [RTL10-003.log](../evidence/chapter10/RTL10-003.log) |
+| RTL10-004 | DONE | [RTL10-004.log](../evidence/chapter10/RTL10-004.log) |
+| RTL10-005 | DONE | [RTL10-005.log](../evidence/chapter10/RTL10-005.log) |
+| ISA10-001 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [ISA10_GNU.log](../evidence/chapter10/ISA10_GNU.log), [ISA10_SPIKE.log](../evidence/chapter10/ISA10_SPIKE.log) |
+| ISA10-002 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [ISA10_GNU.log](../evidence/chapter10/ISA10_GNU.log), [ISA10_SPIKE.log](../evidence/chapter10/ISA10_SPIKE.log) |
+| ISA10-003 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [ISA10_GNU.log](../evidence/chapter10/ISA10_GNU.log), [ISA10_SPIKE.log](../evidence/chapter10/ISA10_SPIKE.log) |
+| ISA10-004 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [ISA10_GNU.log](../evidence/chapter10/ISA10_GNU.log), [ISA10_SPIKE.log](../evidence/chapter10/ISA10_SPIKE.log) |
+| ISA10-005 | DONE | [NB_CH10.ipynb](../CH10/notebook/NB_CH10.ipynb), [ISA10_GNU.log](../evidence/chapter10/ISA10_GNU.log), [ISA10_SPIKE.log](../evidence/chapter10/ISA10_SPIKE.log) |
+| Mini-project HDS-Driven Memory Execution | DONE | [MP10-PROGRAM.log](../evidence/chapter10/MP10-PROGRAM.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB7-10.md](../evidence/AI_REVIEW_BAB7-10.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI2_B.md](../LEMBAR_PREDIKSI_HARI2_B.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH10/CONFIDENCE_CHECK.md) |
 
 ## Challenge
 
-Tidak ada di Bab 0 sampai 6. Satu-satunya di Bab 0 sampai 18 adalah `SYS12-002 Evidence Boundary Challenge` di Bab 12, bagian Hari 3: NOT RUN.
+Tidak ada di Bab 0 sampai 10. Satu-satunya di Bab 0 sampai 18 adalah `SYS12-002 Evidence Boundary Challenge` di Bab 12, bagian Hari 3: NOT RUN.

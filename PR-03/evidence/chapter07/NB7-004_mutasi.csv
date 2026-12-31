@@ -1,0 +1,10 @@
+cacat,kasus pengaktif,sinyal pertama berbeda,benar,mutan,kasus yang gagal
+PC+8,urut,next,00000104,00000108,3 dari 8
+basis PC+4,beq +16 diambil,next,00000110,00000114,4 dari 8
+BLT unsigned,blt -1 < 1,next,00000410,00000404,1 dari 8
+bit 0 JALR tidak dinolkan,jalr ganjil,next,00001004,00001005,1 dari 8
+link berisi target,jalr ganjil,link,00000304,00001004,3 dari 8
+immediate digeser lagi,beq +16 diambil,next,00000110,00000120,4 dari 8
+keputusan cabang terbalik,beq +16 diambil,next,00000110,00000104,3 dari 8
+kelas ganda diterima,branch+jal,next,00000104,00000108,1 dari 8
+misaligned disembunyikan,jal +6,misaligned,1,0,1 dari 8

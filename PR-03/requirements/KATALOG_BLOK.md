@@ -60,3 +60,42 @@ Semua memakai tepi naik; reset sinkron aktif tinggi, kecuali `edurv32_dff`.
 | edurv32_imm_gen | instruction_i, imm_kind_i 3 | HDS-DEC-008 sampai 010 | jenis 5..7: imm 0, illegal_kind_o 1 | RTL6-002, decode_invariants | tujuh mutan, semua format |
 | edurv32_alu_decode | opcode, funct3, funct7 | HDS-DEC-011 sampai 014 | valid_o 0, illegal_o 1 | RTL6-003, 004 | alias SUB dan SRA, LOAD ilegal, kode dinomori ulang, SLLI cacat |
 | edurv32_decode_rf_alu_slice | instruction_i, port tulis testbench | HDS-DEC-015; hasil hanya bermakna saat rtype_valid_o = 1 | decode_illegal_o | RTL6-005 | alias SUB, rs1 dan rs2 tertukar, OP-IMM dianggap tipe R |
+
+## Bab 7
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_pc | HDS-PC-001 sampai 002A | tidak ada | RTL7-001, sva_pc | reset sinkron, tepi turun, alamat reset |
+| edurv32_branch_compare | HDS-CF-001 sampai 003, 011 | funct3 010, 011: taken 0, illegal 1 | RTL7-002 | signedness, BNE = BEQ |
+| edurv32_control_flow | HDS-PC-003, HDS-CF-004 sampai 012 | tanpa redirect | RTL7-003, control_flow_invariants | delapan mutan |
+| edurv32_control_decode | kelas branch, JAL, JALR | kelas lain: semua nol | RTL7-004 | immediate salah |
+| edurv32_control_flow_slice | HDS-CF-013 | PC ditahan | RTL7-004, 005 | delapan mutan di jejak |
+
+## Bab 8
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_alu_a_select | HDS-DP-002, 003 | kode 2, 3: nol, illegal | RTL8-001 | sumber tertukar |
+| edurv32_alu_b_select | HDS-DP-004 | tidak ada (satu bit) | RTL8-002 | selector diabaikan |
+| edurv32_wb_select | HDS-DP-006 sampai 009, 013 | kode 3: nol, illegal | RTL8-003 | link dari ALU |
+| edurv32_datapath_select | gabungan tiga selector | illegal digabung | RTL8-004 | kabel silang |
+| edurv32_single_cycle_datapath | HDS-DP-010 sampai 012 | tulis ditahan | RTL8-004, 005, sva_datapath | sepuluh mutan |
+
+## Bab 9
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_control_unit | HDS-CTL-001 sampai 020 | illegal 1, semua kendali aman | RTL9-001, 002, kontrol_invariants | sembilan mutan Tabel 9.10 |
+| edurv32_control_datapath_slice | kontrol + Bab 8 | tidak menulis | RTL9-003 | tiga mutan rute |
+| edurv32_exec_slice | kontrol + Bab 7 dan 8 | PC dan register tetap | RTL9-004, 005, MP09, sva_exec | sembilan mutan |
+
+## Bab 10
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_mem_decode | HDS-MEM-004 sampai 006 | illegal 1 | RTL10-001 | LWU diterima |
+| edurv32_load_unit | HDS-MEM-008 sampai 013 | ukuran 3: nol | RTL10-002 | tanda, offset, endian |
+| edurv32_store_unit | HDS-MEM-014 sampai 016 | ukuran 3: strobe nol | RTL10-003 | strobe, jalur |
+| edurv32_mem_path | HDS-MEM-007, 017 sampai 022 | tanpa permintaan | RTL10-004, mem_path_invariants | permintaan tidak ditahan |
+| edurv32_mem_compose | HDS-MEM-023 sampai 027 | tanpa commit | RTL10-005, sva_mem | store menulis register |
+| edurv32_mem_slice | HDS-MEM-001, 024 sampai 029 | PC, register, memori tetap | RTL10-005, MP10 | sebelas mutan Tabel 10.12 |

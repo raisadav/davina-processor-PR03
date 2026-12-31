@@ -1,0 +1,83 @@
+kelompok,bin,jumlah
+ALU-A,rs1,2344
+ALU-A,pc,2427
+ALU-A,ilegal,479
+ALU-B,rs2,2681
+ALU-B,imm,2569
+WB,alu,1667
+WB,pc+4,1644
+WB,imm,1683
+WB,ilegal,256
+alias,rd=rs1,878
+alias,rd=rs2,835
+alias,rd=x0,984
+alias,beda,2553
+we,0,1630
+we,1,3620
+ALU,operasi ilegal,347
+PC + imm,positif,564
+PC + imm,bit tanda 1,613
+A x B,rs1 x rs2,1191
+A x B,rs1 x imm,1153
+A x B,pc x rs2,1250
+A x B,pc x imm,1177
+WB x we,alu x 0,506
+WB x we,alu x 1,1161
+WB x we,pc+4 x 0,511
+WB x we,pc+4 x 1,1133
+WB x we,imm x 0,537
+WB x we,imm x 1,1146
+WB x we,ilegal x 0,76
+WB x we,ilegal x 1,180
+alias x WB,rd=rs1 x alu,270
+alias x WB,rd=rs1 x pc+4,279
+alias x WB,rd=rs1 x imm,283
+alias x WB,rd=rs2 x alu,274
+alias x WB,rd=rs2 x pc+4,249
+alias x WB,rd=rs2 x imm,272
+alias x WB,rd=x0 x alu,329
+alias x WB,rd=x0 x pc+4,304
+alias x WB,rd=x0 x imm,303
+alias x WB,beda x alu,794
+alias x WB,beda x pc+4,812
+alias x WB,beda x imm,825
+operasi x rute,"0 x rs1,rs2",130
+operasi x rute,"0 x rs1,imm",113
+operasi x rute,"0 x pc,rs2",138
+operasi x rute,"0 x pc,imm",102
+operasi x rute,"1 x rs1,rs2",128
+operasi x rute,"1 x rs1,imm",118
+operasi x rute,"1 x pc,rs2",120
+operasi x rute,"1 x pc,imm",112
+operasi x rute,"2 x rs1,rs2",105
+operasi x rute,"2 x rs1,imm",106
+operasi x rute,"2 x pc,rs2",114
+operasi x rute,"2 x pc,imm",116
+operasi x rute,"3 x rs1,rs2",94
+operasi x rute,"3 x rs1,imm",100
+operasi x rute,"3 x pc,rs2",108
+operasi x rute,"3 x pc,imm",94
+operasi x rute,"4 x rs1,rs2",123
+operasi x rute,"4 x rs1,imm",122
+operasi x rute,"4 x pc,rs2",124
+operasi x rute,"4 x pc,imm",102
+operasi x rute,"5 x rs1,rs2",114
+operasi x rute,"5 x rs1,imm",98
+operasi x rute,"5 x pc,rs2",109
+operasi x rute,"5 x pc,imm",100
+operasi x rute,"6 x rs1,rs2",102
+operasi x rute,"6 x rs1,imm",112
+operasi x rute,"6 x pc,rs2",101
+operasi x rute,"6 x pc,imm",122
+operasi x rute,"7 x rs1,rs2",97
+operasi x rute,"7 x rs1,imm",130
+operasi x rute,"7 x pc,rs2",135
+operasi x rute,"7 x pc,imm",126
+operasi x rute,"8 x rs1,rs2",135
+operasi x rute,"8 x rs1,imm",110
+operasi x rute,"8 x pc,rs2",149
+operasi x rute,"8 x pc,imm",129
+operasi x rute,"9 x rs1,rs2",114
+operasi x rute,"9 x rs1,imm",104
+operasi x rute,"9 x pc,rs2",115
+operasi x rute,"9 x pc,imm",128

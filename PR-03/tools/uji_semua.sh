@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.." || exit 1
 gagal=0
 langkah() { echo; echo "== $1"; shift; "$@" || { gagal=1; echo "** GAGAL: $*"; }; }
 langkah "Silang assembler GNU" bash -c 'python3 CH06/model/silang_gnu.py | tail -1; exit ${PIPESTATUS[0]}'
+langkah "Silang GNU dan Spike, Hari 2" python3 tools/isa_hari2.py
 langkah "RTL, mutan, lint, sintesis" python3 tools/regresi.py
 [ "$1" = cepat ] || langkah "Assertion temporal (Verilator)" python3 tools/regresi.py --sva
 langkah "Waveform RTL yang benar" bash tools/gelombang_benar.sh

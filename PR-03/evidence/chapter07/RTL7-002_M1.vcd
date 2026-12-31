@@ -1,0 +1,324 @@
+$date
+	Thu Dec 31 08:04:00 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_branch_compare $end
+$var wire 1 ! taken_o $end
+$var wire 1 " illegal_o $end
+$var reg 3 # funct3_i [2:0] $end
+$var reg 2 $ h [1:0] $end
+$var reg 32 % rng [31:0] $end
+$var reg 32 & rs1_i [31:0] $end
+$var reg 32 ' rs2_i [31:0] $end
+$var integer 32 ( fc [31:0] $end
+$var integer 32 ) fd [31:0] $end
+$var reg 32 * n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 3 + funct3_i [2:0] $end
+$var wire 32 , rs1_i [31:0] $end
+$var wire 32 - rs2_i [31:0] $end
+$var wire 1 . sama $end
+$var wire 1 / kurang_unsigned $end
+$var wire 1 0 kurang_signed $end
+$var reg 1 " illegal_o $end
+$var reg 1 ! taken_o $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+00
+0/
+1.
+b0 -
+b0 ,
+b0 +
+b0 *
+b10000000000000000000000000000011 )
+b10000000000000000000000000000100 (
+b0 '
+b0 &
+b1101101011010 %
+b10 $
+b0 #
+0"
+1!
+$end
+#5
+b1 *
+#10
+0!
+b0 $
+b1 #
+b1 +
+#15
+b10 *
+#20
+1"
+b1 $
+b10 #
+b10 +
+#25
+b11 *
+#30
+1"
+b11 #
+b11 +
+#35
+b100 *
+#40
+0"
+b0 $
+b100 #
+b100 +
+#45
+b101 *
+#50
+1!
+b10 $
+b101 #
+b101 +
+#55
+b110 *
+#60
+0!
+b0 $
+b110 #
+b110 +
+#65
+b111 *
+#70
+1!
+b10 $
+b111 #
+b111 +
+#75
+b1000 *
+#80
+0!
+b0 $
+b0 #
+b0 +
+0.
+10
+1/
+b1 '
+b1 -
+#85
+b1001 *
+#90
+1!
+b10 $
+b1 #
+b1 +
+#95
+b1010 *
+#100
+1"
+0!
+b1 $
+b10 #
+b10 +
+#105
+b1011 *
+#110
+1"
+b11 #
+b11 +
+#115
+b1100 *
+#120
+1!
+0"
+b10 $
+b100 #
+b100 +
+#125
+b1101 *
+#130
+0!
+b0 $
+b101 #
+b101 +
+#135
+b1110 *
+#140
+1!
+b10 $
+b110 #
+b110 +
+#145
+b1111 *
+#150
+0!
+b0 $
+b111 #
+b111 +
+#155
+b10000 *
+#160
+b0 #
+b0 +
+b10 '
+b10 -
+#165
+b10001 *
+#170
+1!
+b10 $
+b1 #
+b1 +
+#175
+b10010 *
+#180
+1"
+0!
+b1 $
+b10 #
+b10 +
+#185
+b10011 *
+#190
+1"
+b11 #
+b11 +
+#195
+b10100 *
+#200
+1!
+0"
+b10 $
+b100 #
+b100 +
+#205
+b10101 *
+#210
+0!
+b0 $
+b101 #
+b101 +
+#215
+b10110 *
+#220
+1!
+b10 $
+b110 #
+b110 +
+#225
+b10111 *
+#230
+0!
+b0 $
+b111 #
+b111 +
+#235
+b11000 *
+#240
+b0 #
+b0 +
+b1111111111111111111111111111111 '
+b1111111111111111111111111111111 -
+#245
+b11001 *
+#250
+1!
+b10 $
+b1 #
+b1 +
+#255
+b11010 *
+#260
+1"
+0!
+b1 $
+b10 #
+b10 +
+#265
+b11011 *
+#270
+1"
+b11 #
+b11 +
+#275
+b11100 *
+#280
+1!
+0"
+b10 $
+b100 #
+b100 +
+#285
+b11101 *
+#290
+0!
+b0 $
+b101 #
+b101 +
+#295
+b11110 *
+#300
+1!
+b10 $
+b110 #
+b110 +
+#305
+b11111 *
+#310
+0!
+b0 $
+b111 #
+b111 +
+#315
+b100000 *
+#320
+b0 #
+b0 +
+b10000000000000000000000000000000 '
+b10000000000000000000000000000000 -
+#325
+b100001 *
+#330
+1!
+b10 $
+b1 #
+b1 +
+#335
+b100010 *
+#340
+1"
+0!
+b1 $
+b10 #
+b10 +
+#345
+b100011 *
+#350
+1"
+b11 #
+b11 +
+#355
+b100100 *
+#360
+1!
+0"
+b0 $
+b100 #
+b100 +
+#365
+b100101 *

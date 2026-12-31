@@ -1,7 +1,7 @@
 # Memperbarui daftar isi dan mengekspor PDF memakai proses Word terpisah. Word yang sedang dibuka tidak disentuh.
-param([string]$Akar)
+param([string]$Akar, [int]$Hari = 1)
 $ci=[Globalization.CultureInfo]'en-US'; $COM=[System.__ComObject]
-$f="$Akar\final\LAPORAN_HARI1.docx"; $o="$Akar\final\LAPORAN_HARI1.pdf"
+$f="$Akar\final\LAPORAN_HARI$Hari.docx"; $o="$Akar\final\LAPORAN_HARI$Hari.pdf"
 $lama=@(Get-Process WINWORD -ErrorAction SilentlyContinue | ForEach-Object Id)
 $w=New-Object -ComObject Word.Application; Start-Sleep 2
 $baru=@(Get-Process WINWORD | ForEach-Object Id | Where-Object { $lama -notcontains $_ })

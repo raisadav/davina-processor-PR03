@@ -1,0 +1,183 @@
+LATIHAN  : RTL9-001 - Unit kontrol per kelas instruksi
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 7c280122a1320e55afd9125f236fef194988fba43b15d74047b94e0b33a1d7f8  CH09/rtl/edurv32_control_unit.sv
+SHA256   : 63aff2462d93c58b5dbb131958c877c4e32804239a8ef30eccc2db1cdd187d1b  CH09/tb/tb_control_unit.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL9-001: 16384 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> OP-IMM memakai rs2 | FAIL t=24325 OP-IMM opcode=0010011 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000001000000001
+  [OK   ] mutan M2 FAIL -> LUI menulis hasil ALU | FAIL t=70405 LUI opcode=0110111 f3=000 dec=0/00 dapat imm=3 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap 0110000000101000100
+  [OK   ] mutan M3 FAIL -> AUIPC memakai rs1 | FAIL t=29445 AUIPC opcode=0010111 f3=000 dec=0/00 dapat imm=3 op=0 A=0 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap 0110000011001000100
+  [OK   ] mutan M4 FAIL -> JAL tidak menulis PC+4 | FAIL t=142085 JAL opcode=1101111 f3=000 dec=0/00 dapat imm=4 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=010 sup/def/ill=100 harap 1000000000011010100
+  [OK   ] mutan M5 FAIL -> BRANCH menulis rd | FAIL t=126725 BRANCH opcode=1100011 f3=000 dec=0/00 dapat imm=2 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=100 sup/def/ill=100 harap 0100000000000100100
+  [OK   ] gelombang -> evidence/chapter09/RTL9-001_M5_gelombang.svg
+  [OK   ] mutan M6 FAIL -> JALR menerima funct3 apa pun | FAIL t=132005 JALR opcode=1100111 f3=001 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=100 harap 0000000000000000001
+  [OK   ] mutan M7 FAIL -> LOAD dianggap ilegal | FAIL t=3845 LOAD opcode=0000011 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000000000000010
+  [OK   ] mutan M8 FAIL -> opcode tak dikenal dianggap deferred | FAIL t=5 tidak-dikenal opcode=0000000 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010 harap 0000000000000000001
+  [OK   ] mutan M9 FAIL -> kode ALU ADD dinomori ulang | FAIL t=5 tidak-dikenal opcode=0000000 f3=000 dec=0/00 dapat imm=0 op=1 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000000000000001
+  [OK   ] PASS setelah repair -> PASS RTL9-001: 16384 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH09/model/kontrol_model.py build/CH09_kontrol.txt
+16384 vektor -> build/CH09_kontrol.txt (habis, tanpa angka acak)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/bersih.vvp CH09/rtl/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+CH09/rtl/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/bersih.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+PASS RTL9-001: 16384 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 163840 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_control_unit CH09/rtl/edurv32_control_unit.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH09/rtl/edurv32_control_unit.sv; hierarchy -check -top edurv32_control_unit; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_control_unit; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH09/RTL9-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_control_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       56 wires
+       74 wire bits
+       17 public wires
+       35 public wire bits
+       17 ports
+       35 port bits
+       56 cells
+       11   $_ANDNOT_
+       22   $_AND_
+        7   $_NAND_
+        4   $_NOR_
+        1   $_NOT_
+        5   $_ORNOT_
+        6   $_OR_
+
+== MUTAN M1: OP-IMM memakai rs2 ==
+berkas  : edurv32_control_unit.sv
+semula  : alu_b_sel_o = 1'b1;                                          // B = immediate I
+menjadi : alu_b_sel_o = 1'b0;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M1.vvp build/CH09/RTL9-001/M1/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M1/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M1.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=24325 OP-IMM opcode=0010011 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000001000000001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 24325  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M2: LUI menulis hasil ALU ==
+berkas  : edurv32_control_unit.sv
+semula  : imm_kind_o = IMM_U; wb_sel_o = WB_IMM;
+menjadi : imm_kind_o = IMM_U; wb_sel_o = WB_ALU;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M2.vvp build/CH09/RTL9-001/M2/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M2/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M2.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=70405 LUI opcode=0110111 f3=000 dec=0/00 dapat imm=3 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap 0110000000101000100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 70405  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M3: AUIPC memakai rs1 ==
+berkas  : edurv32_control_unit.sv
+semula  : alu_a_sel_o = ASEL_PC;
+menjadi : alu_a_sel_o = ASEL_RS1;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M3.vvp build/CH09/RTL9-001/M3/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M3/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M3.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=29445 AUIPC opcode=0010111 f3=000 dec=0/00 dapat imm=3 op=0 A=0 B=1 WB=0 we=1 br/jal/jalr=000 sup/def/ill=100 harap 0110000011001000100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 29445  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M4: JAL tidak menulis PC+4 ==
+berkas  : edurv32_control_unit.sv
+semula  : is_jal_o = 1'b1; wb_sel_o = WB_LINK;
+menjadi : is_jal_o = 1'b1; wb_sel_o = WB_ALU;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M4.vvp build/CH09/RTL9-001/M4/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M4/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M4.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=142085 JAL opcode=1101111 f3=000 dec=0/00 dapat imm=4 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=010 sup/def/ill=100 harap 1000000000011010100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 142085  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M5: BRANCH menulis rd ==
+berkas  : edurv32_control_unit.sv
+semula  : imm_kind_o  = IMM_B;
+menjadi : imm_kind_o  = IMM_B; rf_we_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M5.vvp build/CH09/RTL9-001/M5/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M5/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M5.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv +vcd=build/CH09/RTL9-001/M5.vcd
+FAIL t=126725 BRANCH opcode=1100011 f3=000 dec=0/00 dapat imm=2 op=0 A=0 B=0 WB=0 we=1 br/jal/jalr=100 sup/def/ill=100 harap 0100000000000100100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 126725  Scope: tb_control_unit.gagal
+[kode keluar 1]
+gelombang: evidence/chapter09/RTL9-001_M5_gelombang.svg
+
+== MUTAN M6: JALR menerima funct3 apa pun ==
+berkas  : edurv32_control_unit.sv
+semula  : if (funct3_i == 3'b000) begin
+menjadi : if (1'b1) begin
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M6.vvp build/CH09/RTL9-001/M6/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M6/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M6.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=132005 JALR opcode=1100111 f3=001 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=100 harap 0000000000000000001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 132005  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M7: LOAD dianggap ilegal ==
+berkas  : edurv32_control_unit.sv
+semula  : OPC_LOAD:  deferred_o = 1'b1;
+menjadi : OPC_LOAD:  illegal_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M7.vvp build/CH09/RTL9-001/M7/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M7/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M7.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=3845 LOAD opcode=0000011 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000000000000010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 3845  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M8: opcode tak dikenal dianggap deferred ==
+berkas  : edurv32_control_unit.sv
+semula  : default: illegal_o = 1'b1;
+menjadi : default: deferred_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M8.vvp build/CH09/RTL9-001/M8/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M8/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M8.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=5 tidak-dikenal opcode=0000000 f3=000 dec=0/00 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010 harap 0000000000000000001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== MUTAN M9: kode ALU ADD dinomori ulang ==
+berkas  : edurv32_control_unit.sv
+semula  : ALU_ADD = 4'h0
+menjadi : ALU_ADD = 4'h1
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/M9.vvp build/CH09/RTL9-001/M9/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+build/CH09/RTL9-001/M9/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/M9.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+FAIL t=5 tidak-dikenal opcode=0000000 f3=000 dec=0/00 dapat imm=0 op=1 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap 0000000000000000001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5  Scope: tb_control_unit.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_control_unit -o build/CH09/RTL9-001/repair.vvp CH09/rtl/edurv32_control_unit.sv CH09/tb/tb_control_unit.sv
+CH09/rtl/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-001/repair.vvp  +vec=build/CH09_kontrol.txt +csv=evidence/chapter09/RTL9-001_matriks.csv
+PASS RTL9-001: 16384 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 163840 (1s)
+[kode keluar 0]

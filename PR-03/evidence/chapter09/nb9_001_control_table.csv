@@ -1,0 +1,14 @@
+kelas,kata,imm,op ALU,ALU-A,ALU-B,writeback,rf_we,alur,status
+OP,00C283B3,-,0,rs1,rs2,ALU,1,-,supported
+OP-IMM,00C28393,I,0,rs1,imm,ALU,1,-,supported
+LUI,12345537,U,0,rs1,rs2,imm,1,-,supported
+AUIPC,12345517,U,0,PC,imm,ALU,1,-,supported
+JAL,040000EF,J,0,rs1,rs2,PC+4,1,jal,supported
+JALR,008280E7,I,0,rs1,rs2,PC+4,1,jalr,supported
+BRANCH,02C28663,B,0,rs1,rs2,-,0,branch,supported
+LOAD,00C2A503,-,-,-,-,-,0,-,deferred
+STORE,00C2A823,-,-,-,-,-,0,-,deferred
+MISC-MEM,0FF0000F,-,-,-,-,-,0,-,deferred
+SYSTEM,00000073,-,-,-,-,-,0,-,deferred
+OP cacat (funct7=1),02C283B3,-,-,-,-,-,0,-,illegal
+opcode tak dikenal,0000007F,-,-,-,-,-,0,-,illegal

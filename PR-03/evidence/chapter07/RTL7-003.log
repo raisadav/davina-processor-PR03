@@ -1,0 +1,228 @@
+LATIHAN  : RTL7-003 - Target, link, dan pilihan next PC
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 7003
+SHA256   : d705049d3eb14f454ba69a23eee0e50c58bfbb974074d4ac473ce7f8106241a0  CH07/rtl/edurv32_branch_compare.sv
+SHA256   : b4439e542da27193fff93e2cbf570bde1561d160c42a9ed17005407abb05c4e2  CH07/rtl/edurv32_control_flow.sv
+SHA256   : 6d8fc52a75b46d0efa1ef422bdb3d7acc70d4a69b26b4750a264d181a12cc0a8  CH07/assertions/control_flow_invariants.sv
+SHA256   : a7b2f607edd02e23effd53b51d790e65e69463436e29374f74d8b7ba77a922df  CH07/tb/tb_control_flow.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL7-003: 3180 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> PC bertambah 8 | FAIL t=4 urut pc=00000100 rs1=00000000 rs2=00000000 imm=00000000 f3=000 kelas=000 dapat next=00000108 link=00000108 status=0000 harap next=00000104 link=00000104 status=0000
+  [OK   ] mutan M2 FAIL -> dasar target cabang PC+4 | FAIL t=14 beq-mundur pc=00000100 rs1=00000007 rs2=00000007 imm=fffffff8 f3=000 kelas=100 dapat next=000000fc link=00000104 status=1100 harap next=000000f8 link=00000104 status=1100
+  [OK   ] gelombang -> evidence/chapter07/RTL7-003_M2_gelombang.svg
+  [OK   ] mutan M3 FAIL -> bit 0 JALR tidak dinolkan | FAIL t=44 jalr-ganjil pc=00000300 rs1=00001001 rs2=00000000 imm=00000004 f3=000 kelas=001 dapat next=00001005 link=00000304 status=0110 harap next=00001004 link=00000304 status=0100
+  [OK   ] mutan M4 FAIL -> link berisi target | FAIL t=4 urut pc=00000100 rs1=00000000 rs2=00000000 imm=00000000 f3=000 kelas=000 dapat next=00000104 link=00000100 status=0000 harap next=00000104 link=00000104 status=0000
+  [OK   ] mutan M5 FAIL -> immediate digeser sekali lagi | FAIL t=14 beq-mundur pc=00000100 rs1=00000007 rs2=00000007 imm=fffffff8 f3=000 kelas=100 dapat next=000000f0 link=00000104 status=1100 harap next=000000f8 link=00000104 status=1100
+  [OK   ] mutan M6 FAIL -> keputusan cabang terbalik | FAIL t=14 beq-mundur pc=00000100 rs1=00000007 rs2=00000007 imm=fffffff8 f3=000 kelas=100 dapat next=00000104 link=00000104 status=0000 harap next=000000f8 link=00000104 status=1100
+  [OK   ] mutan M7 FAIL -> kelas ganda diterima diam-diam | FAIL t=164 ganda-br-jal pc=00000100 rs1=00000007 rs2=00000007 imm=00000008 f3=000 kelas=110 dapat next=00000108 link=00000104 status=1100 harap next=00000104 link=00000104 status=0001
+  [OK   ] mutan M8 FAIL -> misalignment disembunyikan | FAIL t=84 jal-misaligned pc=00000200 rs1=00000000 rs2=00000000 imm=00000022 f3=000 kelas=010 dapat next=00000222 link=00000204 status=0100 harap next=00000222 link=00000204 status=0110
+  [OK   ] PASS setelah repair -> PASS RTL7-003: 3180 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH07/model/control_flow_model.py alur evidence/chapter07/RTL7-003_vektor.txt 7003 3000
+3180 vektor -> evidence/chapter07/RTL7-003_vektor.txt (seed 7003)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/bersih.vvp CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/bersih.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+PASS RTL7-003: 3180 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 31800 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_control_flow CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv; hierarchy -check -top edurv32_control_flow; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_control_flow; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH07/RTL7-003/sintesis.stat stat'
+8. Printing statistics.
+
+=== edurv32_control_flow ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      444 wires
+      694 wire bits
+       18 public wires
+      268 public wire bits
+       14 ports
+      202 port bits
+      492 cells
+       49   $_AND_
+       56   $_MUX_
+      222   $_NAND_
+        2   $_NOR_
+        4   $_NOT_
+        2   $_ORNOT_
+       32   $_OR_
+       28   $_XNOR_
+       97   $_XOR_
+        1 submodules
+        1   edurv32_branch_compare
+
+=== edurv32_branch_compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      182 wires
+      246 wire bits
+        5 public wires
+       69 public wire bits
+        5 ports
+       69 port bits
+      179 cells
+       12   $_ANDNOT_
+       60   $_AND_
+        2   $_MUX_
+       40   $_NAND_
+        5   $_NOR_
+       50   $_ORNOT_
+        1   $_OR_
+        9   $_XNOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      671 edurv32_control_flow
+      179 edurv32_branch_compare
+
+        +----------Count including submodules.
+        | 
+      626 wires
+      940 wire bits
+       23 public wires
+      337 public wire bits
+       19 ports
+      271 port bits
+        - memories
+        - memory bits
+        - processes
+      671 cells
+       12   $_ANDNOT_
+      109   $_AND_
+       58   $_MUX_
+      262   $_NAND_
+        7   $_NOR_
+        4   $_NOT_
+       52   $_ORNOT_
+       33   $_OR_
+       37   $_XNOR_
+       97   $_XOR_
+        1 submodules
+        1   edurv32_branch_compare
+
+== MUTAN M1: PC bertambah 8 ==
+berkas  : edurv32_control_flow.sv
+semula  : pc_berurutan = pc_i + 32'd4
+menjadi : pc_berurutan = pc_i + 32'd8
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M1.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M1/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M1.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=4 urut pc=00000100 rs1=00000000 rs2=00000000 imm=00000000 f3=000 kelas=000 dapat next=00000108 link=00000108 status=0000 harap next=00000104 link=00000104 status=0000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== MUTAN M2: dasar target cabang PC+4 ==
+berkas  : edurv32_control_flow.sv
+semula  : assign target_pc    = pc_i + imm_i;
+menjadi : assign target_pc    = pc_i + 32'd4 + imm_i;
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M2.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M2/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M2.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv +vcd=build/CH07/RTL7-003/M2.vcd
+FAIL t=14 beq-mundur pc=00000100 rs1=00000007 rs2=00000007 imm=fffffff8 f3=000 kelas=100 dapat next=000000fc link=00000104 status=1100 harap next=000000f8 link=00000104 status=1100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 14  Scope: tb_control_flow.gagal
+[kode keluar 1]
+gelombang: evidence/chapter07/RTL7-003_M2_gelombang.svg
+
+== MUTAN M3: bit 0 JALR tidak dinolkan ==
+berkas  : edurv32_control_flow.sv
+semula  : (rs1_i + imm_i) & ~32'd1
+menjadi : (rs1_i + imm_i)
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M3.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M3/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M3.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=44 jalr-ganjil pc=00000300 rs1=00001001 rs2=00000000 imm=00000004 f3=000 kelas=001 dapat next=00001005 link=00000304 status=0110 harap next=00001004 link=00000304 status=0100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 44  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== MUTAN M4: link berisi target ==
+berkas  : edurv32_control_flow.sv
+semula  : assign link_o         = pc_berurutan;
+menjadi : assign link_o         = target;
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M4.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M4/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M4.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=4 urut pc=00000100 rs1=00000000 rs2=00000000 imm=00000000 f3=000 kelas=000 dapat next=00000104 link=00000100 status=0000 harap next=00000104 link=00000104 status=0000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 4  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== MUTAN M5: immediate digeser sekali lagi ==
+berkas  : edurv32_control_flow.sv
+semula  : assign target_pc    = pc_i + imm_i;
+menjadi : assign target_pc    = pc_i + (imm_i << 1);
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M5.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M5/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M5.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=14 beq-mundur pc=00000100 rs1=00000007 rs2=00000007 imm=fffffff8 f3=000 kelas=100 dapat next=000000f0 link=00000104 status=1100 harap next=000000f8 link=00000104 status=1100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 14  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== MUTAN M6: keputusan cabang terbalik ==
+berkas  : edurv32_control_flow.sv
+semula  : is_branch_i && terpenuhi && !illegal_o
+menjadi : is_branch_i && !terpenuhi && !illegal_o
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M6.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M6/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M6.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=14 beq-mundur pc=00000100 rs1=00000007 rs2=00000007 imm=fffffff8 f3=000 kelas=100 dapat next=00000104 link=00000104 status=0000 harap next=000000f8 link=00000104 status=1100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 14  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== MUTAN M7: kelas ganda diterima diam-diam ==
+berkas  : edurv32_control_flow.sv
+semula  : assign illegal_o   = kelas_ganda ||
+menjadi : assign illegal_o   =
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M7.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M7/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M7.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=164 ganda-br-jal pc=00000100 rs1=00000007 rs2=00000007 imm=00000008 f3=000 kelas=110 dapat next=00000108 link=00000104 status=1100 harap next=00000104 link=00000104 status=0001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 164  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== MUTAN M8: misalignment disembunyikan ==
+berkas  : edurv32_control_flow.sv
+semula  : redirect_o && (target[1:0] != 2'b00)
+menjadi : 1'b0 && (target[1:0] != 2'b00)
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/M8.vvp CH07/rtl/edurv32_branch_compare.sv build/CH07/RTL7-003/M8/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/M8.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+FAIL t=84 jal-misaligned pc=00000200 rs1=00000000 rs2=00000000 imm=00000022 f3=000 kelas=010 dapat next=00000222 link=00000204 status=0100 harap next=00000222 link=00000204 status=0110
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 84  Scope: tb_control_flow.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_control_flow -o build/CH07/RTL7-003/repair.vvp CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/assertions/control_flow_invariants.sv CH07/tb/tb_control_flow.sv
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH07/RTL7-003/repair.vvp +seed=7003 +vec=evidence/chapter07/RTL7-003_vektor.txt +csv=evidence/chapter07/RTL7-003_hasil.csv
+PASS RTL7-003: 3180 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 31800 (1s)
+[kode keluar 0]

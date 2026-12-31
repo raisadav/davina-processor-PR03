@@ -1,0 +1,52 @@
+latihan,pemeriksaan,hasil,rincian
+RTL8-001,vektor,OK,
+RTL8-001,PASS awal,OK,"PASS RTL8-001: 1220 pemeriksaan, 0 kegagalan"
+RTL8-001,lint,OK,
+RTL8-001,sintesis,OK,
+RTL8-001,mutan M1 FAIL,OK,arti rs1 dan PC tertukar | FAIL t=5 sel=00 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=11223344 0
+RTL8-001,gelombang,OK,evidence/chapter08/RTL8-001_M1_gelombang.svg
+RTL8-001,mutan M2 FAIL,OK,kode ilegal diteruskan sebagai PC | FAIL t=25 sel=10 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=00000000 1
+RTL8-001,PASS setelah repair,OK,"PASS RTL8-001: 1220 pemeriksaan, 0 kegagalan"
+RTL8-002,vektor,OK,
+RTL8-002,PASS awal,OK,"PASS RTL8-002: 2410 pemeriksaan, 0 kegagalan"
+RTL8-002,lint,OK,
+RTL8-002,sintesis,OK,
+RTL8-002,mutan M1 FAIL,OK,"selector diabaikan, selalu rs2 | FAIL t=15 sel=1 rs2=11223344 imm=00000100 dapat=11223344 harap=00000100"
+RTL8-002,gelombang,OK,evidence/chapter08/RTL8-002_M1_gelombang.svg
+RTL8-002,mutan M2 FAIL,OK,"selector diabaikan, selalu immediate | FAIL t=5 sel=0 rs2=11223344 imm=00000100 dapat=00000100 harap=11223344"
+RTL8-002,injeksi ditolak,OK,FAIL t=205 alu_b_sel tidak dikenal: sel=x b=XXXXXXX7
+RTL8-002,PASS setelah repair,OK,"PASS RTL8-002: 2410 pemeriksaan, 0 kegagalan"
+RTL8-003,vektor,OK,
+RTL8-003,PASS awal,OK,"PASS RTL8-003: 1220 pemeriksaan, 0 kegagalan"
+RTL8-003,lint,OK,
+RTL8-003,sintesis,OK,
+RTL8-003,mutan M1 FAIL,OK,link memakai hasil ALU | FAIL t=15 sel=01 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=11223344 illegal=0 harap=00000104 0
+RTL8-003,gelombang,OK,evidence/chapter08/RTL8-003_M1_gelombang.svg
+RTL8-003,mutan M2 FAIL,OK,"link berisi PC, bukan PC+4 | FAIL t=15 sel=01 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000100 illegal=0 harap=00000104 0"
+RTL8-003,mutan M3 FAIL,OK,kode 3 diterima diam-diam | FAIL t=35 sel=11 sumber0=11223344 sumber1=00000100 sumber2=33333333 dapat=00000000 illegal=0 harap=00000000 1
+RTL8-003,PASS setelah repair,OK,"PASS RTL8-003: 1220 pemeriksaan, 0 kegagalan"
+RTL8-004,vektor,OK,
+RTL8-004,PASS awal,OK,"PASS RTL8-004: 108 pemeriksaan, 0 kegagalan"
+RTL8-004,lint,OK,
+RTL8-004,sintesis,OK,
+RTL8-004,mutan M1 FAIL,OK,kabel silang: ALU-B menerima rs2 walau immediate dipilih | FAIL t=12 init rute ALU-B: sel=1 rs2=00000000 imm=78121303 dapat=00000000 harap=78121303
+RTL8-004,mutan M2 FAIL,OK,port baca 1 dan 2 tertukar | FAIL t=322 1-add rute ALU-A: sel=0 rs1=00000007 pc=00000100 dapat=0000000b harap=00000007
+RTL8-004,gelombang,OK,evidence/chapter08/RTL8-004_M2_gelombang.svg
+RTL8-004,mutan M3 FAIL,OK,hasil ALU tidak sampai ke writeback | FAIL t=322 1-add rute writeback: sel=0 alu=00000012 pc=00000100 imm=00000000 dapat=00000007 harap=00000012
+RTL8-004,PASS setelah repair,OK,"PASS RTL8-004: 108 pemeriksaan, 0 kegagalan"
+RTL8-005,vektor,OK,
+RTL8-005,PASS awal,OK,"PASS RTL8-005: 5281 pemeriksaan, 0 kegagalan"
+RTL8-005,lint,OK,
+RTL8-005,sintesis,OK,
+RTL8-005,mutan M1 FAIL,OK,rs1 dan PC tertukar di ALU-A | FAIL t=322 rute-op rute ALU-A: sel=0 rs1=00000007 pc=00000100 dapat=00000100 harap=00000007
+RTL8-005,mutan M2 FAIL,OK,ALU-B selalu rs2 | FAIL t=12 init rute ALU-B: sel=1 rs2=00000000 imm=231d5e12 dapat=00000000 harap=231d5e12
+RTL8-005,mutan M3 FAIL,OK,ALU-B selalu immediate | FAIL t=322 rute-op rute ALU-B: sel=0 rs2=0000000b imm=00000055 dapat=00000055 harap=0000000b
+RTL8-005,mutan M4 FAIL,OK,LUI menulis hasil ALU | FAIL t=352 rute-lui rute writeback: sel=2 alu=12345007 pc=0000010c imm=12345000 dapat=12345007 harap=12345000
+RTL8-005,mutan M5 FAIL,OK,link berisi PC | FAIL t=362 rute-link rute writeback: sel=1 alu=00000047 pc=00000200 imm=00000040 dapat=00000200 harap=00000204
+RTL8-005,mutan M6 FAIL,OK,rs2 dipakai sebagai writeback immediate | FAIL t=12 init rute writeback: sel=2 alu=231d5e12 pc=00000000 imm=231d5e12 dapat=00000000 harap=231d5e12
+RTL8-005,mutan M7 FAIL,OK,wb_sel 3 tidak dilaporkan | FAIL t=412 wb-ilegal status ilegal: a_sel=0 wb_sel=3 op=0 dapat=0 harap=1
+RTL8-005,mutan M8 FAIL,OK,selector ilegal tetap menulis register | FAIL t=416 wb-ilegal state sesudah tepi: x13=00000000 harap=7dcf7da0 (rd=x13 we=1 ilegal=1)
+RTL8-005,mutan M9 FAIL,OK,rd=rs1 menulis terlalu dini (setengah siklus) | FAIL t=372 alias-rs1 operand sebelum tepi: x5=0000000a x6=00000003 harap 00000007 00000003
+RTL8-005,gelombang,OK,evidence/chapter08/RTL8-005_M9_gelombang.svg
+RTL8-005,mutan M10 FAIL,OK,x0 bisa ditulis lewat jalan pintas integrasi | FAIL t=402 baca-x0 operand sebelum tepi: x0=00000017 x0=00000000 harap 00000000 00000000
+RTL8-005,PASS setelah repair,OK,"PASS RTL8-005: 5281 pemeriksaan, 0 kegagalan"

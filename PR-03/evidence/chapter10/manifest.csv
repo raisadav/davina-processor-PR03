@@ -1,0 +1,67 @@
+latihan,pemeriksaan,hasil,rincian
+RTL10-001,vektor,OK,
+RTL10-001,PASS awal,OK,"PASS RTL10-001: 1024 pemeriksaan, 0 kegagalan"
+RTL10-001,lint,OK,
+RTL10-001,sintesis,OK,
+RTL10-001,mutan M1 FAIL,OK,funct3 110 (LWU) diterima | FAIL t=305 LOAD? opcode=0000011 f3=110 dapat load/store=10 size=2 uns/sup/ill=110 harap 10 0 001
+RTL10-001,gelombang,OK,evidence/chapter10/RTL10-001_M1_gelombang.svg
+RTL10-001,mutan M2 FAIL,OK,store menerima funct3 bertanda unsigned | FAIL t=2845 STORE? opcode=0100011 f3=100 dapat load/store=01 size=0 uns/sup/ill=010 harap 01 0 001
+RTL10-001,mutan M3 FAIL,OK,LBU/LHU dianggap bertanda | FAIL t=285 LBU opcode=0000011 f3=100 dapat load/store=10 size=0 uns/sup/ill=010 harap 10 0 110
+RTL10-001,PASS setelah repair,OK,"PASS RTL10-001: 1024 pemeriksaan, 0 kegagalan"
+RTL10-002,vektor,OK,
+RTL10-002,PASS awal,OK,"PASS RTL10-002: 4224 pemeriksaan, 0 kegagalan"
+RTL10-002,lint,OK,
+RTL10-002,sintesis,OK,
+RTL10-002,mutan M1 FAIL,OK,LB mengisi nol | FAIL t=5 LB word=a1b2c3d4 offset=0 size=0 unsigned=0 dapat=000000d4 harap=ffffffd4
+RTL10-002,gelombang,OK,evidence/chapter10/RTL10-002_M1_gelombang.svg
+RTL10-002,mutan M2 FAIL,OK,LBU menyalin tanda | FAIL t=45 LBU word=a1b2c3d4 offset=0 size=0 unsigned=1 dapat=ffffffd4 harap=000000d4
+RTL10-002,mutan M3 FAIL,OK,LH/LHU memakai bit offset yang salah | FAIL t=105 LH word=a1b2c3d4 offset=2 size=1 unsigned=0 dapat=ffffc3d4 harap=ffffa1b2
+RTL10-002,mutan M4 FAIL,OK,urutan byte big-endian | FAIL t=5 LB word=a1b2c3d4 offset=0 size=0 unsigned=0 dapat=ffffffa1 harap=ffffffd4
+RTL10-002,mutan M5 FAIL,OK,LHU menyalin tanda | FAIL t=125 LHU word=a1b2c3d4 offset=0 size=1 unsigned=1 dapat=ffffc3d4 harap=0000c3d4
+RTL10-002,PASS setelah repair,OK,"PASS RTL10-002: 4224 pemeriksaan, 0 kegagalan"
+RTL10-003,vektor,OK,
+RTL10-003,PASS awal,OK,"PASS RTL10-003: 2016 pemeriksaan, 0 kegagalan"
+RTL10-003,lint,OK,
+RTL10-003,sintesis,OK,
+RTL10-003,mutan M1 FAIL,OK,strobe SB tidak bergeser | FAIL t=15 SB wstrb: rs2=a1b2c3d4 offset=1 dapat=0001 harap=0010
+RTL10-003,gelombang,OK,evidence/chapter10/RTL10-003_M1_gelombang.svg
+RTL10-003,mutan M2 FAIL,OK,SH hanya menulis jalur rendah | FAIL t=65 SH wstrb: rs2=a1b2c3d4 offset=2 dapat=0000 harap=1100
+RTL10-003,mutan M3 FAIL,OK,strobe SW 0011 | FAIL t=85 SW wstrb: rs2=a1b2c3d4 offset=0 dapat=0011 harap=1111
+RTL10-003,mutan M4 FAIL,OK,"data tidak bergeser, strobe benar | FAIL t=15 SB wdata: rs2=a1b2c3d4 offset=1 dapat=000000d4 harap=0000d400"
+RTL10-003,PASS setelah repair,OK,"PASS RTL10-003: 2016 pemeriksaan, 0 kegagalan"
+RTL10-004,vektor,OK,
+RTL10-004,PASS awal,OK,"PASS RTL10-004: 4224 pemeriksaan, 0 kegagalan"
+RTL10-004,lint,OK,
+RTL10-004,sintesis,OK,
+RTL10-004,mutan M1 FAIL,OK,word boleh di offset 2 | FAIL t=264 invariant p_word: load=1 store=0 sup=1 size=2 EA=00000002 -> addr=00000000 read=1 write=0 misaligned=0
+RTL10-004,gelombang,OK,evidence/chapter10/RTL10-004_M1_gelombang.svg
+RTL10-004,mutan M2 FAIL,OK,permintaan tidak ditahan saat misaligned | FAIL t=214 invariant p_tahan: load=1 store=0 sup=1 size=1 EA=00000001 -> addr=00000000 read=1 write=0 misaligned=1
+RTL10-004,mutan M3 FAIL,OK,alamat port tidak diratakan | FAIL t=14 invariant p_alamat: load=1 store=0 sup=0 size=0 EA=00000001 -> addr=00000001 read=0 write=0 misaligned=0
+RTL10-004,mutan M4 FAIL,OK,byte ikut ditolak di alamat ganjil | FAIL t=174 invariant p_byte: load=1 store=0 sup=1 size=0 EA=00000001 -> addr=00000000 read=0 write=0 misaligned=1
+RTL10-004,PASS setelah repair,OK,"PASS RTL10-004: 4224 pemeriksaan, 0 kegagalan"
+RTL10-005,vektor,OK,
+RTL10-005,PASS awal,OK,"PASS RTL10-005: 6117 pemeriksaan, 0 kegagalan"
+RTL10-005,lint,OK,
+RTL10-005,sintesis,OK,
+RTL10-005,mutan M1 FAIL,OK,alamat memakai offset tanpa tanda | FAIL t=972 offset-negatif-lw alamat port: instr=f004a503 rs1=00002100 imm=ffffff00 dapat=00003000 harap=00002000
+RTL10-005,mutan M2 FAIL,OK,LB mengisi nol | FAIL t=652 lb-lane3 writeback: instr=00328503 EA=00002003 rdata=8000007f dapat=00000080 harap=ffffff80
+RTL10-005,mutan M3 FAIL,OK,LBU menyalin tanda | FAIL t=662 lbu-lane3 writeback: instr=0032c583 EA=00002003 rdata=8000007f dapat=ffffff80 harap=00000080
+RTL10-005,mutan M4 FAIL,OK,LH memakai bit offset yang salah | FAIL t=732 lh-tinggi writeback: instr=00629503 EA=00002006 rdata=80007fff dapat=00007fff harap=ffff8000
+RTL10-005,mutan M5 FAIL,OK,strobe SB tidak bergeser | FAIL t=852 sb-lane1 store: instr=006480a3 EA=00002101 rs2=a1b2c3d4 dapat wdata=0000d400 wstrb=0001 harap wdata=0000d400 wstrb=0010
+RTL10-005,mutan M6 FAIL,OK,SH hanya menulis jalur rendah | FAIL t=902 sh-tinggi store: instr=00649323 EA=00002106 rs2=a1b2c3d4 dapat wdata=c3d40000 wstrb=0000 harap wdata=c3d40000 wstrb=1100
+RTL10-005,mutan M7 FAIL,OK,strobe SW 0011 | FAIL t=922 sw store: instr=0064a423 EA=00002108 rs2=a1b2c3d4 dapat wdata=a1b2c3d4 wstrb=0011 harap wdata=a1b2c3d4 wstrb=1111
+RTL10-005,mutan M8 FAIL,OK,LW misaligned tetap membaca | FAIL t=772 lw-misaligned-1 permintaan: instr=0012a503 EA=00002001 rd=x10 dapat read=1 write=0 harap=00
+RTL10-005,mutan M9 FAIL,OK,load ke x0 membatalkan permintaan baca | FAIL t=822 lw-ke-x0 permintaan: instr=0082a003 EA=00002008 rd=x0 dapat read=0 write=0 harap=10
+RTL10-005,gelombang,OK,evidence/chapter10/RTL10-005_M9_gelombang.svg
+RTL10-005,mutan M10 FAIL,OK,memori memakai kode writeback 3 | FAIL t=642 lb-lane0 kode writeback 3 dipakai: instr=00028503
+RTL10-005,mutan M11 FAIL,OK,store ikut menulis register | FAIL t=856 sb-lane1 state sesudah tepi: instr=006480a3 x1=00002101 harap=7fffffff
+RTL10-005,PASS setelah repair,OK,"PASS RTL10-005: 6117 pemeriksaan, 0 kegagalan"
+MP10-PROGRAM,vektor,OK,
+MP10-PROGRAM,PASS awal,OK,"PASS MP10-PROGRAM: 37 pemeriksaan, 0 kegagalan"
+MP10-PROGRAM,lint,OK,
+MP10-PROGRAM,sintesis,OK,
+MP10-PROGRAM,mutan M1 FAIL,OK,"LBU menyalin tanda | FAIL t=52 lbu_x7,_1(x5) writeback: instr=0012c383 EA=00002001 rdata=00008000 dapat=ffffff80 harap=00000080"
+MP10-PROGRAM,mutan M2 FAIL,OK,"strobe SB tidak bergeser | FAIL t=42 sb_x6,_1(x5) store: instr=006280a3 EA=00002001 rs2=ffffff80 dapat wdata=00008000 wstrb=0001 harap wdata=00008000 wstrb=0010"
+MP10-PROGRAM,gelombang,OK,evidence/chapter10/MP10-PROGRAM_M2_gelombang.svg
+MP10-PROGRAM,mutan M3 FAIL,OK,"misaligned tetap maju | FAIL t=382 lw_x18,_2(x5) status: instr=0022a903 EA=00002002 dapat sup/def/ill/mis=1001 harap=0001"
+MP10-PROGRAM,PASS setelah repair,OK,"PASS MP10-PROGRAM: 37 pemeriksaan, 0 kegagalan"

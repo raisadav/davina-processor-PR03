@@ -19,7 +19,7 @@ for m in sorted(A.glob("evidence/chapter*/manifest.csv")):
         s = "-" if i not in sva else "OK" if all(x == "OK" for x in sva[i]) else "GAGAL"
         total += 1; mutan += len(mt); buruk += (not ok) or s == "GAGAL"
         b.append(f"| {i} | {'LULUS' if ok else 'GAGAL'} | {n} | {sum(r['hasil'] == 'OK' for r in mt)}/{len(mt)} | {s} | [log](chapter{m.parent.name[-2:]}/{i}.log) |")
-h = [f"| `{f.relative_to(A).as_posix()}` | `{hashlib.sha256(f.read_bytes()).hexdigest()}` |" for f in sorted(A.glob("CH0*/rtl/*.sv"))]
+h = [f"| `{f.relative_to(A).as_posix()}` | `{hashlib.sha256(f.read_bytes()).hexdigest()}` |" for f in sorted(A.glob("CH*/rtl/*.sv"))]
 isi = ["# Ringkasan bukti", "", f"Dibuat `tools/ringkas.py`, {datetime.datetime.now(datetime.timezone.utc):%Y-%m-%d %H:%M} UTC.", "",
        f"**{total - buruk}/{total} latihan RTL lulus, {mutan} mutan diuji.** Kolom SVA: uji temporal atau invariant di simulator kedua (Verilator).", "",
        "| Latihan | Hasil | Pemeriksaan | Mutan tertangkap | SVA | Bukti |", "|---|---|---|---|---|---|", *b, "", "## SHA-256 RTL", "", "| Berkas | Hash |", "|---|---|", *h, ""]

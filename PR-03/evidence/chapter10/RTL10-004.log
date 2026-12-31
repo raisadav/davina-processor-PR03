@@ -1,0 +1,129 @@
+LATIHAN  : RTL10-004 - Alignment dan komposer port memori
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : ed31df80b03d986084bc615b1d195f8fa6b8c6719b4f63c2f3fca1d59681d779  CH10/rtl/edurv32_mem_path.sv
+SHA256   : 54c76992c13f5919d90e9070669b570ca389ab4f4ea900a5d11c792be8cb6dab  CH10/assertions/mem_path_invariants.sv
+SHA256   : 25df1726544f7371e010fef5118786c249b8691c438e13f2bf833338b785ea77  CH10/tb/tb_mem_path.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL10-004: 4224 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> word boleh di offset 2 | FAIL t=264 invariant p_word: load=1 store=0 sup=1 size=2 EA=00000002 -> addr=00000000 read=1 write=0 misaligned=0
+  [OK   ] gelombang -> evidence/chapter10/RTL10-004_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> permintaan tidak ditahan saat misaligned | FAIL t=214 invariant p_tahan: load=1 store=0 sup=1 size=1 EA=00000001 -> addr=00000000 read=1 write=0 misaligned=1
+  [OK   ] mutan M3 FAIL -> alamat port tidak diratakan | FAIL t=14 invariant p_alamat: load=1 store=0 sup=0 size=0 EA=00000001 -> addr=00000001 read=0 write=0 misaligned=0
+  [OK   ] mutan M4 FAIL -> byte ikut ditolak di alamat ganjil | FAIL t=174 invariant p_byte: load=1 store=0 sup=1 size=0 EA=00000001 -> addr=00000000 read=0 write=0 misaligned=1
+  [OK   ] PASS setelah repair -> PASS RTL10-004: 4224 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH10/model/memori_model.py port build/CH10_port.txt 10004 40
+4224 vektor -> build/CH10_port.txt (seed 10004)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mem_path -o build/CH10/RTL10-004/bersih.vvp CH10/rtl/edurv32_mem_path.sv CH10/assertions/mem_path_invariants.sv CH10/tb/tb_mem_path.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-004/bersih.vvp  +vec=build/CH10_port.txt +csv=evidence/chapter10/RTL10-004_matriks.csv
+PASS RTL10-004: 4224 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 42240 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mem_path CH10/rtl/edurv32_mem_path.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH10/rtl/edurv32_mem_path.sv; hierarchy -check -top edurv32_mem_path; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mem_path; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH10/RTL10-004/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mem_path ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       17 wires
+       80 wire bits
+        9 public wires
+       72 public wire bits
+        9 ports
+       72 port bits
+       11 cells
+        1   $_ANDNOT_
+        5   $_AND_
+        2   $_NAND_
+        3   $_OR_
+
+== MUTAN M1: word boleh di offset 2 ==
+berkas  : edurv32_mem_path.sv
+semula  : 2'd2:    rata = (effective_addr_i[1:0] == 2'b00);
+menjadi : 2'd2:    rata = !effective_addr_i[0];
+$ iverilog -g2012 -Wall -Itools -s tb_mem_path -o build/CH10/RTL10-004/M1.vvp build/CH10/RTL10-004/M1/edurv32_mem_path.sv CH10/assertions/mem_path_invariants.sv CH10/tb/tb_mem_path.sv
+build/CH10/RTL10-004/M1/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M1/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M1/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-004/M1.vvp  +vec=build/CH10_port.txt +csv=evidence/chapter10/RTL10-004_matriks.csv +vcd=build/CH10/RTL10-004/M1.vcd
+FAIL t=264 invariant p_word: load=1 store=0 sup=1 size=2 EA=00000002 -> addr=00000000 read=1 write=0 misaligned=0
+FATAL: CH10/assertions/mem_path_invariants.sv:17: invariant port memori dilanggar
+       Time: 264  Scope: tb_mem_path.inv.langgar
+[kode keluar 1]
+gelombang: evidence/chapter10/RTL10-004_M1_gelombang.svg
+
+== MUTAN M2: permintaan tidak ditahan saat misaligned ==
+berkas  : edurv32_mem_path.sv
+semula  : is_load_i  && rata
+menjadi : is_load_i
+$ iverilog -g2012 -Wall -Itools -s tb_mem_path -o build/CH10/RTL10-004/M2.vvp build/CH10/RTL10-004/M2/edurv32_mem_path.sv CH10/assertions/mem_path_invariants.sv CH10/tb/tb_mem_path.sv
+build/CH10/RTL10-004/M2/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M2/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M2/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-004/M2.vvp  +vec=build/CH10_port.txt +csv=evidence/chapter10/RTL10-004_matriks.csv
+FAIL t=214 invariant p_tahan: load=1 store=0 sup=1 size=1 EA=00000001 -> addr=00000000 read=1 write=0 misaligned=1
+FATAL: CH10/assertions/mem_path_invariants.sv:17: invariant port memori dilanggar
+       Time: 214  Scope: tb_mem_path.inv.langgar
+[kode keluar 1]
+
+== MUTAN M3: alamat port tidak diratakan ==
+berkas  : edurv32_mem_path.sv
+semula  : {effective_addr_i[31:2], 2'b00}
+menjadi : effective_addr_i
+$ iverilog -g2012 -Wall -Itools -s tb_mem_path -o build/CH10/RTL10-004/M3.vvp build/CH10/RTL10-004/M3/edurv32_mem_path.sv CH10/assertions/mem_path_invariants.sv CH10/tb/tb_mem_path.sv
+build/CH10/RTL10-004/M3/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M3/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M3/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-004/M3.vvp  +vec=build/CH10_port.txt +csv=evidence/chapter10/RTL10-004_matriks.csv
+FAIL t=14 invariant p_alamat: load=1 store=0 sup=0 size=0 EA=00000001 -> addr=00000001 read=0 write=0 misaligned=0
+FATAL: CH10/assertions/mem_path_invariants.sv:17: invariant port memori dilanggar
+       Time: 14  Scope: tb_mem_path.inv.langgar
+[kode keluar 1]
+
+== MUTAN M4: byte ikut ditolak di alamat ganjil ==
+berkas  : edurv32_mem_path.sv
+semula  : 2'd0:    rata = 1'b1;
+menjadi : 2'd0:    rata = !effective_addr_i[0];
+$ iverilog -g2012 -Wall -Itools -s tb_mem_path -o build/CH10/RTL10-004/M4.vvp build/CH10/RTL10-004/M4/edurv32_mem_path.sv CH10/assertions/mem_path_invariants.sv CH10/tb/tb_mem_path.sv
+build/CH10/RTL10-004/M4/edurv32_mem_path.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M4/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M4/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+build/CH10/RTL10-004/M4/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-004/M4.vvp  +vec=build/CH10_port.txt +csv=evidence/chapter10/RTL10-004_matriks.csv
+FAIL t=174 invariant p_byte: load=1 store=0 sup=1 size=0 EA=00000001 -> addr=00000000 read=0 write=0 misaligned=1
+FATAL: CH10/assertions/mem_path_invariants.sv:17: invariant port memori dilanggar
+       Time: 174  Scope: tb_mem_path.inv.langgar
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mem_path -o build/CH10/RTL10-004/repair.vvp CH10/rtl/edurv32_mem_path.sv CH10/assertions/mem_path_invariants.sv CH10/tb/tb_mem_path.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH10/RTL10-004/repair.vvp  +vec=build/CH10_port.txt +csv=evidence/chapter10/RTL10-004_matriks.csv
+PASS RTL10-004: 4224 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 42240 (1s)
+[kode keluar 0]

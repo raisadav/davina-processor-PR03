@@ -1,4 +1,4 @@
-# Readiness gate Bab 1 sampai 6
+# Readiness gate Bab 1 sampai 10
 
 Buku menutup setiap bab dengan gate sendiri. **Teknis** dinilai dari bukti. **Penuh** baru tercapai setelah bagian Davina dan rekan selesai, jadi belum ada gate yang ditandai lulus penuh.
 
@@ -10,6 +10,10 @@ Buku menutup setiap bab dengan gate sendiri. **Teknis** dinilai dari bukti. **Pe
 | 4 | terpenuhi | OPEN | tinjauan rekan, confidence check |
 | 5 | terpenuhi | OPEN | tinjauan HDS oleh manusia, confidence check |
 | 6 | terpenuhi | OPEN | tinjauan rekan, confidence check |
+| 7 | terpenuhi | OPEN | confidence check |
+| 8 | terpenuhi | OPEN | confidence check |
+| 9 | terpenuhi | OPEN | reproduksi di lingkungan bersih lain, confidence check |
+| 10 | terpenuhi | OPEN | reproduksi di lingkungan bersih lain, confidence check |
 
 ## Rincian
 
@@ -32,5 +36,14 @@ Buku menutup setiap bab dengan gate sendiri. **Teknis** dinilai dari bukti. **Pe
 | 6 | field dan immediate sama dengan oracle independen | RTL6-001, RTL6-002, silang GNU |
 | 6 | setiap pasangan OP dan OP-IMM sah sampai ke kode ALU beku; yang cacat terdeteksi; opcode lain tidak salah digolongkan | RTL6-003, RTL6-004 |
 | 6 | mutan field, immediate, dan fungsi gagal; antarmuka ALU dan register file tidak berubah | RTL6-001 sampai 005, [CHANGE_CONTROL](../requirements/CHANGE_CONTROL.md) |
+| 7 | NB7, RTL7, ISA7 memenuhi tujuh kolom | [CH07/JAWABAN](../CH07/JAWABAN.md) |
+| 7 | reset, urut, enam relasi diambil dan tidak, signedness, target maju dan mundur, link, bit 0 | RTL7-001 sampai 005 |
+| 7 | misaligned tidak disebut trap; mutan gagal; antarmuka Bab 4 sampai 6 tetap | RTL7-003 M8, RTL7-004 M3, [CHANGE_CONTROL](../requirements/CHANGE_CONTROL.md) |
+| 8 | NB8, RTL8, ISA8 memenuhi tujuh kolom | [CH08/JAWABAN](../CH08/JAWABAN.md) |
+| 8 | semua selector, dua kelas selector ilegal, alias rd, x0, commit ditahan | RTL8-001 sampai 005, sva_datapath |
+| 9 | NB9, RTL9, ISA9 memenuhi tujuh kolom | [CH09/JAWABAN](../CH09/JAWABAN.md) |
+| 9 | setiap kelas supported benar; LOAD, STORE, MISC-MEM, SYSTEM deferred; yang cacat ditolak; tidak commit | RTL9-001, 002, 005 |
+| 10 | NB10, RTL10, ISA10 memenuhi tujuh kolom; matriks tanpa yatim | [CH10/JAWABAN](../CH10/JAWABAN.md), NB10-001 |
+| 10 | funct3, semua jalur byte, alignment, load x0, store tidak menulis rd, kode 3 tetap cadangan | RTL10-001 sampai 005 |
 
 Lulus gate hanya berarti RTL belajar ini lulus uji yang tercatat. Itu bukan penutupan timing, kesiapan foundry, atau bukti silikon.

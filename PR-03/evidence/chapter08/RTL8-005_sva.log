@@ -1,0 +1,49 @@
+LATIHAN  : RTL8-005 - Slice satu siklus terkontrol (mini-project Bab 8)
+TANGGAL  : 2026-12-31 07:04 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 8005
+SHA256   : 4999884ff5b1c3dba3a64ed5e5bbd392073c90f7e4904fc9a6dd5ae4860cf492  CH04/rtl/edurv32_alu.sv
+SHA256   : 49d147dfacb32b74381b94cf724cf5985bef178b195867fda625c2e5208ea03c  CH05/rtl/edurv32_regfile.sv
+SHA256   : 51afc2932458143a7a3e74e4f39e0c4d3e23a054a631c9d55f92d85f97faf8b1  CH08/rtl/edurv32_alu_a_select.sv
+SHA256   : dcdb93dd2efe9a48d12385774c90f17f90787f5965490ed82812f09bf84024ff  CH08/rtl/edurv32_alu_b_select.sv
+SHA256   : 2aacb11afb33d29423f60a02a5f9f2928473c9e0598bab7a379fcf5580c8c378  CH08/rtl/edurv32_wb_select.sv
+SHA256   : a7818fa2bbc9f3343fdf9ab1a865eca401eb450dbb51117c7260e83797a5fc7b  CH08/rtl/edurv32_datapath_select.sv
+SHA256   : b07f3f0605dfe7419b3241edc86c4b0506328406b7fd25fd00cb115c71eac014  CH08/rtl/edurv32_single_cycle_datapath.sv
+SHA256   : 9a72ce39a582b9e5ac811604a5c2dacf82c22fc86be268a1cd15fb8b31160f84  CH08/tb/tb_single_cycle_datapath.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M5 -> [365] %Error: sva_datapath.sv:25: Assertion failed in tb_single_cycle_datapath.a.a_wb_link: SVA a_wb_link: writeback bukan PC+4
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_single_cycle_datapath --prefix Vsim --Mdir /tmp/verilator/RTL8-005_bersih -o sim CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv CH08/assertions/sva_datapath.sv CH08/tb/tb_single_cycle_datapath.sv
+$ /tmp/verilator/RTL8-005_bersih/sim +seed=8005 +vec=evidence/chapter08/RTL8-005_vektor.txt +id=RTL8-005 
+JEJAK rute-op                rs1=x5 rs2=x12 rd=x7 A=7 B=b alu=12 wb=12 ilegal=0 commit=1
+JEJAK rute-opimm             rs1=x5 rs2=x12 rd=x7 A=7 B=c alu=13 wb=13 ilegal=0 commit=1
+JEJAK rute-auipc             rs1=x5 rs2=x12 rd=x9 A=1000 B=12000 alu=13000 wb=13000 ilegal=0 commit=1
+JEJAK rute-lui               rs1=x5 rs2=x12 rd=x10 A=7 B=12345000 alu=12345007 wb=12345000 ilegal=0 commit=1
+JEJAK rute-link              rs1=x5 rs2=x12 rd=x1 A=7 B=40 alu=47 wb=204 ilegal=0 commit=1
+JEJAK alias-rs1              rs1=x5 rs2=x6 rd=x5 A=7 B=3 alu=a wb=a ilegal=0 commit=1
+JEJAK alias-rs2              rs1=x5 rs2=x6 rd=x6 A=a B=3 alu=d wb=d ilegal=0 commit=1
+JEJAK tulis-x0               rs1=x5 rs2=x6 rd=x0 A=a B=d alu=17 wb=17 ilegal=0 commit=0
+JEJAK baca-x0                rs1=x0 rs2=x0 rd=x2 A=0 B=0 alu=0 wb=0 ilegal=0 commit=0
+JEJAK wb-ilegal              rs1=x5 rs2=x6 rd=x13 A=a B=d alu=17 wb=0 ilegal=1 commit=0
+PASS RTL8-005: 5281 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M5 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_single_cycle_datapath --prefix Vsim --Mdir /tmp/verilator/RTL8-005_M5 -o sim CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv build/CH08/RTL8-005_sva/M5/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv CH08/assertions/sva_datapath.sv CH08/tb/tb_single_cycle_datapath.sv
+$ /tmp/verilator/RTL8-005_M5/sim +seed=8005 +vec=evidence/chapter08/RTL8-005_vektor.txt +id=RTL8-005 +hanya_sva
+JEJAK rute-op                rs1=x5 rs2=x12 rd=x7 A=7 B=b alu=12 wb=12 ilegal=0 commit=1
+JEJAK rute-opimm             rs1=x5 rs2=x12 rd=x7 A=7 B=c alu=13 wb=13 ilegal=0 commit=1
+JEJAK rute-auipc             rs1=x5 rs2=x12 rd=x9 A=1000 B=12000 alu=13000 wb=13000 ilegal=0 commit=1
+JEJAK rute-lui               rs1=x5 rs2=x12 rd=x10 A=7 B=12345000 alu=12345007 wb=12345000 ilegal=0 commit=1
+JEJAK rute-link              rs1=x5 rs2=x12 rd=x1 A=7 B=40 alu=47 wb=200 ilegal=0 commit=1
+[365] %Error: sva_datapath.sv:25: Assertion failed in tb_single_cycle_datapath.a.a_wb_link: SVA a_wb_link: writeback bukan PC+4
+%Error: CH08/assertions/sva_datapath.sv:25: Verilog $stop
+Aborting...
+[kode keluar 1]

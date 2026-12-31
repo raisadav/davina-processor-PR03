@@ -12,3 +12,10 @@ terlihat   alu_decode funct7=x        valid=0 illegal=1
 TERSAMAR   ctrl_seq tanpa reset       state=000 setelah 2 tepi
 TERSAMAR   fsm3 tanpa reset           state=00 setelah 2 tepi
 terlihat   counter tanpa reset        count=xxxx setelah 2 tepi
+terlihat   branch_compare funct3=x    taken=0 illegal=1
+terlihat   alu_a_select sel=x         a=00000000 illegal=1
+terlihat   wb_select sel=x            wb=00000000 illegal=1
+terlihat   control_unit opcode=x      sup/def/ill=001 rf_we=0
+terlihat   mem_decode funct3=x        supported=x illegal=x
+terlihat   mem_path alamat=x          write=x misaligned=x
+terlihat   pc tanpa reset             pc=xxxxxxxx setelah 2 tepi

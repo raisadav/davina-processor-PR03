@@ -9,7 +9,7 @@ def siapkan(bab):
     global _bab
     _bab = bab
     os.chdir(AKAR)
-    sys.path[:0] = [str(p) for p in sorted(AKAR.glob("CH0*/model"))]
+    sys.path[:0] = [str(p) for p in sorted(AKAR.glob("CH*/model"))]
     os.makedirs(f"evidence/chapter{bab[2:]}", exist_ok=True)
     print(f"{bab} | Python {platform.python_version()} | folder kerja = akar repo")
 

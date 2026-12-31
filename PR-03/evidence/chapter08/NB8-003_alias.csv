@@ -1,0 +1,5 @@
+kasus,rd,rs1 sebelum,rs2 sebelum,ALU,writeback,rd sebelum tepi,rd sesudah tepi,commit
+rd=rs1,x5,7,11,18,18,7,18,1
+rd=rs2,x12,7,11,18,18,11,18,1
+rd=x0,x0,7,11,18,18,0,0,0
+selector WB ilegal,x5,7,11,18,0,7,7,0

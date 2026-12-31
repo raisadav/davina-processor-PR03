@@ -1,6 +1,6 @@
-# PR-03 Davina: Processor Design, Hari 1 (Bab 0 sampai 6)
+# PR-03 Davina: Processor Design, Hari 1 dan 2 (Bab 0 sampai 10)
 
-Portofolio EduRV-32 dari satu gerbang sampai satu kata mesin yang mengaktifkan operasi ALU yang benar. Hari 2 sampai 4 belum dikerjakan.
+Portofolio EduRV-32 dari satu gerbang sampai program kecil yang menghitung, bercabang, serta membaca dan menulis memori. Hari 3 dan 4 belum dikerjakan.
 
 ## Mulai
 
@@ -27,7 +27,7 @@ Menjalankan uji menulis ulang berkas di `evidence/` dengan tanggal baru.
 
 ## Membaca hasil
 
-1. [final/GATE_HARI1.md](final/GATE_HARI1.md): apakah gate Hari 1 terpenuhi dan buktinya.
+1. [final/GATE_HARI1.md](final/GATE_HARI1.md) dan [final/GATE_HARI2.md](final/GATE_HARI2.md): apakah gate terpenuhi dan buktinya.
 2. [evidence/RINGKASAN.md](evidence/RINGKASAN.md): semua latihan RTL, jumlah mutan, dan hash.
 3. [final/MATRIKS_TUGAS.md](final/MATRIKS_TUGAS.md): setiap tugas asli buku, status, dan buktinya.
 4. `CHxx/JAWABAN.md`: jawaban semua jalur latihan. `CHxx/DIAGRAM.md`: diagram logika dan waveform.
@@ -55,6 +55,6 @@ Pada waveform dan log, sinyal `h_...` atau `hr` adalah nilai harapan dari model.
 
 Mutan dibuat di `build/` dari salinan RTL. RTL asli tidak pernah diubah oleh uji.
 
-## Laporan Hari 1
+## Laporan
 
-[Laporan Word](final/LAPORAN_HARI1.docx) dan [PDF](final/LAPORAN_HARI1.pdf). Naskahnya di `tools/laporan/isi.md`; angka dan tabel uji diambil dari `evidence/`. Untuk membuat ulang, jalankan `bash tools/laporan/jalankan.sh` di container setelah `uji_semua.sh`, lalu `tools/laporan/word.ps1` di Windows untuk daftar isi dan PDF. Pembuatan ulang menimpa suntingan yang dibuat langsung di Word.
+[Laporan Word](final/LAPORAN_HARI1.docx) dan [PDF](final/LAPORAN_HARI1.pdf). Naskahnya di `tools/laporan/isi.md`; angka dan tabel uji diambil dari `evidence/`. Laporan Hari 2: [Word](final/LAPORAN_HARI2.docx) dan [PDF](final/LAPORAN_HARI2.pdf), naskahnya `tools/laporan/isi2.md`. Untuk membuat ulang, jalankan `bash tools/laporan/jalankan.sh` di container setelah `uji_semua.sh`, lalu `tools/laporan/word.ps1` di Windows (tambahkan angka 2 pada keduanya untuk Hari 2) untuk daftar isi dan PDF. Pembuatan ulang menimpa suntingan yang dibuat langsung di Word.

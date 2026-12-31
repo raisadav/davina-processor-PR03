@@ -52,6 +52,13 @@ A = {
  "06_field": ("RTL6-001", "instruction_i opcode_o rd_o funct3_o rs1_o rs2_o funct7_o", 0, 10, None),
  "06_imm": ("RTL6-002", "imm_kind_i instruction_i imm_o h", 872, 15, None),
  "06_slice": ("RTL6-005", "clk_i instruction_i rd_o rs1_o rs2_o rs1_data_o rs2_data_o alu_operation_o rtype_valid_o result_o", 338, 104, None),
+ "07_reset": ("RTL7-001", "clk_i rst_ni next_pc_i pc_o", 0, 70, None),
+ "07_pc": ("RTL7-005", "clk_i pc_o instruction_i branch_taken_o redirect_o next_pc_o link_o pc_commit_o", dict(pc_o=4, rst_ni=1, rf_we_i=0), 76, None),
+ "08_datapath": ("RTL8-004", "clk_i rs1_data_o rs2_data_o alu_a_sel_i alu_a_o alu_b_sel_i alu_b_o alu_result_o wb_sel_i wb_data_o rf_we_i", dict(alu_a_o=7, alu_b_o=11, rf_we_i=1), 76, None),
+ "09_program": ("MP09-PROGRAM", "clk_i pc_o instruction_i is_branch_o is_jal_o branch_taken_o rf_we_o wb_data_o next_pc_o deferred_o commit_o", dict(pc_o=0x18), 76, None),
+ "09_deferred": ("MP09-PROGRAM", "clk_i pc_o instruction_i supported_o deferred_o rf_we_o next_pc_o commit_o", dict(pc_o=0x54), 46, None),
+ "10_program": ("MP10-PROGRAM", "clk_i pc_o instruction_i alu_result_o mem_addr_o mem_read_o mem_write_o mem_wdata_o mem_wstrb_o mem_rdata_i load_data_o wb_data_o commit_o", dict(mem_write_o=1, mem_wstrb_o=2), 76, None),
+ "10_misaligned": ("MP10-PROGRAM", "clk_i pc_o instruction_i alu_result_o mem_read_o access_misaligned_o rf_we_o commit_o", dict(pc_o=0x58), 46, None),
 }
 LEBAR, LAYAR = 920, 560
 
@@ -75,7 +82,7 @@ def rekam(nama, slot):
     g = [f'[dumpfile] "{p}"', f"[timestart] {awal}", f"[size] {LEBAR} {LAYAR}", "[pos] 0 0", f"*{z:.6f} {-1 if tanda is None else tanda}" + " -1" * 26, "[sst_expanded] 0", f"[signals_width] {lw}"]
     for n in s:
         r, w, _ = sig[n]
-        g += ["@28" if w <= 4 and n not in ("operation_i", "alu_operation_o", "count4", "count_o", "state_o", "sel_i", "index_o", "imm_kind_i", "idx") else "@24" if n in ("count4", "count_o", "state_o", "index_i", "index_o", "sel_i", "idx", "rd_o", "rs1_o", "rs2_o", "waddr_i", "raddr1_i", "raddr2_i", "rs1_addr_i", "rs2_addr_i", "rs1_i", "rs2_i", "rd_i", "field_o", "imm_kind_i") else "@22", f"{top}.{n}{r}"]
+        g += ["@28" if w <= 4 and n not in ("operation_i", "alu_operation_o", "count4", "count_o", "state_o", "sel_i", "index_o", "imm_kind_i", "idx", "mem_wstrb_o", "alu_a_sel_i", "wb_sel_i") else "@24" if n in ("count4", "count_o", "state_o", "index_i", "index_o", "sel_i", "idx", "rd_o", "rs1_o", "rs2_o", "waddr_i", "raddr1_i", "raddr2_i", "rs1_addr_i", "rs2_addr_i", "rs1_i", "rs2_i", "rd_i", "field_o", "imm_kind_i", "alu_a_sel_i", "wb_sel_i") else "@22", f"{top}.{n}{r}"]
     sv = f"{K}/{nama}.gtkw"; open(sv, "w").write("\n".join(g) + "\n")
     L = f":{80 + slot}"; env = dict(os.environ, DISPLAY=L)
     h = subprocess.Popen(["gtkwave", p, sv], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Buat final/MATRIKS_TUGAS.md: setiap tugas asli buku Bab 0-6, dengan status yang dihitung dari bukti."""
+"""Buat final/MATRIKS_TUGAS.md: setiap tugas asli buku Bab 0-10, dengan status yang dihitung dari bukti."""
 import csv, json, pathlib, re, sys
 A = pathlib.Path(__file__).resolve().parent.parent
-JUMLAH = {1: (2, 3, 3), 2: (3, 4, 3), 3: (6, 6, 4), 4: (4, 5, 4), 5: (4, 5, 4), 6: (4, 5, 5)}      # NB, RTL, ISA
+JUMLAH = {1: (2, 3, 3), 2: (3, 4, 3), 3: (6, 6, 4), 4: (4, 5, 4), 5: (4, 5, 4), 6: (4, 5, 5),
+          7: (4, 5, 5), 8: (4, 5, 5), 9: (4, 5, 5), 10: (4, 5, 5)}      # NB, RTL, ISA
 MP = {1: ("MP01-BITFIELD", "Bitfield Inspector"), 2: ("MP02-ROUTER", "Instruction Field Router"), 3: ("MP03-SEQUENCER", "Verified Control Sequencer"),
-      4: ("RTL4-005", "Verified ALU Release Candidate"), 5: ("RTL5-005", "Verified Register-ALU Slice"), 6: ("RTL6-005", "Machine Word to ALU Evidence")}
+      4: ("RTL4-005", "Verified ALU Release Candidate"), 5: ("RTL5-005", "Verified Register-ALU Slice"), 6: ("RTL6-005", "Machine Word to ALU Evidence"),
+      7: ("RTL7-005", "Verified Control-Flow Explorer"), 8: ("RTL8-005", "Controlled One-Cycle Execution Slice"), 9: ("MP09-PROGRAM", "Instruction-Driven Execution Slice"), 10: ("MP10-PROGRAM", "HDS-Driven Memory Execution")}
 buruk = []
 
 
@@ -37,12 +39,17 @@ def notebook(b, i):
     if not ok:
         buruk.append(i)
     extra = sorted((A / f"evidence/chapter{b:02}").glob(f"{i}_*.csv"))
+    if b > 6:
+        e = A / f"evidence/chapter{b:02}"
+        extra = extra or sorted(e.glob(f"{i.lower().replace('-', '_')}_*.csv"))
+        if i.startswith("ISA"):
+            extra += [e / f"ISA{b}_GNU.log", e / f"ISA{b}_SPIKE.log"]
     if i.startswith("ISA6"):
         extra.append(A / "evidence/chapter06/ISA6_GNU.log")
     return ("DONE" if ok else "GAGAL"), ", ".join([tautan(p)] + [tautan(x.relative_to(A).as_posix()) for x in extra])
 
 
-o = ["# Matriks tugas asli, Hari 1", "",
+o = ["# Matriks tugas asli, Hari 1 dan 2", "",
      "Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompokan, jadi yang dihitung di sini adalah setiap tugas asli di buku. "
      "DONE berarti buktinya ada dan pemeriksaannya lulus: untuk RTL termasuk mutan yang gagal dan PASS setelah repair.", ""]
 total = 0
@@ -55,7 +62,7 @@ for nama, st, bk in [("Gerbang AND, PASS-FAIL-PASS", s, l), ("Versi alat", "DONE
     o.append(f"| {nama} | {st} | {bk} |")
 for b, (nb, r, isa) in JUMLAH.items():
     k = f"{b:02}" if b < 3 else str(b)
-    o += ["", f"## Bab {b} (PR-D1.{b:02})", "", "| Tugas | Status | Bukti |", "|---|---|---|"]
+    o += ["", f"## Bab {b} (PR-D{1 if b < 7 else 2}.{b:02})", "", "| Tugas | Status | Bukti |", "|---|---|---|"]
     for awal, n, f in (("NB", nb, notebook), ("RTL", r, rtl), ("ISA", isa, notebook)):
         for x in range(1, n + 1):
             i = f"{awal}{k}-{x:03}"; st, bk = f(b, i); total += 1
@@ -64,12 +71,12 @@ for b, (nb, r, isa) in JUMLAH.items():
     o.append(f"| Mini-project {MP[b][1]} | {st} | {bk} |")
     if b == 3:
         st, bk = rtl(3, "NP3-GAMBAR31"); o.append(f"| Notice and Predict 3.1.1 | {st} | {bk} |")
-    for nama, st, p in (("Tinjauan AI terbatas", "DONE", "evidence/AI_REVIEW_BAB1-6.md"), ("Keputusan desain", "DONE", "requirements/DECISION_RECORD.md"),
+    for nama, st, p in (("Tinjauan AI terbatas", "DONE", "evidence/AI_REVIEW_BAB1-6.md" if b < 7 else "evidence/AI_REVIEW_BAB7-10.md"), ("Keputusan desain", "DONE", "requirements/DECISION_RECORD.md"),
                         ("HDS dan catatan blok", "DONE", "requirements/KATALOG_BLOK.md"), ("Catatan kemajuan prosesor", "DONE", "requirements/PROGRESS_BASELINE.md"),
-                        ("Readiness gate", "teknis terpenuhi, penuh OPEN", "final/READINESS_GATES.md"), ("Prediksi sendiri", "OPEN, Davina", "LEMBAR_PREDIKSI.md"),
+                        ("Readiness gate", "teknis terpenuhi, penuh OPEN", "final/READINESS_GATES.md"), ("Prediksi sendiri", "OPEN, Davina" if b < 7 else "terisi, belum diuji mentor", "LEMBAR_PREDIKSI.md" if b < 7 else "LEMBAR_PREDIKSI_HARI2_B.md"),
                         ("Confidence check", "OPEN, Davina", f"CH{b:02}/CONFIDENCE_CHECK.md")):
         o.append(f"| {nama} | {st} | {tautan(p)} |")
-o += ["", "## Challenge", "", "Tidak ada di Bab 0 sampai 6. Satu-satunya di Bab 0 sampai 18 adalah `SYS12-002 Evidence Boundary Challenge` di Bab 12, bagian Hari 3: NOT RUN.", ""]
+o += ["", "## Challenge", "", "Tidak ada di Bab 0 sampai 10. Satu-satunya di Bab 0 sampai 18 adalah `SYS12-002 Evidence Boundary Challenge` di Bab 12, bagian Hari 3: NOT RUN.", ""]
 (A / "final/MATRIKS_TUGAS.md").write_text("\n".join(o), encoding="utf-8", newline="\n")
 print(f"{total - len([x for x in buruk if '/' not in x])}/{total} latihan dan mini-project punya bukti lulus -> final/MATRIKS_TUGAS.md")
 if buruk:

@@ -1,0 +1,90 @@
+LATIHAN  : RTL8-002 - Selector operand B: rs2 atau immediate
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 8002
+SHA256   : dcdb93dd2efe9a48d12385774c90f17f90787f5965490ed82812f09bf84024ff  CH08/rtl/edurv32_alu_b_select.sv
+SHA256   : 2fa3a8f66e601acfa39e48dda48ce4e9205303102533b19bf734bffcb65eac35  CH08/tb/tb_alu_b_select.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL8-002: 2410 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> selector diabaikan, selalu rs2 | FAIL t=15 sel=1 rs2=11223344 imm=00000100 dapat=11223344 harap=00000100
+  [OK   ] gelombang -> evidence/chapter08/RTL8-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> selector diabaikan, selalu immediate | FAIL t=5 sel=0 rs2=11223344 imm=00000100 dapat=00000100 harap=11223344
+  [OK   ] injeksi ditolak -> FAIL t=205 alu_b_sel tidak dikenal: sel=x b=XXXXXXX7
+  [OK   ] PASS setelah repair -> PASS RTL8-002: 2410 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH08/model/datapath_model.py b evidence/chapter08/RTL8-002_vektor.txt 8002 1200
+2410 vektor -> evidence/chapter08/RTL8-002_vektor.txt (seed 8002)
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu_b_select -o build/CH08/RTL8-002/bersih.vvp CH08/rtl/edurv32_alu_b_select.sv CH08/tb/tb_alu_b_select.sv
+$ vvp -n build/CH08/RTL8-002/bersih.vvp +seed=8002 +vec=evidence/chapter08/RTL8-002_vektor.txt
+PASS RTL8-002: 2410 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 24100 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_alu_b_select CH08/rtl/edurv32_alu_b_select.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH08/rtl/edurv32_alu_b_select.sv; hierarchy -check -top edurv32_alu_b_select; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_alu_b_select; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH08/RTL8-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_alu_b_select ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       97 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       32 cells
+       32   $_MUX_
+
+== MUTAN M1: selector diabaikan, selalu rs2 ==
+berkas  : edurv32_alu_b_select.sv
+semula  : alu_b_sel_i ? imm_i : rs2_data_i
+menjadi : rs2_data_i
+$ iverilog -g2012 -Wall -Itools -s tb_alu_b_select -o build/CH08/RTL8-002/M1.vvp build/CH08/RTL8-002/M1/edurv32_alu_b_select.sv CH08/tb/tb_alu_b_select.sv
+$ vvp -n build/CH08/RTL8-002/M1.vvp +seed=8002 +vec=evidence/chapter08/RTL8-002_vektor.txt +vcd=build/CH08/RTL8-002/M1.vcd
+FAIL t=15 sel=1 rs2=11223344 imm=00000100 dapat=11223344 harap=00000100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 15  Scope: tb_alu_b_select.gagal
+[kode keluar 1]
+gelombang: evidence/chapter08/RTL8-002_M1_gelombang.svg
+
+== MUTAN M2: selector diabaikan, selalu immediate ==
+berkas  : edurv32_alu_b_select.sv
+semula  : alu_b_sel_i ? imm_i : rs2_data_i
+menjadi : imm_i
+$ iverilog -g2012 -Wall -Itools -s tb_alu_b_select -o build/CH08/RTL8-002/M2.vvp build/CH08/RTL8-002/M2/edurv32_alu_b_select.sv CH08/tb/tb_alu_b_select.sv
+$ vvp -n build/CH08/RTL8-002/M2.vvp +seed=8002 +vec=evidence/chapter08/RTL8-002_vektor.txt
+FAIL t=5 sel=0 rs2=11223344 imm=00000100 dapat=00000100 harap=11223344
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5  Scope: tb_alu_b_select.gagal
+[kode keluar 1]
+
+== INJEKSI STIMULUS: selector bernilai x, assertion harus menolak ==
+$ vvp -n build/CH08/RTL8-002/bersih.vvp +seed=8002 +vec=evidence/chapter08/RTL8-002_vektor.txt +injeksi_x
+FAIL t=205 alu_b_sel tidak dikenal: sel=x b=XXXXXXX7
+FATAL: CH08/tb/tb_alu_b_select.sv:20: a_dikenal
+       Time: 205  Scope: tb_alu_b_select.a_dikenal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_alu_b_select -o build/CH08/RTL8-002/repair.vvp CH08/rtl/edurv32_alu_b_select.sv CH08/tb/tb_alu_b_select.sv
+$ vvp -n build/CH08/RTL8-002/repair.vvp +seed=8002 +vec=evidence/chapter08/RTL8-002_vektor.txt
+PASS RTL8-002: 2410 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 24100 (1s)
+[kode keluar 0]

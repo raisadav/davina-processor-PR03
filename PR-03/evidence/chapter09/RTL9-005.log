@@ -1,0 +1,1003 @@
+LATIHAN  : RTL9-005 - Slice eksekusi non-memori, aliran acak
+TANGGAL  : 2026-12-31 07:03 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : 9005
+SHA256   : 4999884ff5b1c3dba3a64ed5e5bbd392073c90f7e4904fc9a6dd5ae4860cf492  CH04/rtl/edurv32_alu.sv
+SHA256   : 49d147dfacb32b74381b94cf724cf5985bef178b195867fda625c2e5208ea03c  CH05/rtl/edurv32_regfile.sv
+SHA256   : 1d7f6b480d407994cefc0f3484efa8bc54dac8b2c969c2e217bc1fa9a216efc6  CH06/rtl/edurv32_instruction_fields.sv
+SHA256   : 9a8ba5e81cea6d8039563e2d1354677054d70d9548d7a7a85621895bb7b97add  CH06/rtl/edurv32_imm_gen.sv
+SHA256   : 478a85a65906f8c65f042f5f37171f95121296733abec921f8ca5875df478e17  CH06/rtl/edurv32_alu_decode.sv
+SHA256   : 51afc2932458143a7a3e74e4f39e0c4d3e23a054a631c9d55f92d85f97faf8b1  CH08/rtl/edurv32_alu_a_select.sv
+SHA256   : dcdb93dd2efe9a48d12385774c90f17f90787f5965490ed82812f09bf84024ff  CH08/rtl/edurv32_alu_b_select.sv
+SHA256   : 2aacb11afb33d29423f60a02a5f9f2928473c9e0598bab7a379fcf5580c8c378  CH08/rtl/edurv32_wb_select.sv
+SHA256   : a7818fa2bbc9f3343fdf9ab1a865eca401eb450dbb51117c7260e83797a5fc7b  CH08/rtl/edurv32_datapath_select.sv
+SHA256   : b07f3f0605dfe7419b3241edc86c4b0506328406b7fd25fd00cb115c71eac014  CH08/rtl/edurv32_single_cycle_datapath.sv
+SHA256   : 7c280122a1320e55afd9125f236fef194988fba43b15d74047b94e0b33a1d7f8  CH09/rtl/edurv32_control_unit.sv
+SHA256   : d705049d3eb14f454ba69a23eee0e50c58bfbb974074d4ac473ce7f8106241a0  CH07/rtl/edurv32_branch_compare.sv
+SHA256   : b4439e542da27193fff93e2cbf570bde1561d160c42a9ed17005407abb05c4e2  CH07/rtl/edurv32_control_flow.sv
+SHA256   : 5b602826072124f6fbe45d773b54573b9fdbc3bae072da68fb7ca6bee1c84365  CH07/rtl/edurv32_pc.sv
+SHA256   : e4518d9cdb187c168c3f7073a055af6758cb0554d7be5b9b5a8f2d01a8795c76  CH09/rtl/edurv32_control_datapath_slice.sv
+SHA256   : f84106fdf23b508bf9e6cde11b0864d4f1b47825c5120e8ab4e73544018fc472  CH09/rtl/edurv32_exec_slice.sv
+SHA256   : 6e7a0ed7b84102c82a50bc768b5b2b0d33e31174deca87be7d8a035da782b497  CH09/tb/tb_exec_slice.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL9-005: 5075 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> OP-IMM memakai rs2 | FAIL t=36 init state sesudah tepi: instr=fff08093 x1=xxxxxxxx harap=ffffffff
+  [OK   ] mutan M2 FAIL -> LUI menulis hasil ALU | FAIL t=66 init state sesudah tepi: instr=800001b7 x3=00000000 harap=80000000
+  [OK   ] mutan M3 FAIL -> AUIPC memakai rs1 | FAIL t=666 auipc state sesudah tepi: instr=00012497 x9=00012001 harap=00012100
+  [OK   ] mutan M4 FAIL -> JAL tidak menulis PC+4 | FAIL t=676 jal state sesudah tepi: instr=040003ef x7=00000000 harap=00000108
+  [OK   ] mutan M5 FAIL -> BRANCH menulis rd | FAIL t=696 branch state sesudah tepi: instr=02c29663 x12=00000012 harap=0000000b
+  [OK   ] gelombang -> evidence/chapter09/RTL9-005_M5_gelombang.svg
+  [OK   ] mutan M6 FAIL -> JALR menerima funct3 apa pun | FAIL t=702 jalr-cacat kontrol: instr=00059767 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=101 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+  [OK   ] mutan M7 FAIL -> LOAD dianggap ilegal | FAIL t=712 load kontrol: instr=00c2a703 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010
+  [OK   ] mutan M8 FAIL -> opcode tak dikenal dianggap deferred | FAIL t=752 tak-dikenal kontrol: instr=0000007f dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+  [OK   ] mutan M9 FAIL -> kode ALU ADD dinomori ulang | FAIL t=666 auipc state sesudah tepi: instr=00012497 x9=fffee100 harap=00012100
+  [OK   ] PASS setelah repair -> PASS RTL9-005: 5075 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH09/model/inti_model.py acak evidence/chapter09/RTL9-005_vektor.txt 9005 5000
+5075 instruksi -> evidence/chapter09/RTL9-005_vektor.txt (seed 9005); arti ISA dan rute kontrol sepakat di setiap langkah
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/bersih.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv CH09/rtl/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH09/rtl/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/bersih.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000108 rd=x7 tulis=1 next=00000144 commit=1
+JEJAK branch-rd-bit-nol            pc=00000144 instr=02c29063 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x0 tulis=0 next=00000164 commit=1
+JEJAK branch                       pc=00000164 instr=02c29663 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x12 tulis=0 next=00000190 commit=1
+JEJAK jalr-cacat                   pc=00000190 instr=00059767 sup/def/ill=001 rs1=00002000 rs2=00000000 wb=00002000 rd=x14 tulis=0 next=00000194 commit=0
+JEJAK load                         pc=00000190 instr=00c2a703 sup/def/ill=010 rs1=00000007 rs2=0000000b wb=00000012 rd=x14 tulis=0 next=00000194 commit=0
+JEJAK store                        pc=00000190 instr=00c2a823 sup/def/ill=010 rs1=00000007 rs2=0000000b wb=00000012 rd=x16 tulis=0 next=00000194 commit=0
+JEJAK fence                        pc=00000190 instr=0ff0000f sup/def/ill=010 rs1=00000000 rs2=80000000 wb=80000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK ecall                        pc=00000190 instr=00000073 sup/def/ill=010 rs1=00000000 rs2=00000000 wb=00000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK tak-dikenal                  pc=00000190 instr=0000007f sup/def/ill=001 rs1=00000000 rs2=00000000 wb=00000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK add                          pc=00000190 instr=00c283b3 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x7 tulis=1 next=00000194 commit=1
+PASS RTL9-005: 5075 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 50766 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_exec_slice CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv CH09/rtl/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv CH09/rtl/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv; hierarchy -check -top edurv32_exec_slice; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_exec_slice; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH09/RTL9-005/sintesis.stat stat'
+22. Printing statistics.
+
+=== edurv32_exec_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       33 wires
+      383 wire bits
+       31 public wires
+      350 public wire bits
+       28 ports
+      345 port bits
+       35 cells
+       32   $_MUX_
+        1   $_NOR_
+        1   $_ORNOT_
+        1   $_OR_
+        3 submodules
+        1   edurv32_control_datapath_slice
+        1   edurv32_control_flow
+        1   edurv32_pc
+
+=== edurv32_control_datapath_slice ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       37 wires
+      352 wire bits
+       35 public wires
+      350 public wire bits
+       24 ports
+      312 port bits
+        3 cells
+        1   $_AND_
+        2   $_OR_
+        5 submodules
+        1   edurv32_alu_decode
+        1   edurv32_control_unit
+        1   edurv32_imm_gen
+        1   edurv32_instruction_fields
+        1   edurv32_single_cycle_datapath
+
+=== edurv32_pc ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       66 wire bits
+        4 public wires
+       66 public wire bits
+        4 ports
+       66 port bits
+       32 cells
+       32   $_DFF_PN0_
+
+=== edurv32_control_flow ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      443 wires
+      693 wire bits
+       18 public wires
+      268 public wire bits
+       14 ports
+      202 port bits
+      491 cells
+        2   $_ANDNOT_
+       44   $_AND_
+       56   $_MUX_
+      222   $_NAND_
+        4   $_NOR_
+        4   $_NOT_
+       33   $_OR_
+       27   $_XNOR_
+       99   $_XOR_
+        1 submodules
+        1   edurv32_branch_compare
+
+=== edurv32_branch_compare ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      181 wires
+      245 wire bits
+        5 public wires
+       69 public wire bits
+        5 ports
+       69 port bits
+      178 cells
+       13   $_ANDNOT_
+       64   $_AND_
+        2   $_MUX_
+       36   $_NAND_
+        3   $_NOR_
+       49   $_ORNOT_
+        1   $_OR_
+       10   $_XNOR_
+
+=== edurv32_control_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       54 wires
+       72 wire bits
+       17 public wires
+       35 public wire bits
+       17 ports
+       35 port bits
+       54 cells
+       13   $_ANDNOT_
+       16   $_AND_
+        1   $_MUX_
+        9   $_NAND_
+        6   $_NOR_
+        2   $_NOT_
+        4   $_ORNOT_
+        3   $_OR_
+
+=== edurv32_single_cycle_datapath ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       25 wires
+      290 wire bits
+       25 public wires
+      290 public wire bits
+       22 ports
+      287 port bits
+        2 cells
+        1   $_ANDNOT_
+        1   $_OR_
+        3 submodules
+        1   edurv32_alu
+        1   edurv32_datapath_select
+        1   edurv32_regfile
+
+=== edurv32_datapath_select ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       14 wires
+      264 wire bits
+       14 public wires
+      264 public wire bits
+       12 ports
+      262 port bits
+        1 cells
+        1   $_OR_
+        3 submodules
+        1   edurv32_alu_a_select
+        1   edurv32_alu_b_select
+        1   edurv32_wb_select
+
+=== edurv32_wb_select ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      194 wires
+      319 wire bits
+        6 public wires
+      131 public wire bits
+        6 ports
+      131 port bits
+      221 cells
+        5   $_ANDNOT_
+       59   $_AND_
+       96   $_NAND_
+        1   $_NOR_
+        1   $_ORNOT_
+       30   $_OR_
+       29   $_XNOR_
+
+=== edurv32_alu_b_select ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        4 wires
+       97 wire bits
+        4 public wires
+       97 public wire bits
+        4 ports
+       97 port bits
+       32 cells
+       32   $_MUX_
+
+=== edurv32_alu_a_select ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       71 wires
+      165 wire bits
+        5 public wires
+       99 public wire bits
+        5 ports
+       99 port bits
+       98 cells
+        1   $_ANDNOT_
+       96   $_NAND_
+        1   $_NOR_
+
+=== edurv32_alu_decode ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       62 wires
+       79 wire bits
+        7 public wires
+       24 public wire bits
+        7 ports
+       24 port bits
+       62 cells
+        8   $_ANDNOT_
+       16   $_AND_
+        1   $_MUX_
+       21   $_NAND_
+        5   $_NOR_
+        1   $_NOT_
+       10   $_ORNOT_
+
+=== edurv32_imm_gen ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       53 wires
+      117 wire bits
+        4 public wires
+       68 public wire bits
+        4 ports
+       68 port bits
+       82 cells
+        5   $_ANDNOT_
+       11   $_AND_
+        2   $_MUX_
+       57   $_NAND_
+        2   $_NOR_
+        1   $_NOT_
+        2   $_ORNOT_
+        2   $_OR_
+
+=== edurv32_instruction_fields ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+=== edurv32_regfile ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     3443 wires
+     4633 wire bits
+       40 public wires
+     1137 public wire bits
+        8 ports
+      113 port bits
+     4553 cells
+      260   $_ANDNOT_
+      501   $_AND_
+     1024   $_DFFE_PP_
+     1280   $_MUX_
+      707   $_NAND_
+      391   $_NOR_
+        5   $_NOT_
+      320   $_ORNOT_
+       65   $_OR_
+
+=== edurv32_alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1284 wires
+     1380 wire bits
+        9 public wires
+      105 public wire bits
+        9 ports
+      105 port bits
+     1311 cells
+       59   $_ANDNOT_
+      289   $_AND_
+      225   $_MUX_
+      431   $_NAND_
+        7   $_NOR_
+        5   $_NOT_
+       88   $_ORNOT_
+      125   $_OR_
+       64   $_XNOR_
+       18   $_XOR_
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+     7155 edurv32_exec_slice
+        3 edurv32_control_datapath_slice
+       62   edurv32_alu_decode
+       54   edurv32_control_unit
+       82   edurv32_imm_gen
+        2   edurv32_single_cycle_datapath
+     1311     edurv32_alu
+        1     edurv32_datapath_select
+       98       edurv32_alu_a_select
+       32       edurv32_alu_b_select
+      221       edurv32_wb_select
+     4553     edurv32_regfile
+      491 edurv32_control_flow
+      178   edurv32_branch_compare
+       32 edurv32_pc
+
+        +----------Count including submodules.
+        | 
+     5909 wires
+     9219 wire bits
+      231 public wires
+     3417 public wire bits
+      176 ports
+     2279 port bits
+        - memories
+        - memory bits
+        - processes
+     7155 cells
+      367   $_ANDNOT_
+     1001   $_AND_
+     1024   $_DFFE_PP_
+       32   $_DFF_PN0_
+     1631   $_MUX_
+     1675   $_NAND_
+      421   $_NOR_
+       18   $_NOT_
+      475   $_ORNOT_
+      264   $_OR_
+      130   $_XNOR_
+      117   $_XOR_
+        3 submodules
+        1   edurv32_control_datapath_slice
+        1   edurv32_control_flow
+        1   edurv32_pc
+
+== MUTAN M1: OP-IMM memakai rs2 ==
+berkas  : edurv32_control_unit.sv
+semula  : alu_b_sel_o = 1'b1;                                          // B = immediate I
+menjadi : alu_b_sel_o = 1'b0;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M1.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M1/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M1/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M1.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+FAIL t=36 init state sesudah tepi: instr=fff08093 x1=xxxxxxxx harap=ffffffff
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M2: LUI menulis hasil ALU ==
+berkas  : edurv32_control_unit.sv
+semula  : imm_kind_o = IMM_U; wb_sel_o = WB_IMM;
+menjadi : imm_kind_o = IMM_U; wb_sel_o = WB_ALU;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M2.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M2/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M2/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M2.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+FAIL t=66 init state sesudah tepi: instr=800001b7 x3=00000000 harap=80000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 66  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M3: AUIPC memakai rs1 ==
+berkas  : edurv32_control_unit.sv
+semula  : alu_a_sel_o = ASEL_PC;
+menjadi : alu_a_sel_o = ASEL_RS1;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M3.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M3/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M3/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M3.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012001 rd=x9 tulis=1 next=00000104 commit=1
+FAIL t=666 auipc state sesudah tepi: instr=00012497 x9=00012001 harap=00012100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 666  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M4: JAL tidak menulis PC+4 ==
+berkas  : edurv32_control_unit.sv
+semula  : is_jal_o = 1'b1; wb_sel_o = WB_LINK;
+menjadi : is_jal_o = 1'b1; wb_sel_o = WB_ALU;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M4.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M4/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M4/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M4.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000000 rd=x7 tulis=1 next=00000144 commit=1
+FAIL t=676 jal state sesudah tepi: instr=040003ef x7=00000000 harap=00000108
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 676  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M5: BRANCH menulis rd ==
+berkas  : edurv32_control_unit.sv
+semula  : imm_kind_o  = IMM_B;
+menjadi : imm_kind_o  = IMM_B; rf_we_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M5.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M5/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M5/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M5.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state +vcd=build/CH09/RTL9-005/M5.vcd
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000108 rd=x7 tulis=1 next=00000144 commit=1
+JEJAK branch-rd-bit-nol            pc=00000144 instr=02c29063 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x0 tulis=0 next=00000164 commit=1
+JEJAK branch                       pc=00000164 instr=02c29663 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x12 tulis=0 next=00000190 commit=1
+FAIL t=696 branch state sesudah tepi: instr=02c29663 x12=00000012 harap=0000000b
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 696  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+gelombang: evidence/chapter09/RTL9-005_M5_gelombang.svg
+
+== MUTAN M6: JALR menerima funct3 apa pun ==
+berkas  : edurv32_control_unit.sv
+semula  : if (funct3_i == 3'b000) begin
+menjadi : if (1'b1) begin
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M6.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M6/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M6/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M6.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000108 rd=x7 tulis=1 next=00000144 commit=1
+JEJAK branch-rd-bit-nol            pc=00000144 instr=02c29063 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x0 tulis=0 next=00000164 commit=1
+JEJAK branch                       pc=00000164 instr=02c29663 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x12 tulis=0 next=00000190 commit=1
+FAIL t=702 jalr-cacat kontrol: instr=00059767 dapat imm=0 op=0 A=0 B=0 WB=1 we=1 br/jal/jalr=001 sup/def/ill=101 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 702  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M7: LOAD dianggap ilegal ==
+berkas  : edurv32_control_unit.sv
+semula  : OPC_LOAD:  deferred_o = 1'b1;
+menjadi : OPC_LOAD:  illegal_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M7.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M7/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M7/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M7.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000108 rd=x7 tulis=1 next=00000144 commit=1
+JEJAK branch-rd-bit-nol            pc=00000144 instr=02c29063 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x0 tulis=0 next=00000164 commit=1
+JEJAK branch                       pc=00000164 instr=02c29663 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x12 tulis=0 next=00000190 commit=1
+JEJAK jalr-cacat                   pc=00000190 instr=00059767 sup/def/ill=001 rs1=00002000 rs2=00000000 wb=00002000 rd=x14 tulis=0 next=00000194 commit=0
+FAIL t=712 load kontrol: instr=00c2a703 dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 712  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M8: opcode tak dikenal dianggap deferred ==
+berkas  : edurv32_control_unit.sv
+semula  : default: illegal_o = 1'b1;
+menjadi : default: deferred_o = 1'b1;
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M8.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M8/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M8/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M8.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000108 rd=x7 tulis=1 next=00000144 commit=1
+JEJAK branch-rd-bit-nol            pc=00000144 instr=02c29063 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x0 tulis=0 next=00000164 commit=1
+JEJAK branch                       pc=00000164 instr=02c29663 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x12 tulis=0 next=00000190 commit=1
+JEJAK jalr-cacat                   pc=00000190 instr=00059767 sup/def/ill=001 rs1=00002000 rs2=00000000 wb=00002000 rd=x14 tulis=0 next=00000194 commit=0
+JEJAK load                         pc=00000190 instr=00c2a703 sup/def/ill=010 rs1=00000007 rs2=0000000b wb=00000012 rd=x14 tulis=0 next=00000194 commit=0
+JEJAK store                        pc=00000190 instr=00c2a823 sup/def/ill=010 rs1=00000007 rs2=0000000b wb=00000012 rd=x16 tulis=0 next=00000194 commit=0
+JEJAK fence                        pc=00000190 instr=0ff0000f sup/def/ill=010 rs1=00000000 rs2=80000000 wb=80000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK ecall                        pc=00000190 instr=00000073 sup/def/ill=010 rs1=00000000 rs2=00000000 wb=00000000 rd=x0 tulis=0 next=00000194 commit=0
+FAIL t=752 tak-dikenal kontrol: instr=0000007f dapat imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=010 harap imm=0 op=0 A=0 B=0 WB=0 we=0 br/jal/jalr=000 sup/def/ill=001
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 752  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== MUTAN M9: kode ALU ADD dinomori ulang ==
+berkas  : edurv32_control_unit.sv
+semula  : ALU_ADD = 4'h0
+menjadi : ALU_ADD = 4'h1
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/M9.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv build/CH09/RTL9-005/M9/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+build/CH09/RTL9-005/M9/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/M9.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=fffee100 rd=x9 tulis=1 next=00000104 commit=1
+FAIL t=666 auipc state sesudah tepi: instr=00012497 x9=fffee100 harap=00012100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 666  Scope: tb_exec_slice.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_exec_slice -o build/CH09/RTL9-005/repair.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH08/rtl/edurv32_single_cycle_datapath.sv CH09/rtl/edurv32_control_unit.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH09/rtl/edurv32_control_datapath_slice.sv CH09/rtl/edurv32_exec_slice.sv CH09/tb/tb_exec_slice.sv
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:22: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:23: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:24: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:25: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH06/rtl/edurv32_imm_gen.sv:26: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'instruction_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:41: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'a_i[31:0]').
+CH04/rtl/edurv32_alu.sv:42: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:46: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:47: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:51: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:52: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'arithmetic[32:0]').
+CH04/rtl/edurv32_alu.sv:58: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:59: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH04/rtl/edurv32_alu.sv:60: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'b_i[31:0]').
+CH06/rtl/edurv32_alu_decode.sv:27: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_alu_decode.sv:42: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH09/rtl/edurv32_control_unit.sv:50: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH06/rtl/edurv32_imm_gen.sv:21: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_alu_a_select.sv:14: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH08/rtl/edurv32_wb_select.sv:15: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH04/rtl/edurv32_alu.sv:44: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH07/rtl/edurv32_branch_compare.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH09/RTL9-005/repair.vvp +seed=9005 +vec=evidence/chapter09/RTL9-005_vektor.txt +id=RTL9-005 +hanya_state
+JEJAK op-imm                       pc=000000f8 instr=00c28393 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000013 rd=x7 tulis=1 next=000000fc commit=1
+JEJAK lui                          pc=000000fc instr=12345537 sup/def/ill=100 rs1=cc1d4b6f rs2=80000000 wb=12345000 rd=x10 tulis=1 next=00000100 commit=1
+JEJAK auipc                        pc=00000100 instr=00012497 sup/def/ill=100 rs1=00000001 rs2=00000000 wb=00012100 rd=x9 tulis=1 next=00000104 commit=1
+JEJAK jal                          pc=00000104 instr=040003ef sup/def/ill=100 rs1=00000000 rs2=00000000 wb=00000108 rd=x7 tulis=1 next=00000144 commit=1
+JEJAK branch-rd-bit-nol            pc=00000144 instr=02c29063 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x0 tulis=0 next=00000164 commit=1
+JEJAK branch                       pc=00000164 instr=02c29663 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x12 tulis=0 next=00000190 commit=1
+JEJAK jalr-cacat                   pc=00000190 instr=00059767 sup/def/ill=001 rs1=00002000 rs2=00000000 wb=00002000 rd=x14 tulis=0 next=00000194 commit=0
+JEJAK load                         pc=00000190 instr=00c2a703 sup/def/ill=010 rs1=00000007 rs2=0000000b wb=00000012 rd=x14 tulis=0 next=00000194 commit=0
+JEJAK store                        pc=00000190 instr=00c2a823 sup/def/ill=010 rs1=00000007 rs2=0000000b wb=00000012 rd=x16 tulis=0 next=00000194 commit=0
+JEJAK fence                        pc=00000190 instr=0ff0000f sup/def/ill=010 rs1=00000000 rs2=80000000 wb=80000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK ecall                        pc=00000190 instr=00000073 sup/def/ill=010 rs1=00000000 rs2=00000000 wb=00000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK tak-dikenal                  pc=00000190 instr=0000007f sup/def/ill=001 rs1=00000000 rs2=00000000 wb=00000000 rd=x0 tulis=0 next=00000194 commit=0
+JEJAK add                          pc=00000190 instr=00c283b3 sup/def/ill=100 rs1=00000007 rs2=0000000b wb=00000012 rd=x7 tulis=1 next=00000194 commit=1
+PASS RTL9-005: 5075 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 50766 (1s)
+[kode keluar 0]

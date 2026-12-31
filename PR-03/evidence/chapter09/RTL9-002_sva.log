@@ -1,0 +1,31 @@
+LATIHAN  : RTL9-002 - Assertion status dan keamanan commit
+TANGGAL  : 2026-12-31 07:04 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 7c280122a1320e55afd9125f236fef194988fba43b15d74047b94e0b33a1d7f8  CH09/rtl/edurv32_control_unit.sv
+SHA256   : 1d48c832b0b0b68eea07751835d80fa7112d2f475d20b6c49e61c15e12cea998  CH09/assertions/kontrol_invariants.sv
+SHA256   : e9d363e1534c0e4e1a0e1e58fa7b68e709a4965272874e6890391bc8f3efcda6  CH09/tb/tb_kontrol_status.sv
+
+RINGKASAN
+  [OK   ] Verilator+SVA PASS -> PASS
+  [OK   ] SVA menangkap M1 -> FAIL t=199 invariant p_branch: opcode=1100011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=100
+STATUS   : LULUS
+
+
+== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_kontrol_status --prefix Vsim --Mdir /tmp/verilator/RTL9-002_bersih -o sim CH09/rtl/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+$ /tmp/verilator/RTL9-002_bersih/sim   
+supported 2240, deferred 2048, illegal 61248 dari 65536 kombinasi
+PASS RTL9-002: 65536 pemeriksaan, 0 kegagalan
+[kode keluar 0]
+-- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
+$ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_kontrol_status --prefix Vsim --Mdir /tmp/verilator/RTL9-002_M1 -o sim build/CH09/RTL9-002_sva/M1/edurv32_control_unit.sv CH09/assertions/kontrol_invariants.sv CH09/tb/tb_kontrol_status.sv
+$ /tmp/verilator/RTL9-002_M1/sim   +hanya_sva
+FAIL t=199 invariant p_branch: opcode=1100011 f3=000 sup/def/ill=100 we=1 wb=0 kelas=100
+[199] %Fatal: kontrol_invariants.sv:21: Assertion failed in tb_kontrol_status.inv.langgar: invariant kontrol dilanggar
+%Error: CH09/assertions/kontrol_invariants.sv:21: Verilog $stop
+Aborting...
+[kode keluar 1]

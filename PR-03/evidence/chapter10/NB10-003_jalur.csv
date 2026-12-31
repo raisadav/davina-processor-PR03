@@ -1,0 +1,25 @@
+instruksi,offset,hasil load (word A1B2C3D4),wdata (rs2 11223344),wstrb,catatan
+LB,0,FFFFFFD4,-,-,
+LB,1,FFFFFFC3,-,-,
+LB,2,FFFFFFB2,-,-,
+LB,3,FFFFFFA1,-,-,
+LBU,0,000000D4,-,-,
+LBU,1,000000C3,-,-,
+LBU,2,000000B2,-,-,
+LBU,3,000000A1,-,-,
+LH,0,FFFFC3D4,-,-,
+LH,1,-,-,-,ditolak
+LH,2,FFFFA1B2,-,-,
+LH,3,-,-,-,ditolak
+LHU,0,0000C3D4,-,-,
+LHU,1,-,-,-,ditolak
+LHU,2,0000A1B2,-,-,
+LHU,3,-,-,-,ditolak
+SB,0,-,00000044,0001,
+SB,1,-,00004400,0010,
+SB,2,-,00440000,0100,
+SB,3,-,44000000,1000,
+SH,0,-,00003344,0011,
+SH,1,-,-,-,ditolak
+SH,2,-,33440000,1100,
+SH,3,-,-,-,ditolak

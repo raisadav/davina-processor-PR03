@@ -1,0 +1,13 @@
+komponen,perubahan,periode minimum (ns),selisih
+baca RF,-25%,2.8,-0.2
+baca RF,+25%,3.2,0.2
+mux operand,-25%,2.95,-0.05
+mux operand,+25%,3.05,0.05
+ALU,-25%,2.625,-0.375
+ALU,+25%,3.375,0.375
+mux WB,-25%,2.95,-0.05
+mux WB,+25%,3.05,0.05
+setup RF,-25%,2.925,-0.075
+setup RF,+25%,3.075,0.075
+PC+4,-25%,3.0,0.0
+PC+4,+25%,3.0,0.0

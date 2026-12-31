@@ -1,0 +1,88 @@
+$date
+	Thu Dec 31 08:04:02 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_wb_select $end
+$var wire 32 ! wb_data_o [31:0] $end
+$var wire 1 " illegal_o $end
+$var reg 32 # alu_result_i [31:0] $end
+$var reg 32 $ h [31:0] $end
+$var reg 1 % hi $end
+$var reg 32 & imm_i [31:0] $end
+$var reg 32 ' pc_i [31:0] $end
+$var reg 32 ( rng [31:0] $end
+$var reg 4 ) s [3:0] $end
+$var reg 2 * wb_sel_i [1:0] $end
+$var reg 32 + x [31:0] $end
+$var reg 32 , y [31:0] $end
+$var reg 32 - z [31:0] $end
+$var integer 32 . fd [31:0] $end
+$var reg 32 / n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 32 0 alu_result_i [31:0] $end
+$var wire 32 1 imm_i [31:0] $end
+$var wire 32 2 pc_i [31:0] $end
+$var wire 2 3 wb_sel_i [1:0] $end
+$var parameter 2 4 WB_ALU $end
+$var parameter 2 5 WB_IMM $end
+$var parameter 2 6 WB_LINK $end
+$var reg 1 " illegal_o $end
+$var reg 32 7 wb_data_o [31:0] $end
+$upscope $end
+$scope begin a_ilegal $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1 6
+b10 5
+b0 4
+$end
+#0
+$dumpvars
+b10001001000100011001101000100 7
+b0 3
+b100000000 2
+b110011001100110011001100110011 1
+b10001001000100011001101000100 0
+b0 /
+b10000000000000000000000000000011 .
+b110011001100110011001100110011 -
+b100000000 ,
+b10001001000100011001101000100 +
+b0 *
+b0 )
+b1111101000011 (
+b100000000 '
+b110011001100110011001100110011 &
+0%
+b10001001000100011001101000100 $
+b10001001000100011001101000100 #
+0"
+b10001001000100011001101000100 !
+$end
+#5
+b1 /
+#10
+b10001001000100011001101000100 !
+b10001001000100011001101000100 7
+b1 *
+b1 3
+b100000100 $
+b1 )
+#15
+b10 /

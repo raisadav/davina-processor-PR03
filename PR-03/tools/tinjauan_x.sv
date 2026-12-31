@@ -21,6 +21,16 @@ module tinjauan_x;
   task lapor(input string nama, input logic samar, input string rinci);
     $display("%-10s %-26s %s", samar ? "TERSAMAR" : "terlihat", nama, rinci);
   endtask
+  // Bab 7-10
+  logic [31:0] ya, yw, pcx, ma;  logic ia, iw, tb, ib, we, sup, def, ilg, ld, st, ms, mi, mr, mw, mm, xb, xj, xr;  logic [1:0] sz;
+  edurv32_branch_compare     uc (.rs1_i(32'd1), .rs2_i(32'd2), .funct3_i(3'bxxx), .taken_o(tb), .illegal_o(ib));
+  edurv32_alu_a_select       ud (.rs1_data_i(32'd1), .pc_i(32'd2), .alu_a_sel_i(2'bxx), .alu_a_o(ya), .illegal_o(ia));
+  edurv32_wb_select          ue (.alu_result_i(32'd1), .pc_i(32'd2), .imm_i(32'd3), .wb_sel_i(2'bxx), .wb_data_o(yw), .illegal_o(iw));
+  edurv32_control_unit       uf (.opcode_i(7'bxxxxxxx), .funct3_i(3'b000), .alu_dec_operation_i(4'd0), .alu_dec_valid_i(1'b0), .alu_dec_illegal_i(1'b0), .imm_kind_o(), .alu_operation_o(), .alu_a_sel_o(), .alu_b_sel_o(), .wb_sel_o(),
+                                 .rf_we_o(we), .is_branch_o(xb), .is_jal_o(xj), .is_jalr_o(xr), .supported_o(sup), .deferred_o(def), .illegal_o(ilg));
+  edurv32_mem_decode         ug (.opcode_i(7'b0000011), .funct3_i(3'bxxx), .is_load_o(ld), .is_store_o(st), .size_o(sz), .load_unsigned_o(), .supported_o(ms), .illegal_o(mi));
+  edurv32_mem_path           uh (.is_load_i(1'b0), .is_store_i(1'b1), .supported_i(1'b1), .size_i(2'd2), .effective_addr_i(32'hxxxxxxxx), .mem_addr_o(ma), .mem_read_o(mr), .mem_write_o(mw), .access_misaligned_o(mm));
+  edurv32_pc                 ui (.clk_i(clk), .rst_ni(1'b1), .next_pc_i(pcx + 32'd4), .pc_o(pcx));
   initial begin
     #1;
     lapor("ctrl_seq sebelum tepi", !$isunknown(st_seq), $sformatf("state=%b", st_seq));
@@ -36,6 +46,13 @@ module tinjauan_x;
     lapor("ctrl_seq tanpa reset",   !$isunknown(st_seq),             $sformatf("state=%b setelah 2 tepi", st_seq));
     lapor("fsm3 tanpa reset",       !$isunknown(st_fsm),             $sformatf("state=%b setelah 2 tepi", st_fsm));
     lapor("counter tanpa reset",    !$isunknown(cnt),                $sformatf("count=%b setelah 2 tepi", cnt));
+    lapor("branch_compare funct3=x", !$isunknown(tb) && !ib,         $sformatf("taken=%b illegal=%b", tb, ib));
+    lapor("alu_a_select sel=x",     !$isunknown(ya) && !ia,          $sformatf("a=%h illegal=%b", ya, ia));
+    lapor("wb_select sel=x",        !$isunknown(yw) && !iw,          $sformatf("wb=%h illegal=%b", yw, iw));
+    lapor("control_unit opcode=x",  !ilg,                            $sformatf("sup/def/ill=%b%b%b rf_we=%b", sup, def, ilg, we));
+    lapor("mem_decode funct3=x",    !$isunknown(ms) && !mi,          $sformatf("supported=%b illegal=%b", ms, mi));
+    lapor("mem_path alamat=x",      !$isunknown({mw, mm}),           $sformatf("write=%b misaligned=%b", mw, mm));
+    lapor("pc tanpa reset",         !$isunknown(pcx),                $sformatf("pc=%h setelah 2 tepi", pcx));
     $finish;
   end
 endmodule

@@ -1,0 +1,12 @@
+cacat,vektor terpendek,sinyal pertama berbeda,benar,mutan,vektor yang gagal dari 11
+offset tanpa tanda,"lw x1, -4(x5)",EA,1FFC,2FFC,1
+LB mengisi nol,"lb x1, 1(x5)",rd,FFFFFF80,80,1
+LBU menyalin tanda,"lbu x1, 1(x5)",rd,80,FFFFFF80,1
+LH bit offset salah,"lh x1, 2(x5)",rd,FFFF80FF,FFFF807F,1
+strobe SB tidak bergeser,"sb x6, 1(x5)",wstrb,2,1,1
+SH hanya jalur rendah,"sh x6, 2(x5)",wdata,C3D40000,C3D4,1
+strobe SW 0011,"sw x6, 0(x5)",wstrb,F,3,1
+LW misaligned tetap membaca,"lw x1, 1(x5)",read,0,1,1
+load ke x0 membatalkan baca,"lw x0, 0(x5)",read,1,0,1
+memori memakai kode WB 3,"lb x1, 0(x5)",wb_kode,0,3,7
+store menulis register,"sb x6, 0(x5)",tulis_rf,0,1,4

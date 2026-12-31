@@ -1,0 +1,10 @@
+cacat,kata,instruksi pengaktif,field pertama berbeda,benar,mutan,repair
+OP-IMM memakai rs2,00100093,"addi x1, x0, 1",alu_b_sel,1,0,PASS lagi
+LUI menulis hasil ALU,000010B7,"lui x1, 1",wb_sel,2,0,PASS lagi
+AUIPC memakai rs1,00000097,"auipc x1, 0",alu_a_sel,1,0,PASS lagi
+JAL tidak menulis link,004000EF,"jal x1, .+4",wb_sel,1,0,PASS lagi
+BRANCH menulis rd,00000463,"beq x0, x0, .+8",rf_we,0,1,PASS lagi
+JALR funct3 apa pun diterima,000010E7,jalr dengan funct3=1,wb_sel,0,1,PASS lagi
+LOAD dianggap illegal,00000083,"lb x1, 0(x0)",deferred,1,0,PASS lagi
+tak dikenal dianggap deferred,0000007F,0x0000007F,deferred,0,1,PASS lagi
+kode ALU ADD dinomori ulang,0000007F,0x0000007F,alu_operation,0,1,PASS lagi

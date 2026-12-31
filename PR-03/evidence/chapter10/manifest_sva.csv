@@ -1,0 +1,3 @@
+latihan,pemeriksaan,hasil,rincian
+RTL10-005,Verilator+SVA PASS,OK,PASS
+RTL10-005,SVA menangkap M9,OK,[825] %Error: sva_mem.sv:35: Assertion failed in tb_mem_slice.a.a_load_x0: SVA a_load_x0: load sah tidak membaca memori (rd=x0)

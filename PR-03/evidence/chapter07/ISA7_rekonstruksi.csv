@@ -1,0 +1,7 @@
+latihan,assembly,kata,format,immediate hasil rekonstruksi
+ISA7-001,"bne x5, x0, .-8",fe029ce3,B,-8
+ISA7-002,"blt x8, x9, .+8",00944463,B,8
+ISA7-002,"bltu x8, x9, .+8",00946463,B,8
+ISA7-003,"jal x1, .+2048",001000ef,J,2048
+ISA7-004,"jalr x1, 4(x10)",004500e7,I,4
+ISA7-005,"jal x1, .+6",006000ef,J,6
