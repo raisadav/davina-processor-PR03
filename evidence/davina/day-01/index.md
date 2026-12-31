@@ -4,7 +4,7 @@
 
 | Isi | Letak |
 |---|---|
-| Berkas bukti untuk validator | [manifest.json](manifest.json) |
+| Berkas bukti untuk validator | [manifest.json](manifest.json), berlaku untuk commit `3d027ff`; log uji ditulis ulang saat regresi Hari 2 |
 | Portofolio Bab 0 sampai 6 | [../PR-03](../../../PR-03/README.md) |
 | Hasil semua latihan dan mutan | [RINGKASAN](../../../PR-03/evidence/RINGKASAN.md) |
 | Status setiap tugas asli | [MATRIKS_TUGAS](../../../PR-03/final/MATRIKS_TUGAS.md) |
