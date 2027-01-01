@@ -4,7 +4,7 @@
 
 | Isi | Letak |
 |---|---|
-| Berkas bukti untuk validator | [manifest.json](manifest.json) |
+| Berkas bukti untuk validator | [manifest.json](manifest.json), berlaku untuk commit `8a3b865`; log uji ditulis ulang saat regresi Hari 3 |
 | Laporan | [Word](../../../PR-03/final/LAPORAN_HARI2.docx), [PDF](../../../PR-03/final/LAPORAN_HARI2.pdf) |
 | Gate Hari 2 | [GATE_HARI2](../../../PR-03/final/GATE_HARI2.md) |
 | Hasil semua latihan dan mutan | [RINGKASAN](../../../PR-03/evidence/RINGKASAN.md) |
