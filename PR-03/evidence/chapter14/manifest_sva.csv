@@ -1,0 +1,4 @@
+latihan,pemeriksaan,hasil,rincian
+RTL14-005,vektor,OK,
+RTL14-005,Verilator+SVA PASS,OK,PASS
+RTL14-005,SVA menangkap M5,OK,[65] %Error: sva_pl.sv:28: Assertion failed in tb_pipeline_core.a.a_invalid_diam: SVA a_invalid_diam: slot WB kosong mengubah state

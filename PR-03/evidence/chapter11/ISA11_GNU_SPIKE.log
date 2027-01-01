@@ -1,0 +1,12 @@
+Spike RISC-V ISA Simulator 1.1.1-dev
+GNU assembler (GNU Binutils) 2.47.20260726
+PASS ISA11 A: 5 kata mesin sama dengan GNU, 5 instruksi sama dengan Spike
+PASS ISA11 B-di-0x2040: 10 kata mesin sama dengan GNU, 10 instruksi sama dengan Spike
+PASS ISA11 C: 6 kata mesin sama dengan GNU, 9 instruksi sama dengan Spike
+PASS ISA11 demo-urut-di-0x2100: 30 kata mesin sama dengan GNU, 312 instruksi sama dengan Spike
+PASS ISA11 acak-11001: 24 kata mesin sama dengan GNU, 17 instruksi sama dengan Spike
+PASS ISA11 acak-11002: 31 kata mesin sama dengan GNU, 23 instruksi sama dengan Spike
+PASS ISA11 acak-11003: 17 kata mesin sama dengan GNU, 13 instruksi sama dengan Spike
+PASS ISA11 acak-11004: 12 kata mesin sama dengan GNU, 11 instruksi sama dengan Spike
+PASS ISA11 acak-11005: 45 kata mesin sama dengan GNU, 35 instruksi sama dengan Spike
+PASS ISA11: 9 program, 435 instruksi dibandingkan dengan Spike

@@ -50,3 +50,31 @@
 | HDS-CTL-017, 018 | control_unit, exec_slice | kontrol_model.py | RTL9-002, sva_exec | tulis saat deferred, status ganda |
 | HDS-CTL-019, 020 | edurv32_control_unit | tidak berlaku | Yosys, inspeksi | tidak ada |
 | HDS-MEM-001 sampai 030 | Bab 10 | memori_model.py | [NB10-001_matriks.csv](../evidence/chapter10/NB10-001_matriks.csv) per requirement | sebelas mutan Tabel 10.12 |
+
+## Hari 3
+
+| Requirement | RTL | Oracle | Bukti | Defect |
+|---|---|---|---|---|
+| HDS-CORE-001 sampai 004 | edurv32_singlecycle_core | arsitektur.py | RTL11-003, 004 | PC selalu + 4, jejak melaporkan PC sesudah pembaruan |
+| HDS-CORE-005 sampai 013 | blok beku + core | arsitektur.py, GNU, Spike | RTL11-004, MP11-CORE, ISA11_GNU_SPIKE | M4, M5, M11 |
+| HDS-CORE-014 sampai 016 | commit_compose, core | arsitektur.py | RTL11-002, 005 | M4, M6, M7 |
+| HDS-CORE-017 sampai 027 | status_compose | penyusun_model.py (habis) | RTL11-001, 005, sva_core | M8, M9, M10 |
+| HDS-CORE-028 sampai 030 | commit_compose | penyusun_model.py (habis) | RTL11-002 | tiga sumber efek tertukar |
+| HDS-CORE-031 sampai 037 | port jejak | arsitektur.py | NB11-002, RTL11-005 | M12 |
+| HDS-CORE-038 sampai 040 | model memori testbench | tidak berlaku | inspeksi, hash di [RINGKASAN](../evidence/RINGKASAN.md) | tidak ada |
+| HDS-MC-001, 002 | edurv32_multicycle_core | arsitektur.py | RTL13-005, RTL13-RILIS | semua mutan |
+| HDS-MC-003 sampai 010 | edurv32_mc_state | jadwal_mc.py | RTL13-002, 005 | M4, M5, M8 |
+| HDS-MC-011 sampai 020 | edurv32_mc_controller | jadwal_mc.py | RTL13-001, 005 | M7, M11 |
+| HDS-MC-021 sampai 030 | edurv32_mc_commit_gate | jadwal_mc.py, arsitektur.py | RTL13-004, 005, sva_mc | M1, M2, M3, M9, M10 |
+| HDS-MC-031 sampai 040 | blok beku + state | arsitektur.py | RTL13-003, 005 | M6, M8 |
+| HDS-MC-041 sampai 045 | testbench, controller | jadwal_mc.py | RTL13-001, 005 | M7, M12, M13 |
+| HDS-MC-046 sampai 050 | tidak berlaku | dua model | NB13, [CHANGE_CONTROL](CHANGE_CONTROL.md) | tidak ada |
+| HDS-PL-001 sampai 010 | edurv32_pipeline_core | arsitektur.py, jadwal_pl.py | RTL14-005, RTL14-RILIS, GATE3 | M5, M7, M11 |
+| HDS-PL-011 sampai 020 | pipe_reg, pl_front, pl_back | jadwal_pl.py | RTL14-001, 002, 003 | M1, M2, M3, M9 |
+| HDS-PL-021 sampai 024 | pl_front, core, pl_back | jadwal_pl.py | RTL14-002, 003 | M2, M6 |
+| HDS-PL-025 sampai 030 | pl_commit_gate | jadwal_pl.py (habis) | RTL14-004, 005, HDS14-001 | M5, M9, M10, M12 |
+| HDS-PL-031 sampai 035 | pipe_reg, pl_commit_gate | jadwal_pl.py | RTL14-005 reset di lima kedalaman, sva_pl | M1, M8 |
+| HDS-PL-036 sampai 040 | tidak berlaku | periksa_profil() | NB14-003, [GATE3.log](../evidence/hari3/GATE3.log) | tujuh program di luar profil |
+| HDS-PL-041 sampai 050 | tidak berlaku | dua model | RTL14-005, RTL14-RILIS_coverage.csv | dua belas mutan |
+
+HDS-PL adalah satu keluarga dari seluruh HDS proyek. Asalnya tetap: kebutuhan, arsitektur, lalu HDS. Rincian HDS-PL-026 dari kebutuhan sampai bukti ada di [CH14/JAWABAN](../CH14/JAWABAN.md).

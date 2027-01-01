@@ -1,0 +1,19 @@
+dari,ke,jenis
+Kebutuhan: prosesor harus bisa dipercaya saat menjumpai instruksi yang tidak ia dukung,Requirement: instruksi ditolak tidak meninggalkan efek,disimpulkan
+Requirement: instruksi ditolak tidak meninggalkan efek,"Arsitektur: satu gerbang commit (ADR-CTL-002, ADR-CORE-002)",tertulis
+"Arsitektur: satu gerbang commit (ADR-CTL-002, ADR-CORE-002)",HDS-CORE-023 store ditahan,tertulis
+"Arsitektur: satu gerbang commit (ADR-CTL-002, ADR-CORE-002)",HDS-CORE-022 register ditahan,tertulis
+"Arsitektur: satu gerbang commit (ADR-CTL-002, ADR-CORE-002)",HDS-CORE-021 PC ditahan,tertulis
+HDS-CORE-023 store ditahan,Model: arsitektur.py fungsi tahan(),tertulis
+HDS-CORE-022 register ditahan,Model: arsitektur.py fungsi tahan(),tertulis
+HDS-CORE-021 PC ditahan,Model: arsitektur.py fungsi tahan(),tertulis
+HDS-CORE-023 store ditahan,"RTL: status_compose, commit_compose, core",tertulis
+HDS-CORE-022 register ditahan,"RTL: status_compose, commit_compose, core",tertulis
+HDS-CORE-021 PC ditahan,"RTL: status_compose, commit_compose, core",tertulis
+Model: arsitektur.py fungsi tahan(),"Uji: program 'berhenti' RTL11-005, MP11-CORE",tertulis
+"RTL: status_compose, commit_compose, core","Uji: program 'berhenti' RTL11-005, MP11-CORE",tertulis
+"Uji: program 'berhenti' RTL11-005, MP11-CORE","Mutan M9, M10, M11 gagal seperti prediksi",tertulis
+"RTL: status_compose, commit_compose, core","SVA: a_no_bad_store, a_no_bad_rf_commit",tertulis
+"Uji: program 'berhenti' RTL11-005, MP11-CORE",Keputusan rilis (pembimbing),celah
+Requirement: instruksi ditolak tidak meninggalkan efek,Penanganan trap (Bab 25),celah
+"RTL: status_compose, commit_compose, core","Bukti fisik: timing, silikon",celah

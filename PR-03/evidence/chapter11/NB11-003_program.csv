@@ -1,0 +1,4 @@
+program,isi,instruksi,berhenti karena,register akhir,jejak RTL
+A,rantai ketergantungan aritmetika,5,DEFERRED,x1=00000005 x2=00000007 x3=0000000C x4=00000007,sama
+B,pulang-pergi register dan memori,9,DEFERRED,x1=00000040 x2=11223344 x3=00000044 x4=00000011 x5=00001122 x6=11223344,sama
+C,loop dan JAL,9,DEFERRED,x5=00000010 x7=00000007,sama

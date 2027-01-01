@@ -1,0 +1,4 @@
+POTONGAN RTL, edurv32_pl_commit_gate.sv
+  assign retire_o = valid_i && !berhenti_i;
+  assign accept_o = retire_o && (status_i == 5'b10000);
+  assign mem_we_o = accept_o && store_i;   // valid_i datang dari register MEM/WB

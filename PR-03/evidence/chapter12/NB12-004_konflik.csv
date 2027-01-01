@@ -1,0 +1,7 @@
+besaran,hasil,"klaim (sumber, revisi)"
+nilai reset PC,BEDA,"0x0 (requirements/HDS.md, berkas proyek) | 0x0 (CH07/rtl/edurv32_pc.sv, berkas proyek) | 0x1000 (buku 14.7.4, PC awal golden trace, buku Bab 14) | 0x1000 (CH12/paket_masukan/D16.txt, unknown)"
+instruksi di alamat 0 selama reset,BEDA,"belum ditahan (CH10/JAWABAN.md, Hari 2) | ditahan (CH11/rtl/edurv32_singlecycle_core.sv, Hari 3)"
+kode state FSM asing,BEDA,"COMMIT tanpa status (buku Listing 13.3, cabang default, buku Bab 13) | dilaporkan sebagai illegal (buku HDS-MC-045, buku Bab 13)"
+status misaligned,BEDA,"satu bit gabungan (buku 14.7, struct MEM/WB, buku Bab 14) | akses dan target terpisah (buku HDS-CORE-024, 025, buku Bab 11)"
+siklus tulis store pertama,BEDA,"4 (CH12/paket_masukan/K4.txt, 0.9) | 5 (CH12/paket_masukan/K2.txt (WB = siklus 5), 1.0)"
+data baca memori datang,BEDA,"siklus yang sama (requirements/HDS.md, berkas proyek) | sesudah tepi clock (datasheet RM_IHPSG13_1P_256x32_c2_bm_bist, IHP 2025-08-21)"

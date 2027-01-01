@@ -1,4 +1,4 @@
-# Matriks tugas asli, Hari 1 dan 2
+# Matriks tugas asli, Hari 1 sampai 3
 
 Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompokan, jadi yang dihitung di sini adalah setiap tugas asli di buku. DONE berarti buktinya ada dan pemeriksaannya lulus: untuk RTL termasuk mutan yang gagal dan PASS setelah repair.
 
@@ -21,7 +21,7 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | Tugas | Status | Bukti |
 |---|---|---|
 | NB01-001 | DONE | [NB_CH01.ipynb](../CH01/notebook/NB_CH01.ipynb), [NB01-001_defect_ambang4.csv](../evidence/chapter01/NB01-001_defect_ambang4.csv), [NB01-001_defect_ambang9.csv](../evidence/chapter01/NB01-001_defect_ambang9.csv), [NB01-001_sweep4.csv](../evidence/chapter01/NB01-001_sweep4.csv) |
-| NB01-002 | DONE | [NB_CH01.ipynb](../CH01/notebook/NB_CH01.ipynb), [NB01-002_AND.csv](../evidence/chapter01/NB01-002_AND.csv), [NB01-002_OR.csv](../evidence/chapter01/NB01-002_OR.csv), [NB01-002_XOR.csv](../evidence/chapter01/NB01-002_XOR.csv), [NB01-002_execute_allowed.csv](../evidence/chapter01/NB01-002_execute_allowed.csv) |
+| NB01-002 | DONE | [NB_CH01.ipynb](../CH01/notebook/NB_CH01.ipynb), [NB01-002_AND.csv](../evidence/chapter01/NB01-002_AND.csv), [NB01-002_execute_allowed.csv](../evidence/chapter01/NB01-002_execute_allowed.csv), [NB01-002_OR.csv](../evidence/chapter01/NB01-002_OR.csv), [NB01-002_XOR.csv](../evidence/chapter01/NB01-002_XOR.csv) |
 | RTL01-001 | DONE | [RTL01-001.log](../evidence/chapter01/RTL01-001.log) |
 | RTL01-002 | DONE | [RTL01-002.log](../evidence/chapter01/RTL01-002.log) |
 | RTL01-003 | DONE | [RTL01-003.log](../evidence/chapter01/RTL01-003.log) |
@@ -277,6 +277,114 @@ Dibuat `tools/matriks.py`. WBS menyatakan daftar work package hanya pengelompoka
 | Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI2_B.md](../LEMBAR_PREDIKSI_HARI2_B.md) |
 | Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH10/CONFIDENCE_CHECK.md) |
 
+## Bab 11 (PR-D3.11)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB11-001 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [NB11-001_state_step.csv](../evidence/chapter11/NB11-001_state_step.csv) |
+| NB11-002 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [NB11-002_pembanding.csv](../evidence/chapter11/NB11-002_pembanding.csv) |
+| NB11-003 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [NB11-003_program.csv](../evidence/chapter11/NB11-003_program.csv) |
+| NB11-004 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [NB11-004_manifest.csv](../evidence/chapter11/NB11-004_manifest.csv) |
+| RTL11-001 | DONE | [RTL11-001.log](../evidence/chapter11/RTL11-001.log) |
+| RTL11-002 | DONE | [RTL11-002.log](../evidence/chapter11/RTL11-002.log) |
+| RTL11-003 | DONE | [RTL11-003.log](../evidence/chapter11/RTL11-003.log) |
+| RTL11-004 | DONE | [RTL11-004.log](../evidence/chapter11/RTL11-004.log) |
+| RTL11-005 | DONE | [RTL11-005.log](../evidence/chapter11/RTL11-005.log) |
+| ISA11-001 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [ISA11_GNU_SPIKE.log](../evidence/chapter11/ISA11_GNU_SPIKE.log) |
+| ISA11-002 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [ISA11_GNU_SPIKE.log](../evidence/chapter11/ISA11_GNU_SPIKE.log) |
+| ISA11-003 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [ISA11_GNU_SPIKE.log](../evidence/chapter11/ISA11_GNU_SPIKE.log) |
+| ISA11-004 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [ISA11-004_005_berhenti.csv](../evidence/chapter11/ISA11-004_005_berhenti.csv), [ISA11_GNU_SPIKE.log](../evidence/chapter11/ISA11_GNU_SPIKE.log) |
+| ISA11-005 | DONE | [NB_CH11.ipynb](../CH11/notebook/NB_CH11.ipynb), [ISA11_GNU_SPIKE.log](../evidence/chapter11/ISA11_GNU_SPIKE.log) |
+| Mini-project Whole-Core Evidence Package | DONE | [MP11-CORE.log](../evidence/chapter11/MP11-CORE.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB11-14.md](../evidence/AI_REVIEW_BAB11-14.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI3.md](../LEMBAR_PREDIKSI_HARI3.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH11/CONFIDENCE_CHECK.md) |
+
+## Bab 12 (PR-D3.12)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB12-001 | DONE | [NB_CH12.ipynb](../CH12/notebook/NB_CH12.ipynb) |
+| NB12-002 | DONE | [NB_CH12.ipynb](../CH12/notebook/NB_CH12.ipynb), [NB12-002_lapis.csv](../evidence/chapter12/NB12-002_lapis.csv) |
+| NB12-003 | DONE | [NB_CH12.ipynb](../CH12/notebook/NB_CH12.ipynb), [NB12-003_sisi.csv](../evidence/chapter12/NB12-003_sisi.csv) |
+| NB12-004 | DONE | [NB_CH12.ipynb](../CH12/notebook/NB_CH12.ipynb), [NB12-004_konflik.csv](../evidence/chapter12/NB12-004_konflik.csv) |
+| DOC12-001 | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| DOC12-002 | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| DOC12-003 | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| DOC12-004 | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| DOC12-005 | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| SYS12-001 | DONE | [JAWABAN.md](../CH12/JAWABAN.md), [SYS12-001.log](../evidence/chapter12/SYS12-001.log) |
+| SYS12-002 Challenge | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| SYS12-003 | DONE | [JAWABAN.md](../CH12/JAWABAN.md), [SYS12-003.log](../evidence/chapter12/SYS12-003.log) |
+| SYS12-004 | DONE, pembelaan lisan OPEN | [PEMBELAAN.md](../CH12/PEMBELAAN.md) |
+| SYS12-005 | DONE | [DOKUMEN_ASING.md](../CH12/DOKUMEN_ASING.md), [SYS12-005.log](../evidence/chapter12/SYS12-005.log) |
+| Mini-project Processor Documentation Baseline | DONE | [BASELINE_DOKUMENTASI.md](../CH12/BASELINE_DOKUMENTASI.md) |
+| Lab Unknown Document Set | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| Lab First Contradiction | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| Lab Requirement to Waveform | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| Lab Evidence Without Labels | DONE | [JAWABAN.md](../CH12/JAWABAN.md) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB11-14.md](../evidence/AI_REVIEW_BAB11-14.md) |
+| Readiness gate | contoh ada, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+
+## Bab 13 (PR-D3.13)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB13-001 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [NB13-001_umur_nilai.csv](../evidence/chapter13/NB13-001_umur_nilai.csv) |
+| NB13-002 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [NB13-002_setara.csv](../evidence/chapter13/NB13-002_setara.csv) |
+| NB13-003 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [NB13-003_cpi.csv](../evidence/chapter13/NB13-003_cpi.csv) |
+| NB13-004 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [NB13-004_mutasi.csv](../evidence/chapter13/NB13-004_mutasi.csv) |
+| RTL13-001 | DONE | [RTL13-001.log](../evidence/chapter13/RTL13-001.log) |
+| RTL13-002 | DONE | [RTL13-002.log](../evidence/chapter13/RTL13-002.log) |
+| RTL13-003 | DONE | [RTL13-003.log](../evidence/chapter13/RTL13-003.log) |
+| RTL13-004 | DONE | [RTL13-004.log](../evidence/chapter13/RTL13-004.log) |
+| RTL13-005 | DONE | [RTL13-005.log](../evidence/chapter13/RTL13-005.log) |
+| ISA13-001 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [ISA13_GNU_SPIKE.log](../evidence/chapter13/ISA13_GNU_SPIKE.log) |
+| ISA13-002 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [ISA13_GNU_SPIKE.log](../evidence/chapter13/ISA13_GNU_SPIKE.log) |
+| ISA13-003 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [ISA13_GNU_SPIKE.log](../evidence/chapter13/ISA13_GNU_SPIKE.log) |
+| ISA13-004 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [ISA13_GNU_SPIKE.log](../evidence/chapter13/ISA13_GNU_SPIKE.log) |
+| ISA13-005 | DONE | [NB_CH13.ipynb](../CH13/notebook/NB_CH13.ipynb), [ISA13_GNU_SPIKE.log](../evidence/chapter13/ISA13_GNU_SPIKE.log) |
+| Mini-project Functional Evidence Package, multi-cycle | DONE | [RTL13-RILIS.log](../evidence/chapter13/RTL13-RILIS.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB11-14.md](../evidence/AI_REVIEW_BAB11-14.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI3.md](../LEMBAR_PREDIKSI_HARI3.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH13/CONFIDENCE_CHECK.md) |
+
+## Bab 14 (PR-D3.14)
+
+| Tugas | Status | Bukti |
+|---|---|---|
+| NB14-001 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [NB14-001_ruang_waktu.csv](../evidence/chapter14/NB14-001_ruang_waktu.csv) |
+| NB14-002 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [NB14-002_arsitektur.csv](../evidence/chapter14/NB14-002_arsitektur.csv), [NB14-002_siklus.csv](../evidence/chapter14/NB14-002_siklus.csv) |
+| NB14-003 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [NB14-003_ditolak.csv](../evidence/chapter14/NB14-003_ditolak.csv), [NB14-003_jarak.csv](../evidence/chapter14/NB14-003_jarak.csv) |
+| NB14-004 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [NB14-004_mutasi.csv](../evidence/chapter14/NB14-004_mutasi.csv) |
+| RTL14-001 | DONE | [RTL14-001.log](../evidence/chapter14/RTL14-001.log) |
+| RTL14-002 | DONE | [RTL14-002.log](../evidence/chapter14/RTL14-002.log) |
+| RTL14-003 | DONE | [RTL14-003.log](../evidence/chapter14/RTL14-003.log) |
+| RTL14-004 | DONE | [RTL14-004.log](../evidence/chapter14/RTL14-004.log) |
+| RTL14-005 | DONE | [RTL14-005.log](../evidence/chapter14/RTL14-005.log) |
+| ISA14-001 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [ISA14_GNU_SPIKE.log](../evidence/chapter14/ISA14_GNU_SPIKE.log) |
+| ISA14-002 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [ISA14_GNU_SPIKE.log](../evidence/chapter14/ISA14_GNU_SPIKE.log) |
+| ISA14-003 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [ISA14_GNU_SPIKE.log](../evidence/chapter14/ISA14_GNU_SPIKE.log) |
+| ISA14-004 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [ISA14-004_005.csv](../evidence/chapter14/ISA14-004_005.csv), [ISA14_GNU_SPIKE.log](../evidence/chapter14/ISA14_GNU_SPIKE.log) |
+| ISA14-005 | DONE | [NB_CH14.ipynb](../CH14/notebook/NB_CH14.ipynb), [ISA14_GNU_SPIKE.log](../evidence/chapter14/ISA14_GNU_SPIKE.log) |
+| Mini-project Functional Evidence Package, pipeline | DONE | [RTL14-RILIS.log](../evidence/chapter14/RTL14-RILIS.log) |
+| HDS14-001 | DONE | [HDS14-001.log](../evidence/chapter14/HDS14-001.log) |
+| Tinjauan AI terbatas | DONE | [AI_REVIEW_BAB11-14.md](../evidence/AI_REVIEW_BAB11-14.md) |
+| Keputusan desain | DONE | [DECISION_RECORD.md](../requirements/DECISION_RECORD.md) |
+| HDS dan catatan blok | DONE | [KATALOG_BLOK.md](../requirements/KATALOG_BLOK.md) |
+| Catatan kemajuan prosesor | DONE | [PROGRESS_BASELINE.md](../requirements/PROGRESS_BASELINE.md) |
+| Readiness gate | teknis terpenuhi, penuh OPEN | [READINESS_GATES.md](../final/READINESS_GATES.md) |
+| Prediksi sendiri | terisi, belum diuji mentor | [LEMBAR_PREDIKSI_HARI3.md](../LEMBAR_PREDIKSI_HARI3.md) |
+| Confidence check | OPEN, Davina | [CONFIDENCE_CHECK.md](../CH14/CONFIDENCE_CHECK.md) |
+
 ## Challenge
 
-Tidak ada di Bab 0 sampai 10. Satu-satunya di Bab 0 sampai 18 adalah `SYS12-002 Evidence Boundary Challenge` di Bab 12, bagian Hari 3: NOT RUN.
+Satu-satunya di Bab 0 sampai 18 adalah `SYS12-002 Evidence Boundary Challenge` di Bab 12: DONE, lihat [JAWABAN](../CH12/JAWABAN.md).

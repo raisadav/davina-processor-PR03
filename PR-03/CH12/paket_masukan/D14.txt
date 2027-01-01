@@ -1,0 +1,12 @@
+TESTS = [
+    dict(id="RTL9-001", judul="Unit kontrol per kelas instruksi", top=CU[:-3], rtl=[CU], tb="tb_control_unit.sv", gen="python3 CH09/model/kontrol_model.py build/CH09_kontrol.txt",
+         args=f"+vec=build/CH09_kontrol.txt +csv={E9}/RTL9-001_matriks.csv", gelombang=dict(sinyal=["opcode_i", "funct3_i", "imm_kind_o", "alu_b_sel_o", "wb_sel_o", "rf_we_o", "supported_o", "deferred_o", "illegal_o"], lebar=8, mutan="M5"),
+         mutan=mutan(("opimm", "OP-IMM"), ("lui", "^FAIL .* LUI"), ("auipc", "AUIPC"), ("jal", " JAL "), ("branch", "BRANCH"), ("jalr", "JALR"), ("load", "LOAD"), ("lain", "tidak-dikenal"), ("add", "."))),
+    dict(id="RTL9-002", judul="Assertion status dan keamanan commit", top=CU[:-3], rtl=[CU], tb="tb_kontrol_status.sv", tb_tambahan=["kontrol_invariants.sv"], sva=[], sva_mutan="M1",
+         gelombang=dict(sinyal=["opcode_i", "funct3_i", "rf_we_o", "is_branch_o", "supported_o", "deferred_o", "illegal_o"], lebar=6, mutan="M1"),
+         mutan=mutan(("branch", "p_branch|p_tanpa_tulis"), ("load", "p_tunda"), ("jal", "p_link"), ("opimm", "p_opimm"))),
+    slice_("RTL9-003", "Kontrol dan datapath Bab 8", "rute", 9003, 1500, CDP[:-3], DP, "tb_control_datapath.sv", mutan(("opimm", "."), ("lui", "init|lui"), ("auipc", "auipc")), "M3"),
+    slice_("RTL9-004", "Kontrol dan alur kontrol Bab 7", "alur", 9004, 1500, EX[:-3], FULL, "tb_exec_slice.sv",
+           mutan(("jal", "jal-maju"), ("branch", "beq-"), ("jalr", "jalr-f3-001")) +
+           [dict(id="M4", nama="target misaligned tetap commit", file=EX, dari="supported_o && !illegal_o && !target_misaligned_o", jadi="supported_o && !illegal_o", harap="misaligned")], "M1", args=f"+csv={E9}/RTL9-004_matriks.csv"),
+    slice_("RTL9-005", "Slice eksekusi non-memori, aliran acak", "acak", 9005, 5000, EX[:-3], FULL, "tb_exec_slice.sv",

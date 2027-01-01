@@ -26,7 +26,7 @@
 <polyline fill="none" stroke="black" points="187.34,-191.5 214.34,-191.5 "/>
 <text text-anchor="middle" x="200.84" y="-176.3" font-family="Times,serif" font-size="14.00">S</text>
 <polyline fill="none" stroke="black" points="214.34,-168.5 214.34,-237.5 "/>
-<text text-anchor="middle" x="242.34" y="-206.8" font-family="Times,serif" font-size="14.00">$301</text>
+<text text-anchor="middle" x="242.34" y="-206.8" font-family="Times,serif" font-size="14.00">$383</text>
 <text text-anchor="middle" x="242.34" y="-191.8" font-family="Times,serif" font-size="14.00">$mux</text>
 <polyline fill="none" stroke="black" points="270.34,-168.5 270.34,-237.5 "/>
 <text text-anchor="middle" x="283.34" y="-199.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -53,7 +53,7 @@
 <polyline fill="none" stroke="black" points="187.34,-291.5 214.34,-291.5 "/>
 <text text-anchor="middle" x="200.84" y="-276.3" font-family="Times,serif" font-size="14.00">S</text>
 <polyline fill="none" stroke="black" points="214.34,-268.5 214.34,-337.5 "/>
-<text text-anchor="middle" x="242.34" y="-306.8" font-family="Times,serif" font-size="14.00">$304</text>
+<text text-anchor="middle" x="242.34" y="-306.8" font-family="Times,serif" font-size="14.00">$386</text>
 <text text-anchor="middle" x="242.34" y="-291.8" font-family="Times,serif" font-size="14.00">$mux</text>
 <polyline fill="none" stroke="black" points="270.34,-268.5 270.34,-337.5 "/>
 <text text-anchor="middle" x="283.34" y="-299.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -92,7 +92,7 @@
 <polyline fill="none" stroke="black" points="187.34,-61.5 214.34,-61.5 "/>
 <text text-anchor="middle" x="200.84" y="-46.3" font-family="Times,serif" font-size="14.00">S</text>
 <polyline fill="none" stroke="black" points="214.34,-38.5 214.34,-107.5 "/>
-<text text-anchor="middle" x="242.34" y="-76.8" font-family="Times,serif" font-size="14.00">$298</text>
+<text text-anchor="middle" x="242.34" y="-76.8" font-family="Times,serif" font-size="14.00">$380</text>
 <text text-anchor="middle" x="242.34" y="-61.8" font-family="Times,serif" font-size="14.00">$mux</text>
 <polyline fill="none" stroke="black" points="270.34,-38.5 270.34,-107.5 "/>
 <text text-anchor="middle" x="283.34" y="-69.3" font-family="Times,serif" font-size="14.00">Y</text>
@@ -187,7 +187,7 @@
 <polyline fill="none" stroke="black" points="713.09,-203 772.09,-203 "/>
 <text text-anchor="middle" x="742.59" y="-187.8" font-family="Times,serif" font-size="14.00">EN</text>
 <polyline fill="none" stroke="black" points="772.09,-180 772.09,-272 "/>
-<text text-anchor="middle" x="824.09" y="-229.8" font-family="Times,serif" font-size="14.00">$309</text>
+<text text-anchor="middle" x="824.09" y="-229.8" font-family="Times,serif" font-size="14.00">$391</text>
 <text text-anchor="middle" x="824.09" y="-214.8" font-family="Times,serif" font-size="14.00">$memwr_v2</text>
 <polyline fill="none" stroke="black" points="876.09,-180 876.09,-272 "/>
 <text text-anchor="middle" x="886.59" y="-222.3" font-family="Times,serif" font-size="14.00"> </text>

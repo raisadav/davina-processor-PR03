@@ -57,6 +57,10 @@ def cari(bab, nama):
 
 class Latihan:
     def __init__(self, bab, t, sva):
+        if sva:                                                          # berkas sendiri, supaya boleh berjalan bersamaan dengan regresi biasa
+            os.makedirs("build/sva", exist_ok=True)
+            pisah = lambda s: re.sub(r"evidence/chapter\d+/", "build/sva/", re.sub(r"\bbuild/", "build/sva/", s))
+            t = {**t, **{k: pisah(t[k]) for k in ("gen", "args") if k in t}}
         self.bab, self.t, self.sva = bab, t, sva
         self.id = t["id"]
         self.kerja = f"build/{bab}/{self.id}{'_sva' if sva else ''}"
@@ -114,11 +118,14 @@ class Latihan:
         return ("PASS" if rc == 0 and re.search(r"^PASS ", out, re.M) else "FAIL"), out
 
     def yosys(self, tag, rtl, top):
-        s = (f"read_verilog -sv {' '.join(rtl)}; hierarchy -check -top {top}; proc; "
+        slang = any("_pkg" in r for r in rtl)                            # struct dan package dibaca lewat slang
+        baca = f"read_slang {' '.join(rtl)} --top {top}" if slang else f"read_verilog -sv {' '.join(rtl)}"
+        s = (f"{baca}; hierarchy -check -top {top}; proc; "
              f"check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top {top}; "
              f"check -assert; select -assert-none t:$_DLATCH_*; tee -o {self.kerja}/{tag}.stat stat")
-        rc, out = jalan(f"yosys -p '{s}'")
-        self.tulis(f"$ yosys -p '{s}'")
+        cmd = f"yosys {'-m slang ' if slang else ''}-p '{s}'"
+        rc, out = jalan(cmd)
+        self.tulis(f"$ {cmd}", *([out[-1500:]] if rc else []))
         return rc, out
 
     def mutasi(self, m):
@@ -205,6 +212,10 @@ class Latihan:
 
     def assertion(self):
         t = self.t
+        if "gen" in t:
+            rc, out = jalan(t["gen"])
+            self.tulis("", "== VEKTOR DARI MODEL INDEPENDEN ==", f"$ {t['gen']}", out)
+            self.cek(rc == 0, "vektor")
         self.tulis("", "== SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==")
         st, out = self.verilator("bersih", self.rtl)
         self.cek(st == "PASS", "Verilator+SVA PASS", st)

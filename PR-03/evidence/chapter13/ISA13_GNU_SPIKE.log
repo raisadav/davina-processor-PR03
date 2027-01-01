@@ -1,0 +1,7 @@
+Spike RISC-V ISA Simulator 1.1.1-dev
+GNU assembler (GNU Binutils) 2.47.20260726
+PASS ISA13 ISA13-001-add: 1 kata mesin sama dengan GNU, 1 instruksi sama dengan Spike
+PASS ISA13 ISA13-002-load: 3 kata mesin sama dengan GNU, 3 instruksi sama dengan Spike
+PASS ISA13 ISA13-003-store: 6 kata mesin sama dengan GNU, 6 instruksi sama dengan Spike
+PASS ISA13 ISA13-004-branch: 4 kata mesin sama dengan GNU, 3 instruksi sama dengan Spike
+PASS ISA13: 4 program, 13 instruksi dibandingkan dengan Spike

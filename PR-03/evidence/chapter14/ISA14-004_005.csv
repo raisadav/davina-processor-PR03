@@ -1,0 +1,8 @@
+program,hasil di RTL,arti
+raw-jarak-1,field=rd_data expected=00000012 actual=000007d0,"konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18"
+raw-jarak-2,field=rd_data expected=00000012 actual=000007d0,"konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18"
+raw-jarak-3,field=rd_data expected=00000012 actual=000007d0,"konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18"
+raw-jarak-4,PASS,"jarak 4 sudah aman, x5 baru sudah ada di register file"
+load-use,field=rd_data expected=80ff8002 actual=00000606,konsumen membaca x5 sebelum load selesai
+store-lalu-load,field=rd_data expected=00000101 actual=00000000,store di WB dan load di MEM berebut satu port memori
+branch-diambil,field=pc expected=00000010 actual=00000004,instruksi di jalur salah ikut commit karena belum ada flush

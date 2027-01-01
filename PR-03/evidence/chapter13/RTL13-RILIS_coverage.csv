@@ -1,0 +1,106 @@
+bin,jumlah,wajib
+instruksi add,438,ya
+instruksi sub,409,ya
+instruksi sll,143,ya
+instruksi slt,140,ya
+instruksi sltu,145,ya
+instruksi xor,377,ya
+instruksi srl,137,ya
+instruksi sra,162,ya
+instruksi or,149,ya
+instruksi and,148,ya
+instruksi addi,715,ya
+instruksi slti,149,ya
+instruksi sltiu,159,ya
+instruksi xori,160,ya
+instruksi ori,136,ya
+instruksi andi,141,ya
+instruksi slli,164,ya
+instruksi srli,136,ya
+instruksi srai,140,ya
+instruksi lui,275,ya
+instruksi auipc,415,ya
+instruksi jal,230,ya
+instruksi jalr,169,ya
+instruksi beq,116,ya
+instruksi bne,491,ya
+instruksi blt,157,ya
+instruksi bge,128,ya
+instruksi bltu,140,ya
+instruksi bgeu,130,ya
+instruksi lb,165,ya
+instruksi lh,149,ya
+instruksi lw,223,ya
+instruksi lbu,167,ya
+instruksi lhu,141,ya
+instruksi sb,335,ya
+instruksi sh,355,ya
+instruksi sw,356,ya
+beq diambil,17,ya
+beq tidak diambil,99,ya
+bne diambil,331,ya
+bne tidak diambil,160,ya
+blt diambil,80,ya
+blt tidak diambil,77,ya
+bge diambil,78,ya
+bge tidak diambil,50,ya
+bltu diambil,60,ya
+bltu tidak diambil,80,ya
+bgeu diambil,72,ya
+bgeu tidak diambil,58,ya
+JAL link,214,ya
+JAL rd=x0,16,ya
+JALR link,160,ya
+JALR rd=x0,9,ya
+lb offset 0,40,ya
+lb offset 1,39,ya
+lb offset 2,39,ya
+lb offset 3,47,ya
+lbu offset 0,39,ya
+lbu offset 1,41,ya
+lbu offset 2,40,ya
+lbu offset 3,47,ya
+sb offset 0,96,ya
+sb offset 1,71,ya
+sb offset 2,69,ya
+sb offset 3,99,ya
+lh offset 0,75,ya
+lh offset 2,74,ya
+lhu offset 0,71,ya
+lhu offset 2,70,ya
+sh offset 0,185,ya
+sh offset 2,170,ya
+load ke x0,56,ya
+sumber x0,992,ya
+rd = rs1,669,ya
+rd = rs2,146,ya
+status SUPPORTED,8290,ya
+status DEFERRED,780,ya
+status ILLEGAL,78,ya
+status ACCESS_MISALIGNED,132,ya
+status TARGET_MISALIGNED,18,ya
+store lalu load alamat sama,165,ya
+belok maju,582,ya
+belok mundur,282,ya
+state FETCH,9298,ya
+state DECODE,9298,ya
+state EXECUTE,8440,ya
+state MEMORY,2023,ya
+state COMMIT,9298,ya
+transisi FETCH ke DECODE,9298,ya
+transisi DECODE ke EXECUTE,8440,ya
+transisi DECODE ke COMMIT,858,ya
+transisi EXECUTE ke MEMORY,2023,ya
+transisi EXECUTE ke COMMIT,6417,ya
+transisi MEMORY ke COMMIT,2023,ya
+transisi COMMIT ke FETCH,9298,ya
+jadwal 3 siklus,858,ya
+jadwal 4 siklus,6417,ya
+jadwal 5 siklus,2023,ya
+efek commit: RF saja,5782,ya
+efek commit: store saja,1046,ya
+efek commit: PC saja,888,ya
+efek commit: PC belok,574,ya
+efek commit: tidak ada,1008,ya
+TARGET_MISALIGNED setelah 4 siklus,18,ya
+ACCESS_MISALIGNED setelah 5 siklus,132,ya

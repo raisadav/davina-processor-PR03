@@ -1,0 +1,129 @@
+raw_supported,deferred,illegal,access_mis,target_mis,legacy_rf_we,load,accept,rf_we,sumber_writeback
+0,0,0,0,0,0,0,0,0,hasil Bab 8
+0,0,0,0,0,0,1,0,0,data load
+0,0,0,0,0,1,0,0,0,hasil Bab 8
+0,0,0,0,0,1,1,0,0,data load
+0,0,0,0,1,0,0,0,0,hasil Bab 8
+0,0,0,0,1,0,1,0,0,data load
+0,0,0,0,1,1,0,0,0,hasil Bab 8
+0,0,0,0,1,1,1,0,0,data load
+0,0,0,1,0,0,0,0,0,hasil Bab 8
+0,0,0,1,0,0,1,0,0,data load
+0,0,0,1,0,1,0,0,0,hasil Bab 8
+0,0,0,1,0,1,1,0,0,data load
+0,0,0,1,1,0,0,0,0,hasil Bab 8
+0,0,0,1,1,0,1,0,0,data load
+0,0,0,1,1,1,0,0,0,hasil Bab 8
+0,0,0,1,1,1,1,0,0,data load
+0,0,1,0,0,0,0,0,0,hasil Bab 8
+0,0,1,0,0,0,1,0,0,data load
+0,0,1,0,0,1,0,0,0,hasil Bab 8
+0,0,1,0,0,1,1,0,0,data load
+0,0,1,0,1,0,0,0,0,hasil Bab 8
+0,0,1,0,1,0,1,0,0,data load
+0,0,1,0,1,1,0,0,0,hasil Bab 8
+0,0,1,0,1,1,1,0,0,data load
+0,0,1,1,0,0,0,0,0,hasil Bab 8
+0,0,1,1,0,0,1,0,0,data load
+0,0,1,1,0,1,0,0,0,hasil Bab 8
+0,0,1,1,0,1,1,0,0,data load
+0,0,1,1,1,0,0,0,0,hasil Bab 8
+0,0,1,1,1,0,1,0,0,data load
+0,0,1,1,1,1,0,0,0,hasil Bab 8
+0,0,1,1,1,1,1,0,0,data load
+0,1,0,0,0,0,0,0,0,hasil Bab 8
+0,1,0,0,0,0,1,0,0,data load
+0,1,0,0,0,1,0,0,0,hasil Bab 8
+0,1,0,0,0,1,1,0,0,data load
+0,1,0,0,1,0,0,0,0,hasil Bab 8
+0,1,0,0,1,0,1,0,0,data load
+0,1,0,0,1,1,0,0,0,hasil Bab 8
+0,1,0,0,1,1,1,0,0,data load
+0,1,0,1,0,0,0,0,0,hasil Bab 8
+0,1,0,1,0,0,1,0,0,data load
+0,1,0,1,0,1,0,0,0,hasil Bab 8
+0,1,0,1,0,1,1,0,0,data load
+0,1,0,1,1,0,0,0,0,hasil Bab 8
+0,1,0,1,1,0,1,0,0,data load
+0,1,0,1,1,1,0,0,0,hasil Bab 8
+0,1,0,1,1,1,1,0,0,data load
+0,1,1,0,0,0,0,0,0,hasil Bab 8
+0,1,1,0,0,0,1,0,0,data load
+0,1,1,0,0,1,0,0,0,hasil Bab 8
+0,1,1,0,0,1,1,0,0,data load
+0,1,1,0,1,0,0,0,0,hasil Bab 8
+0,1,1,0,1,0,1,0,0,data load
+0,1,1,0,1,1,0,0,0,hasil Bab 8
+0,1,1,0,1,1,1,0,0,data load
+0,1,1,1,0,0,0,0,0,hasil Bab 8
+0,1,1,1,0,0,1,0,0,data load
+0,1,1,1,0,1,0,0,0,hasil Bab 8
+0,1,1,1,0,1,1,0,0,data load
+0,1,1,1,1,0,0,0,0,hasil Bab 8
+0,1,1,1,1,0,1,0,0,data load
+0,1,1,1,1,1,0,0,0,hasil Bab 8
+0,1,1,1,1,1,1,0,0,data load
+1,0,0,0,0,0,0,1,0,hasil Bab 8
+1,0,0,0,0,0,1,1,1,data load
+1,0,0,0,0,1,0,1,1,hasil Bab 8
+1,0,0,0,0,1,1,1,1,data load
+1,0,0,0,1,0,0,0,0,hasil Bab 8
+1,0,0,0,1,0,1,0,0,data load
+1,0,0,0,1,1,0,0,0,hasil Bab 8
+1,0,0,0,1,1,1,0,0,data load
+1,0,0,1,0,0,0,0,0,hasil Bab 8
+1,0,0,1,0,0,1,0,0,data load
+1,0,0,1,0,1,0,0,0,hasil Bab 8
+1,0,0,1,0,1,1,0,0,data load
+1,0,0,1,1,0,0,0,0,hasil Bab 8
+1,0,0,1,1,0,1,0,0,data load
+1,0,0,1,1,1,0,0,0,hasil Bab 8
+1,0,0,1,1,1,1,0,0,data load
+1,0,1,0,0,0,0,0,0,hasil Bab 8
+1,0,1,0,0,0,1,0,0,data load
+1,0,1,0,0,1,0,0,0,hasil Bab 8
+1,0,1,0,0,1,1,0,0,data load
+1,0,1,0,1,0,0,0,0,hasil Bab 8
+1,0,1,0,1,0,1,0,0,data load
+1,0,1,0,1,1,0,0,0,hasil Bab 8
+1,0,1,0,1,1,1,0,0,data load
+1,0,1,1,0,0,0,0,0,hasil Bab 8
+1,0,1,1,0,0,1,0,0,data load
+1,0,1,1,0,1,0,0,0,hasil Bab 8
+1,0,1,1,0,1,1,0,0,data load
+1,0,1,1,1,0,0,0,0,hasil Bab 8
+1,0,1,1,1,0,1,0,0,data load
+1,0,1,1,1,1,0,0,0,hasil Bab 8
+1,0,1,1,1,1,1,0,0,data load
+1,1,0,0,0,0,0,0,0,hasil Bab 8
+1,1,0,0,0,0,1,0,0,data load
+1,1,0,0,0,1,0,0,0,hasil Bab 8
+1,1,0,0,0,1,1,0,0,data load
+1,1,0,0,1,0,0,0,0,hasil Bab 8
+1,1,0,0,1,0,1,0,0,data load
+1,1,0,0,1,1,0,0,0,hasil Bab 8
+1,1,0,0,1,1,1,0,0,data load
+1,1,0,1,0,0,0,0,0,hasil Bab 8
+1,1,0,1,0,0,1,0,0,data load
+1,1,0,1,0,1,0,0,0,hasil Bab 8
+1,1,0,1,0,1,1,0,0,data load
+1,1,0,1,1,0,0,0,0,hasil Bab 8
+1,1,0,1,1,0,1,0,0,data load
+1,1,0,1,1,1,0,0,0,hasil Bab 8
+1,1,0,1,1,1,1,0,0,data load
+1,1,1,0,0,0,0,0,0,hasil Bab 8
+1,1,1,0,0,0,1,0,0,data load
+1,1,1,0,0,1,0,0,0,hasil Bab 8
+1,1,1,0,0,1,1,0,0,data load
+1,1,1,0,1,0,0,0,0,hasil Bab 8
+1,1,1,0,1,0,1,0,0,data load
+1,1,1,0,1,1,0,0,0,hasil Bab 8
+1,1,1,0,1,1,1,0,0,data load
+1,1,1,1,0,0,0,0,0,hasil Bab 8
+1,1,1,1,0,0,1,0,0,data load
+1,1,1,1,0,1,0,0,0,hasil Bab 8
+1,1,1,1,0,1,1,0,0,data load
+1,1,1,1,1,0,0,0,0,hasil Bab 8
+1,1,1,1,1,0,1,0,0,data load
+1,1,1,1,1,1,0,0,0,hasil Bab 8
+1,1,1,1,1,1,1,0,0,data load

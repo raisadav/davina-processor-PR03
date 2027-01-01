@@ -1,0 +1,37 @@
+ISA14-004: RAW sengaja. FAIL di sini diharapkan: di luar cakupan Bab 14, pemiliknya Bab 15.
+
+program raw-jarak-1: addi x5, x0, 9; add x6, x5, x5
+pemeriksa profil: ('RAW', 0, 1, 'x5 ditulis instruksi 0, dibaca instruksi 1, jarak 1', 'Bab 15')
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/raw-jarak-1.txt +pipa=evidence/hari3/raw-jarak-1_pipa.csv
+FAIL t=72 FIRST DIVERGENCE program=raw-jarak-1 baris=1 pc=00000004 insn=00528333 field=rd_data expected=00000012 actual=000007d0
+arti: konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18
+
+program raw-jarak-2: addi x5, x0, 9; addi x10, x1, 0; add x6, x5, x5
+pemeriksa profil: ('RAW', 0, 2, 'x5 ditulis instruksi 0, dibaca instruksi 2, jarak 2', 'Bab 15')
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/raw-jarak-2.txt +pipa=evidence/hari3/raw-jarak-2_pipa.csv
+FAIL t=82 FIRST DIVERGENCE program=raw-jarak-2 baris=2 pc=00000008 insn=00528333 field=rd_data expected=00000012 actual=000007d0
+arti: konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18
+
+program raw-jarak-3: addi x5, x0, 9; addi x10, x1, 0; addi x11, x1, 1; add x6, x5, x5
+pemeriksa profil: ('RAW', 0, 3, 'x5 ditulis instruksi 0, dibaca instruksi 3, jarak 3', 'Bab 15')
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/raw-jarak-3.txt +pipa=evidence/hari3/raw-jarak-3_pipa.csv
+FAIL t=92 FIRST DIVERGENCE program=raw-jarak-3 baris=3 pc=0000000c insn=00528333 field=rd_data expected=00000012 actual=000007d0
+arti: konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18
+
+program raw-jarak-4: addi x5, x0, 9; addi x10, x1, 0; addi x11, x1, 1; addi x12, x1, 2; add x6, x5, x5
+pemeriksa profil: bebas hazard
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/raw-jarak-4.txt +pipa=evidence/hari3/raw-jarak-4_pipa.csv
+PASS GATE3: 5 pemeriksaan, 0 kegagalan
+arti: jarak 4 sudah aman, x5 baru sudah ada di register file
+
+program load-use: lw x5, 0(x28); add x6, x5, x1
+pemeriksa profil: ('LOAD-USE', 0, 1, 'x5 ditulis instruksi 0, dibaca instruksi 1, jarak 1', 'Bab 15')
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/load-use.txt +pipa=evidence/hari3/load-use_pipa.csv
+FAIL t=72 FIRST DIVERGENCE program=load-use baris=1 pc=00000004 insn=00128333 field=rd_data expected=80ff8002 actual=00000606
+arti: konsumen membaca x5 sebelum load selesai
+
+program store-lalu-load: sw x1, 0(x28); lw x10, 0(x28)
+pemeriksa profil: ('PORT MEMORI', 0, 1, 'store di WB dan load di MEM memakai port yang sama', 'Bab 15')
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/store-lalu-load.txt +pipa=evidence/hari3/store-lalu-load_pipa.csv
+FAIL t=72 FIRST DIVERGENCE program=store-lalu-load baris=1 pc=00000004 insn=000e2503 field=rd_data expected=00000101 actual=00000000
+arti: store di WB dan load di MEM berebut satu port memori

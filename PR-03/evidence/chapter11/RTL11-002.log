@@ -1,0 +1,110 @@
+LATIHAN  : RTL11-002 - Penyusun commit akhir
+TANGGAL  : 2027-01-01 04:41 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 8c8fbd4d5cfb1b94d8acf065b9097d28f99f17d451fccf14047c7a741dd74ca9  CH11/rtl/edurv32_commit_compose.sv
+SHA256   : f27acf3be5f4d117da4eaf104191f62ee13d5fda4531a83a7ac695e6c509ccee  CH11/tb/tb_commit_compose.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL11-002: 1024 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> satu gerbang accept dilepas (misaligned) | FAIL t=5765 assertion a_tahan def/ill/akses/target=0010 legacy_we=0 load=0 accept=1 rf_we=0
+  [OK   ] gelombang -> evidence/chapter11/RTL11-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> data load tidak dipilih | FAIL t=85 sumber data load=1 legacy=497cdfe3 data_load=bbbe0735 dapat=497cdfe3 harap=bbbe0735
+  [OK   ] mutan M3 FAIL -> load tidak meminta tulis register | FAIL t=5205 sup=1 legacy_we=0 load=1 dapat accept/we=10 harap=11
+  [OK   ] mutan M4 FAIL -> tulis register tanpa accept | FAIL t=85 sup=0 legacy_we=0 load=1 dapat accept/we=01 harap=00
+  [OK   ] PASS setelah repair -> PASS RTL11-002: 1024 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH11/model/penyusun_model.py commit build/CH11_commit.txt evidence/chapter11/RTL11-002_tabel.csv
+1024 vektor
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_commit_compose -o build/CH11/RTL11-002/bersih.vvp CH11/rtl/edurv32_commit_compose.sv CH11/tb/tb_commit_compose.sv
+$ vvp -n build/CH11/RTL11-002/bersih.vvp  +vec=build/CH11_commit.txt
+PASS RTL11-002: 1024 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10240 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_commit_compose CH11/rtl/edurv32_commit_compose.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH11/rtl/edurv32_commit_compose.sv; hierarchy -check -top edurv32_commit_compose; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_commit_compose; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH11/RTL11-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_commit_compose ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+      109 wire bits
+       12 public wires
+      105 public wire bits
+       12 ports
+      105 port bits
+       38 cells
+        2   $_ANDNOT_
+        2   $_AND_
+       32   $_MUX_
+        1   $_NOR_
+        1   $_OR_
+
+== MUTAN M1: satu gerbang accept dilepas (misaligned) ==
+berkas  : edurv32_commit_compose.sv
+semula  : && !access_misaligned_i
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_commit_compose -o build/CH11/RTL11-002/M1.vvp build/CH11/RTL11-002/M1/edurv32_commit_compose.sv CH11/tb/tb_commit_compose.sv
+$ vvp -n build/CH11/RTL11-002/M1.vvp  +vec=build/CH11_commit.txt +vcd=build/CH11/RTL11-002/M1.vcd
+FAIL t=5765 assertion a_tahan def/ill/akses/target=0010 legacy_we=0 load=0 accept=1 rf_we=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5765  Scope: tb_commit_compose.gagal
+[kode keluar 1]
+gelombang: evidence/chapter11/RTL11-002_M1_gelombang.svg
+
+== MUTAN M2: data load tidak dipilih ==
+berkas  : edurv32_commit_compose.sv
+semula  : load_i ? load_data_i : legacy_wb_i
+menjadi : legacy_wb_i
+$ iverilog -g2012 -Wall -Itools -s tb_commit_compose -o build/CH11/RTL11-002/M2.vvp build/CH11/RTL11-002/M2/edurv32_commit_compose.sv CH11/tb/tb_commit_compose.sv
+$ vvp -n build/CH11/RTL11-002/M2.vvp  +vec=build/CH11_commit.txt
+FAIL t=85 sumber data load=1 legacy=497cdfe3 data_load=bbbe0735 dapat=497cdfe3 harap=bbbe0735
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 85  Scope: tb_commit_compose.gagal
+[kode keluar 1]
+
+== MUTAN M3: load tidak meminta tulis register ==
+berkas  : edurv32_commit_compose.sv
+semula  : (load_i || legacy_rf_we_i)
+menjadi : legacy_rf_we_i
+$ iverilog -g2012 -Wall -Itools -s tb_commit_compose -o build/CH11/RTL11-002/M3.vvp build/CH11/RTL11-002/M3/edurv32_commit_compose.sv CH11/tb/tb_commit_compose.sv
+$ vvp -n build/CH11/RTL11-002/M3.vvp  +vec=build/CH11_commit.txt
+FAIL t=5205 sup=1 legacy_we=0 load=1 dapat accept/we=10 harap=11
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 5205  Scope: tb_commit_compose.gagal
+[kode keluar 1]
+
+== MUTAN M4: tulis register tanpa accept ==
+berkas  : edurv32_commit_compose.sv
+semula  : accept_o && (load_i
+menjadi : (load_i
+$ iverilog -g2012 -Wall -Itools -s tb_commit_compose -o build/CH11/RTL11-002/M4.vvp build/CH11/RTL11-002/M4/edurv32_commit_compose.sv CH11/tb/tb_commit_compose.sv
+$ vvp -n build/CH11/RTL11-002/M4.vvp  +vec=build/CH11_commit.txt
+FAIL t=85 sup=0 legacy_we=0 load=1 dapat accept/we=01 harap=00
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 85  Scope: tb_commit_compose.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_commit_compose -o build/CH11/RTL11-002/repair.vvp CH11/rtl/edurv32_commit_compose.sv CH11/tb/tb_commit_compose.sv
+$ vvp -n build/CH11/RTL11-002/repair.vvp  +vec=build/CH11_commit.txt
+PASS RTL11-002: 1024 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 10240 (1s)
+[kode keluar 0]

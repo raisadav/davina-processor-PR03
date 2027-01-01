@@ -1,0 +1,106 @@
+LATIHAN  : RTL13-004 - Gerbang efek samping di COMMIT
+TANGGAL  : 2027-01-01 04:41 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 6505977ef1e2b0829d62e9a8ea502dd1a3f61df389a881c749a474fd64bf5b6f  CH13/rtl/edurv32_mc_commit_gate.sv
+SHA256   : e218cded01a62da0e4f07e71f0f855f3243379848ce60ded3057f3f711706f7f  CH13/tb/tb_mc_commit_gate.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL13-004: 16 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> store menulis sebelum COMMIT | FAIL t=55 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=0 store=1 -> rf_we=0 mem_write=1 pc_we=0
+  [OK   ] gelombang -> evidence/chapter13/RTL13-004_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> register ditulis sebelum COMMIT | FAIL t=65 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=1 store=0 -> rf_we=1 mem_write=0 pc_we=0
+  [OK   ] mutan M3 FAIL -> status akhir diabaikan | FAIL t=85 assertion a_ditolak COMMIT=1 accept=0 rf=0 store=0 -> rf_we=0 mem_write=0 pc_we=1
+  [OK   ] mutan M4 FAIL -> PC maju di semua fase | FAIL t=45 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=0 store=0 -> rf_we=0 mem_write=0 pc_we=1
+  [OK   ] PASS setelah repair -> PASS RTL13-004: 16 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH13/model/jadwal_mc.py gerbang build/CH13_gerbang.txt
+16 vektor -> build/CH13_gerbang.txt
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_commit_gate -o build/CH13/RTL13-004/bersih.vvp CH13/rtl/edurv32_mc_commit_gate.sv CH13/tb/tb_mc_commit_gate.sv
+$ vvp -n build/CH13/RTL13-004/bersih.vvp  +vec=build/CH13_gerbang.txt
+PASS RTL13-004: 16 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 160 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mc_commit_gate CH13/rtl/edurv32_mc_commit_gate.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH13/rtl/edurv32_mc_commit_gate.sv; hierarchy -check -top edurv32_mc_commit_gate; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mc_commit_gate; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH13/RTL13-004/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mc_commit_gate ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+        7 wire bits
+        7 public wires
+        7 public wire bits
+        7 ports
+        7 port bits
+        3 cells
+        3   $_AND_
+
+== MUTAN M1: store menulis sebelum COMMIT ==
+berkas  : edurv32_mc_commit_gate.sv
+semula  : mem_write_o = 1'b0;
+menjadi : mem_write_o = store_i && final_accept_i;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_commit_gate -o build/CH13/RTL13-004/M1.vvp build/CH13/RTL13-004/M1/edurv32_mc_commit_gate.sv CH13/tb/tb_mc_commit_gate.sv
+$ vvp -n build/CH13/RTL13-004/M1.vvp  +vec=build/CH13_gerbang.txt +vcd=build/CH13/RTL13-004/M1.vcd
+FAIL t=55 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=0 store=1 -> rf_we=0 mem_write=1 pc_we=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 55  Scope: tb_mc_commit_gate.gagal
+[kode keluar 1]
+gelombang: evidence/chapter13/RTL13-004_M1_gelombang.svg
+
+== MUTAN M2: register ditulis sebelum COMMIT ==
+berkas  : edurv32_mc_commit_gate.sv
+semula  : rf_we_o     = 1'b0;
+menjadi : rf_we_o     = rf_write_i && final_accept_i;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_commit_gate -o build/CH13/RTL13-004/M2.vvp build/CH13/RTL13-004/M2/edurv32_mc_commit_gate.sv CH13/tb/tb_mc_commit_gate.sv
+$ vvp -n build/CH13/RTL13-004/M2.vvp  +vec=build/CH13_gerbang.txt
+FAIL t=65 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=1 store=0 -> rf_we=1 mem_write=0 pc_we=0
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 65  Scope: tb_mc_commit_gate.gagal
+[kode keluar 1]
+
+== MUTAN M3: status akhir diabaikan ==
+berkas  : edurv32_mc_commit_gate.sv
+semula  : commit_phase_i && final_accept_i
+menjadi : commit_phase_i
+$ iverilog -g2012 -Wall -Itools -s tb_mc_commit_gate -o build/CH13/RTL13-004/M3.vvp build/CH13/RTL13-004/M3/edurv32_mc_commit_gate.sv CH13/tb/tb_mc_commit_gate.sv
+$ vvp -n build/CH13/RTL13-004/M3.vvp  +vec=build/CH13_gerbang.txt
+FAIL t=85 assertion a_ditolak COMMIT=1 accept=0 rf=0 store=0 -> rf_we=0 mem_write=0 pc_we=1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 85  Scope: tb_mc_commit_gate.gagal
+[kode keluar 1]
+
+== MUTAN M4: PC maju di semua fase ==
+berkas  : edurv32_mc_commit_gate.sv
+semula  : pc_we_o     = 1'b0;
+menjadi : pc_we_o     = final_accept_i;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_commit_gate -o build/CH13/RTL13-004/M4.vvp build/CH13/RTL13-004/M4/edurv32_mc_commit_gate.sv CH13/tb/tb_mc_commit_gate.sv
+$ vvp -n build/CH13/RTL13-004/M4.vvp  +vec=build/CH13_gerbang.txt
+FAIL t=45 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=0 store=0 -> rf_we=0 mem_write=0 pc_we=1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 45  Scope: tb_mc_commit_gate.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_commit_gate -o build/CH13/RTL13-004/repair.vvp CH13/rtl/edurv32_mc_commit_gate.sv CH13/tb/tb_mc_commit_gate.sv
+$ vvp -n build/CH13/RTL13-004/repair.vvp  +vec=build/CH13_gerbang.txt
+PASS RTL13-004: 16 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 160 (1s)
+[kode keluar 0]

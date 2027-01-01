@@ -1,0 +1,24 @@
+def maju(slot, baru=None):
+    """Listing 14.2: setiap token pindah satu tahap."""
+    return dict(WB=slot["MEM"], MEM=slot["EX"], EX=slot["ID"], ID=slot["IF"], IF=baru)
+
+
+def jadwal(n, pola=None, berhenti=None):
+    """Isi tiap tahap per siklus untuk n token. pola: daftar 1/0 = ada fetch atau gelembung. berhenti: token yang ditolak;
+    sejak siklus sesudah ia di WB tidak ada fetch baru dan tidak ada commit lagi. -> [(slot, commit atau None)]"""
+    kosong, keluar, i, siklus, setop = dict.fromkeys(TAHAP), [], 0, 0, False
+    s = kosong
+    while True:
+        fetch = i < n and not setop and (pola is None or siklus >= len(pola) or pola[siklus])
+        s = maju(s, i if fetch else None); i += fetch; siklus += 1
+        if not any(v is not None for v in s.values()) and (i >= n or setop): return keluar
+        keluar.append((s, s["WB"] if not setop else None))
+        setop |= berhenti is not None and s["WB"] == berhenti
+
+
+# ---------------------------------------------------------------- profil bebas hazard
+def baca_tulis(w):
+    """-> (himpunan register yang dibaca, register yang ditulis atau None), menurut format instruksi."""
+    j, _ = decode(w); rd, r1, r2 = w >> 7 & 31, w >> 15 & 31, w >> 20 & 31
+    baca = {"ALU_R": {r1, r2}, "BRANCH": {r1, r2}, "STORE": {r1, r2}, "ALU_I": {r1}, "JALR": {r1}, "LOAD": {r1}}.get(j, set())
+    return baca - {0}, rd if rd and j in ("ALU_R", "ALU_I", "LUI", "AUIPC", "JAL", "JALR", "LOAD") else None

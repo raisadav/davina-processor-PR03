@@ -1,0 +1,16 @@
+Spike RISC-V ISA Simulator 1.1.1-dev
+GNU assembler (GNU Binutils) 2.47.20260726
+PASS ISA14 golden-addi: 3 kata mesin sama dengan GNU, 3 instruksi sama dengan Spike
+PASS ISA14 delapan-alu: 10 kata mesin sama dengan GNU, 10 instruksi sama dengan Spike
+PASS ISA14 load-dan-alu: 9 kata mesin sama dengan GNU, 9 instruksi sama dengan Spike
+PASS ISA14 store-bebas: 7 kata mesin sama dengan GNU, 7 instruksi sama dengan Spike
+PASS ISA14 campur: 10 kata mesin sama dengan GNU, 10 instruksi sama dengan Spike
+PASS ISA14 dua-puluh-alu: 20 kata mesin sama dengan GNU, 20 instruksi sama dengan Spike
+PASS ISA14 raw-berjarak: 5 kata mesin sama dengan GNU, 5 instruksi sama dengan Spike
+PASS ISA14 raw-sengaja: 3 kata mesin sama dengan GNU, 3 instruksi sama dengan Spike
+PASS ISA14 bebas-14001: 30 kata mesin sama dengan GNU, 30 instruksi sama dengan Spike
+PASS ISA14 bebas-14002: 5 kata mesin sama dengan GNU, 5 instruksi sama dengan Spike
+PASS ISA14 bebas-14003: 32 kata mesin sama dengan GNU, 31 instruksi sama dengan Spike
+PASS ISA14 bebas-14004: 18 kata mesin sama dengan GNU, 18 instruksi sama dengan Spike
+PASS ISA14 bebas-14005: 36 kata mesin sama dengan GNU, 36 instruksi sama dengan Spike
+PASS ISA14: 13 program, 187 instruksi dibandingkan dengan Spike

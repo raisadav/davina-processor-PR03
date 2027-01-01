@@ -1,0 +1,68 @@
+latihan,pemeriksaan,hasil,rincian
+RTL11-001,vektor,OK,
+RTL11-001,PASS awal,OK,"PASS RTL11-001: 112 pemeriksaan, 0 kegagalan"
+RTL11-001,lint,OK,
+RTL11-001,sintesis,OK,
+RTL11-001,mutan M1 FAIL,OK,LOAD tetap deferred | FAIL t=485 memori-load aktif=1 masukan=10101010000 sup/def/ill/akses/target dapat=01000 harap=10000
+RTL11-001,gelombang,OK,evidence/chapter11/RTL11-001_M1_gelombang.svg
+RTL11-001,mutan M2 FAIL,OK,instruksi memori cacat tidak dilaporkan illegal | FAIL t=805 memori-cacat-load aktif=1 masukan=10101001000 sup/def/ill/akses/target dapat=00000 harap=00100
+RTL11-001,mutan M3 FAIL,OK,akses misaligned dicap illegal juga | FAIL t=25 biasa aktif=1 masukan=11000000010 sup/def/ill/akses/target dapat=00100 harap=10000
+RTL11-001,mutan M4 FAIL,OK,cacat internal diabaikan | FAIL t=45 biasa aktif=1 masukan=11000000100 sup/def/ill/akses/target dapat=10000 harap=00100
+RTL11-001,mutan M5 FAIL,OK,diterima selama reset | FAIL t=85 biasa aktif=0 masukan=01000000000 sup/def/ill/akses/target dapat=10000 harap=00000
+RTL11-001,PASS setelah repair,OK,"PASS RTL11-001: 112 pemeriksaan, 0 kegagalan"
+RTL11-002,vektor,OK,
+RTL11-002,PASS awal,OK,"PASS RTL11-002: 1024 pemeriksaan, 0 kegagalan"
+RTL11-002,lint,OK,
+RTL11-002,sintesis,OK,
+RTL11-002,mutan M1 FAIL,OK,satu gerbang accept dilepas (misaligned) | FAIL t=5765 assertion a_tahan def/ill/akses/target=0010 legacy_we=0 load=0 accept=1 rf_we=0
+RTL11-002,gelombang,OK,evidence/chapter11/RTL11-002_M1_gelombang.svg
+RTL11-002,mutan M2 FAIL,OK,data load tidak dipilih | FAIL t=85 sumber data load=1 legacy=497cdfe3 data_load=bbbe0735 dapat=497cdfe3 harap=bbbe0735
+RTL11-002,mutan M3 FAIL,OK,load tidak meminta tulis register | FAIL t=5205 sup=1 legacy_we=0 load=1 dapat accept/we=10 harap=11
+RTL11-002,mutan M4 FAIL,OK,tulis register tanpa accept | FAIL t=85 sup=0 legacy_we=0 load=1 dapat accept/we=01 harap=00
+RTL11-002,PASS setelah repair,OK,"PASS RTL11-002: 1024 pemeriksaan, 0 kegagalan"
+RTL11-003,vektor,OK,
+RTL11-003,PASS awal,OK,"PASS RTL11-003: 8 pemeriksaan, 0 kegagalan"
+RTL11-003,lint,OK,
+RTL11-003,sintesis,OK,
+RTL11-003,mutan M12 FAIL,OK,jejak melaporkan PC sesudah pembaruan | FAIL t=26 FIRST DIVERGENCE program=A baris=0 pc=00000000 insn=00500093 field=pc expected=00000000 actual=00000004
+RTL11-003,gelombang,OK,evidence/chapter11/RTL11-003_M12_gelombang.svg
+RTL11-003,mutan M2 FAIL,OK,instruksi di alamat 0 diterima selama reset | FAIL t=16 RESET program=A x1 berubah selama reset: semula=00000000 sekarang=00000005
+RTL11-003,mutan M3 FAIL,OK,PC tidak maju | FAIL t=26 FIRST DIVERGENCE program=A baris=0 pc=00000000 insn=00500093 field=next_pc expected=00000004 actual=00000000
+RTL11-003,PASS setelah repair,OK,"PASS RTL11-003: 8 pemeriksaan, 0 kegagalan"
+RTL11-004,vektor,OK,
+RTL11-004,PASS awal,OK,"PASS RTL11-004: 32 pemeriksaan, 0 kegagalan"
+RTL11-004,lint,OK,
+RTL11-004,sintesis,OK,
+RTL11-004,mutan M1 FAIL,OK,PC selalu PC+4 | FAIL t=286 FIRST DIVERGENCE program=C baris=2 pc=00000008 insn=fe009ee3 field=next_pc expected=00000004 actual=0000000c
+RTL11-004,gelombang,OK,evidence/chapter11/RTL11-004_M1_gelombang.svg
+RTL11-004,mutan M2 FAIL,OK,load ke x0 membatalkan pembacaan memori | FAIL t=206 FIRST DIVERGENCE program=B baris=8 pc=00000020 insn=0000a003 field=mem_read expected=00000001 actual=00000000
+RTL11-004,mutan M3 FAIL,OK,data load bukan hasil unit load | FAIL t=166 FIRST DIVERGENCE program=B baris=4 pc=00000010 insn=00008183 field=rd_data expected=00000044 actual=11223344
+RTL11-004,PASS setelah repair,OK,"PASS RTL11-004: 32 pemeriksaan, 0 kegagalan"
+RTL11-005,vektor,OK,
+RTL11-005,PASS awal,OK,"PASS RTL11-005: 289 pemeriksaan, 0 kegagalan"
+RTL11-005,lint,OK,
+RTL11-005,sintesis,OK,
+RTL11-005,mutan M1 FAIL,OK,PC selalu PC+4 | FAIL t=286 FIRST DIVERGENCE program=C baris=2 pc=00000008 insn=fe009ee3 field=next_pc expected=00000004 actual=0000000c
+RTL11-005,mutan M2 FAIL,OK,gerbang accept dilepas dari tulis register | FAIL t=16 RESET program=A x1 berubah selama reset: semula=00000000 sekarang=00000005
+RTL11-005,mutan M3 FAIL,OK,gerbang accept dilepas dari tulis memori | FAIL t=786 RESET program=lane mem[00002000] berubah selama reset: semula=00000000 sekarang=000000d4
+RTL11-005,mutan M4 FAIL,OK,load memakai kode writeback 3 | FAIL t=166 FIRST DIVERGENCE program=B baris=4 pc=00000010 insn=00008183 field=status expected=00000010 actual=00000004
+RTL11-005,mutan M5 FAIL,OK,ALU-B tidak dipindah ke immediate untuk load/store | FAIL t=156 FIRST DIVERGENCE program=B baris=3 pc=0000000c insn=0020a023 field=mem_addr expected=00000040 actual=11223384
+RTL11-005,mutan M6 FAIL,OK,load ke x0 membatalkan pembacaan memori | FAIL t=206 FIRST DIVERGENCE program=B baris=8 pc=00000020 insn=0000a003 field=mem_read expected=00000001 actual=00000000
+RTL11-005,mutan M7 FAIL,OK,store ikut menulis register | FAIL t=806 FIRST DIVERGENCE program=lane baris=1 pc=00000004 insn=006380a3 field=rd_we expected=00000000 actual=00000001
+RTL11-005,gelombang,OK,evidence/chapter11/RTL11-005_M7_gelombang.svg
+RTL11-005,mutan M8 FAIL,OK,target misaligned diabaikan | FAIL t=2196 FIRST DIVERGENCE program=jal-misaligned baris=1 pc=00000004 insn=006002ef field=status expected=00000001 actual=00000010
+RTL11-005,mutan M9 FAIL,OK,store misaligned tetap menulis memori | FAIL t=2086 FIRST DIVERGENCE program=sw-misaligned baris=0 pc=00000000 insn=0063a123 field=mem_write expected=00000000 actual=00000001
+RTL11-005,mutan M10 FAIL,OK,SYSTEM yang ditunda memajukan PC | FAIL t=76 FIRST DIVERGENCE program=A baris=5 pc=00000014 insn=00100073 field=next_pc expected=00000014 actual=00000018
+RTL11-005,mutan M11 FAIL,OK,opcode asing dianggap ADD | FAIL t=1616 FIRST DIVERGENCE program=kata-nol baris=0 pc=00000000 insn=00000000 field=status expected=00000004 actual=00000010
+RTL11-005,mutan M12 FAIL,OK,jejak melaporkan PC sesudah pembaruan | FAIL t=26 FIRST DIVERGENCE program=A baris=0 pc=00000000 insn=00500093 field=pc expected=00000000 actual=00000004
+RTL11-005,mutan M13 FAIL,OK,instruksi di alamat 0 diterima selama reset | FAIL t=16 RESET program=A x1 berubah selama reset: semula=00000000 sekarang=00000005
+RTL11-005,PASS setelah repair,OK,"PASS RTL11-005: 289 pemeriksaan, 0 kegagalan"
+MP11-CORE,vektor,OK,
+MP11-CORE,PASS awal,OK,"PASS MP11-CORE: 9298 pemeriksaan, 0 kegagalan"
+MP11-CORE,lint,OK,
+MP11-CORE,sintesis,OK,
+MP11-CORE,mutan M1 FAIL,OK,SLTU memakai banding bertanda | FAIL t=646 FIRST DIVERGENCE program=tanda baris=1 pc=00000004 insn=009437b3 field=rd_data expected=00000000 actual=00000001
+MP11-CORE,mutan M2 FAIL,OK,store misaligned tetap menulis memori | FAIL t=2086 FIRST DIVERGENCE program=sw-misaligned baris=0 pc=00000000 insn=0063a123 field=mem_write expected=00000000 actual=00000001
+MP11-CORE,gelombang,OK,evidence/chapter11/MP11-CORE_M2_gelombang.svg
+MP11-CORE,mutan M3 FAIL,OK,jejak melaporkan PC sesudah pembaruan | FAIL t=26 FIRST DIVERGENCE program=A baris=0 pc=00000000 insn=00500093 field=pc expected=00000000 actual=00000004
+MP11-CORE,PASS setelah repair,OK,"PASS MP11-CORE: 9298 pemeriksaan, 0 kegagalan"

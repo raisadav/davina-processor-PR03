@@ -1,0 +1,122 @@
+LATIHAN  : RTL11-001 - Penyusun status seluruh inti
+TANGGAL  : 2027-01-01 04:41 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 458167491f52376bb8189b81b2d032599a9b8f9b01d91377ccfe94dc21e20015  CH11/rtl/edurv32_status_compose.sv
+SHA256   : ef3dcb1fe6576abe1fac42b52f563e3a58ee78f68336082635e09c4568aacdd6  CH11/tb/tb_status_compose.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL11-001: 112 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> LOAD tetap deferred | FAIL t=485 memori-load aktif=1 masukan=10101010000 sup/def/ill/akses/target dapat=01000 harap=10000
+  [OK   ] gelombang -> evidence/chapter11/RTL11-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> instruksi memori cacat tidak dilaporkan illegal | FAIL t=805 memori-cacat-load aktif=1 masukan=10101001000 sup/def/ill/akses/target dapat=00000 harap=00100
+  [OK   ] mutan M3 FAIL -> akses misaligned dicap illegal juga | FAIL t=25 biasa aktif=1 masukan=11000000010 sup/def/ill/akses/target dapat=00100 harap=10000
+  [OK   ] mutan M4 FAIL -> cacat internal diabaikan | FAIL t=45 biasa aktif=1 masukan=11000000100 sup/def/ill/akses/target dapat=10000 harap=00100
+  [OK   ] mutan M5 FAIL -> diterima selama reset | FAIL t=85 biasa aktif=0 masukan=01000000000 sup/def/ill/akses/target dapat=10000 harap=00000
+  [OK   ] PASS setelah repair -> PASS RTL11-001: 112 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH11/model/penyusun_model.py status build/CH11_status.txt
+112 vektor
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/bersih.vvp CH11/rtl/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/bersih.vvp  +vec=build/CH11_status.txt
+PASS RTL11-001: 112 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1120 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_status_compose CH11/rtl/edurv32_status_compose.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH11/rtl/edurv32_status_compose.sv; hierarchy -check -top edurv32_status_compose; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_status_compose; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH11/RTL11-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_status_compose ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       27 wires
+       27 wire bits
+       17 public wires
+       17 public wire bits
+       17 ports
+       17 port bits
+       16 cells
+        2   $_ANDNOT_
+        9   $_AND_
+        3   $_NOR_
+        1   $_NOT_
+        1   $_OR_
+
+== MUTAN M1: LOAD tetap deferred ==
+berkas  : edurv32_status_compose.sv
+semula  : kelas_mem           = is_load_i || is_store_i
+menjadi : kelas_mem           = is_store_i
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/M1.vvp build/CH11/RTL11-001/M1/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/M1.vvp  +vec=build/CH11_status.txt +vcd=build/CH11/RTL11-001/M1.vcd
+FAIL t=485 memori-load aktif=1 masukan=10101010000 sup/def/ill/akses/target dapat=01000 harap=10000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 485  Scope: tb_status_compose.gagal
+[kode keluar 1]
+gelombang: evidence/chapter11/RTL11-001_M1_gelombang.svg
+
+== MUTAN M2: instruksi memori cacat tidak dilaporkan illegal ==
+berkas  : edurv32_status_compose.sv
+semula  : ch9_illegal_i || mem_illegal_i ||
+menjadi : ch9_illegal_i ||
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/M2.vvp build/CH11/RTL11-001/M2/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/M2.vvp  +vec=build/CH11_status.txt
+FAIL t=805 memori-cacat-load aktif=1 masukan=10101001000 sup/def/ill/akses/target dapat=00000 harap=00100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 805  Scope: tb_status_compose.gagal
+[kode keluar 1]
+
+== MUTAN M3: akses misaligned dicap illegal juga ==
+berkas  : edurv32_status_compose.sv
+semula  : mem_illegal_i || internal_illegal_i;
+menjadi : mem_illegal_i || internal_illegal_i || access_misaligned_i;
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/M3.vvp build/CH11/RTL11-001/M3/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/M3.vvp  +vec=build/CH11_status.txt
+FAIL t=25 biasa aktif=1 masukan=11000000010 sup/def/ill/akses/target dapat=00100 harap=10000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 25  Scope: tb_status_compose.gagal
+[kode keluar 1]
+
+== MUTAN M4: cacat internal diabaikan ==
+berkas  : edurv32_status_compose.sv
+semula  : || internal_illegal_i;
+menjadi : ;
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/M4.vvp build/CH11/RTL11-001/M4/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/M4.vvp  +vec=build/CH11_status.txt
+FAIL t=45 biasa aktif=1 masukan=11000000100 sup/def/ill/akses/target dapat=10000 harap=00100
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 45  Scope: tb_status_compose.gagal
+[kode keluar 1]
+
+== MUTAN M5: diterima selama reset ==
+berkas  : edurv32_status_compose.sv
+semula  : aktif_i && (ch9
+menjadi : (ch9
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/M5.vvp build/CH11/RTL11-001/M5/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/M5.vvp  +vec=build/CH11_status.txt
+FAIL t=85 biasa aktif=0 masukan=01000000000 sup/def/ill/akses/target dapat=10000 harap=00000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 85  Scope: tb_status_compose.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_status_compose -o build/CH11/RTL11-001/repair.vvp CH11/rtl/edurv32_status_compose.sv CH11/tb/tb_status_compose.sv
+$ vvp -n build/CH11/RTL11-001/repair.vvp  +vec=build/CH11_status.txt
+PASS RTL11-001: 112 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 1120 (1s)
+[kode keluar 0]

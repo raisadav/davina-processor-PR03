@@ -1,0 +1,131 @@
+$date
+	Fri Jan  1 05:44:44 2027
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_pipe_reg $end
+$var wire 1 ! valid_o $end
+$var wire 40 " payload_o [39:0] $end
+$var reg 1 # clk_i $end
+$var reg 1 $ en_i $end
+$var reg 40 % h_payload [39:0] $end
+$var reg 1 & h_valid $end
+$var reg 40 ' payload_i [39:0] $end
+$var reg 32 ( rng [31:0] $end
+$var reg 1 ) rst $end
+$var reg 1 * rst_ni $end
+$var reg 1 + valid_i $end
+$var integer 32 , fd [31:0] $end
+$var reg 32 - n_cek [31:0] $end
+$var integer 32 . n_reset [31:0] $end
+$var integer 32 / n_tahan [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 # clk_i $end
+$var wire 1 $ en_i $end
+$var wire 40 0 payload_i [39:0] $end
+$var wire 1 * rst_ni $end
+$var wire 1 + valid_i $end
+$var parameter 32 1 W $end
+$var reg 40 2 payload_o [39:0] $end
+$var reg 1 ! valid_o $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b101000 1
+$end
+#0
+$dumpvars
+bx 2
+b0 0
+b0 /
+b0 .
+b0 -
+b10000000000000000000000000000011 ,
+0+
+0*
+x)
+b1 (
+b0 '
+x&
+bx %
+0$
+0#
+bx "
+x!
+$end
+#5
+b0 "
+b0 2
+0!
+1#
+#10
+0#
+#15
+1#
+#16
+b10100010111000000100100100010101000100 %
+0&
+b10100010111000000100100100010101000100 '
+b10100010111000000100100100010101000100 0
+1$
+0)
+1*
+#20
+0#
+#25
+b10100010111000000100100100010101000100 "
+b10100010111000000100100100010101000100 2
+1#
+#26
+b1 /
+b100011111001011101010000111111000001001 '
+b100011111001011101010000111111000001001 0
+0$
+b1 -
+#30
+0#
+#35
+1#
+#36
+b100011111000110011110101001000001010101 %
+1&
+b100011111000110011110101001000001010101 '
+b100011111000110011110101001000001010101 0
+1+
+1$
+b10 -
+#40
+0#
+#45
+b100011111000110011110101001000001010101 "
+b100011111000110011110101001000001010101 2
+1!
+1#
+#46
+b10 /
+b11101101010111110011000110100011110110 '
+b11101101010111110011000110100011110110 0
+0+
+0$
+b11 -
+#50
+0#
+#55
+0!
+1#
+#56
+b100 -

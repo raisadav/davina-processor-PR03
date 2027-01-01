@@ -1,4 +1,4 @@
-# Readiness gate Bab 1 sampai 10
+# Readiness gate Bab 1 sampai 14
 
 Buku menutup setiap bab dengan gate sendiri. **Teknis** dinilai dari bukti. **Penuh** baru tercapai setelah bagian Davina dan rekan selesai, jadi belum ada gate yang ditandai lulus penuh.
 
@@ -14,6 +14,10 @@ Buku menutup setiap bab dengan gate sendiri. **Teknis** dinilai dari bukti. **Pe
 | 8 | terpenuhi | OPEN | confidence check |
 | 9 | terpenuhi | OPEN | reproduksi di lingkungan bersih lain, confidence check |
 | 10 | terpenuhi | OPEN | reproduksi di lingkungan bersih lain, confidence check |
+| 11 | terpenuhi | OPEN | confidence check, tinjauan manusia |
+| 12 | sebagian | OPEN | syaratnya paket asing yang dinilai sendiri oleh pembelajar; yang ada baru contoh pengerjaan berbantuan AI |
+| 13 | terpenuhi | OPEN | confidence check, tinjauan manusia atas HDS-MC |
+| 14 | terpenuhi | OPEN | confidence check, tinjauan HDS-PL-026 oleh manusia |
 
 ## Rincian
 
@@ -45,5 +49,21 @@ Buku menutup setiap bab dengan gate sendiri. **Teknis** dinilai dari bukti. **Pe
 | 9 | setiap kelas supported benar; LOAD, STORE, MISC-MEM, SYSTEM deferred; yang cacat ditolak; tidak commit | RTL9-001, 002, 005 |
 | 10 | NB10, RTL10, ISA10 memenuhi tujuh kolom; matriks tanpa yatim | [CH10/JAWABAN](../CH10/JAWABAN.md), NB10-001 |
 | 10 | funct3, semua jalur byte, alignment, load x0, store tidak menulis rd, kode 3 tetap cadangan | RTL10-001 sampai 005 |
+| 11 | NB11, RTL11, ISA11 memenuhi tujuh kolom; HDS-CORE-001 sampai 040 tanpa yatim | [CH11/JAWABAN](../CH11/JAWABAN.md), [KETERLACAKAN](../requirements/KETERLACAKAN.md) |
+| 11 | hash sumber Bab 4 sampai 10 dicatat dan tidak berubah | [RINGKASAN](../evidence/RINGKASAN.md), [CHANGE_CONTROL](../requirements/CHANGE_CONTROL.md) |
+| 11 | program A sampai C cocok baris demi baris; coverage tanpa lubang wajib | RTL11-004, MP11-CORE |
+| 11 | yang ditolak tanpa efek; load x0 membaca; store tidak menulis register; kode 3 cadangan | RTL11-005 M4, M6 sampai M11 |
+| 11 | minimal delapan mutan integrasi | 13 di RTL11-005 |
+| 12 | inventaris dan kewenangan; revisi dan kesegaran | NB12-001, NB12-002, [BASELINE](../CH12/BASELINE_DOKUMENTASI.md) |
+| 12 | kebutuhan ke arsitektur, arsitektur ke HDS, HDS ke tanda yang diharapkan | DOC12-002, NB12-003, SYS12-001 |
+| 12 | satu kontradiksi, satu bukti yang hilang, satu dampak perubahan | DOC12-004, NB12-003, DOC12-005 |
+| 12 | dokumen ke gelombang, keterulangan, pembelaan | SYS12-001, SYS12-003, [PEMBELAAN](../CH12/PEMBELAAN.md) |
+| 13 | HDS-MC-001 sampai 050 tertelusur; dua pembanding lulus | KETERLACAKAN, RTL13-005, RTL13-RILIS |
+| 13 | tidak ada efek sebelum COMMIT; coverage state dan transisi | sva_mc, RTL13-RILIS_coverage.csv |
+| 13 | minimal delapan cacat dengan divergensi pertama; repair lulus | 13 di RTL13-005 |
+| 14 | HDS-PL-001 sampai 050 tertelusur; PL-026 dari sistem sampai bukti | KETERLACAKAN, [CH14/JAWABAN](../CH14/JAWABAN.md) |
+| 14 | arsitektur dan jadwal cocok pada profil yang didukung; isi, kuras, reset, status | RTL14-005, RTL14-RILIS |
+| 14 | golden trace ADDI lengkap dengan cacat dan repair | HDS14-001 |
+| 14 | batas dan yang ditunda ke Bab 15 dan 16 tertulis | [GATE_HARI3](GATE_HARI3.md), GATE3 bagian C |
 
 Lulus gate hanya berarti RTL belajar ini lulus uji yang tercatat. Itu bukan penutupan timing, kesiapan foundry, atau bukti silikon.

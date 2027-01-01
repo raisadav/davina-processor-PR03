@@ -1,0 +1,96 @@
+LATIHAN  : RTL13-002 - Penahan instruksi dan operand
+TANGGAL  : 2027-01-01 04:41 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : c4019bae8d0e900c19649e90128aefd2828fa086d5d3c5736492aad276d8862e  CH13/rtl/edurv32_mc_state.sv
+SHA256   : 2d96c635ab0b1e34a090fa1869d0950ce8a369ebd8f2f0b4b1459d8cf26b130d  CH13/tb/tb_mc_state.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL13-002: 1500 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> register instruksi selalu aktif | FAIL t=36 instr_q enable ir/op/ex/mdr=0100 harap=d6a2b3e0 dapat=89b4cd5d
+  [OK   ] gelombang -> evidence/chapter13/RTL13-002_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> operand B tidak ditangkap | FAIL t=36 b_q enable ir/op/ex/mdr=0100 harap=a8a62d2b dapat=00000000
+  [OK   ] mutan M3 FAIL -> immediate tertangkap di fase FETCH | FAIL t=26 imm_q enable ir/op/ex/mdr=1000 harap=00000000 dapat=8204b104
+  [OK   ] PASS setelah repair -> PASS RTL13-002: 1500 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH13/model/jadwal_mc.py bank operand build/RTL13-002.txt
+1500 vektor -> build/RTL13-002.txt
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-002/bersih.vvp CH13/rtl/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-002/bersih.vvp  +vec=build/RTL13-002.txt +id=RTL13-002
+PASS RTL13-002: 1500 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 15016 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mc_state CH13/rtl/edurv32_mc_state.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH13/rtl/edurv32_mc_state.sv; hierarchy -check -top edurv32_mc_state; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mc_state; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH13/RTL13-002/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mc_state ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+      458 wire bits
+       24 public wires
+      458 public wire bits
+       24 ports
+      458 port bits
+      226 cells
+      226   $_DFFE_PN0P_
+
+== MUTAN M1: register instruksi selalu aktif ==
+berkas  : edurv32_mc_state.sv
+semula  : if (ir_we_i) begin
+menjadi : begin
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-002/M1.vvp build/CH13/RTL13-002/M1/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-002/M1.vvp  +vec=build/RTL13-002.txt +id=RTL13-002 +vcd=build/CH13/RTL13-002/M1.vcd
+FAIL t=36 instr_q enable ir/op/ex/mdr=0100 harap=d6a2b3e0 dapat=89b4cd5d
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_mc_state.gagal
+[kode keluar 1]
+gelombang: evidence/chapter13/RTL13-002_M1_gelombang.svg
+
+== MUTAN M2: operand B tidak ditangkap ==
+berkas  : edurv32_mc_state.sv
+semula  : b_q   <= rs2_value_i;
+menjadi : b_q   <= b_q;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-002/M2.vvp build/CH13/RTL13-002/M2/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-002/M2.vvp  +vec=build/RTL13-002.txt +id=RTL13-002
+FAIL t=36 b_q enable ir/op/ex/mdr=0100 harap=a8a62d2b dapat=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_mc_state.gagal
+[kode keluar 1]
+
+== MUTAN M3: immediate tertangkap di fase FETCH ==
+berkas  : edurv32_mc_state.sv
+semula  : imm_q <= imm_i;
+      end
+menjadi : end
+      if (ir_we_i) imm_q <= imm_i;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-002/M3.vvp build/CH13/RTL13-002/M3/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-002/M3.vvp  +vec=build/RTL13-002.txt +id=RTL13-002
+FAIL t=26 imm_q enable ir/op/ex/mdr=1000 harap=00000000 dapat=8204b104
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 26  Scope: tb_mc_state.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-002/repair.vvp CH13/rtl/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-002/repair.vvp  +vec=build/RTL13-002.txt +id=RTL13-002
+PASS RTL13-002: 1500 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 15016 (1s)
+[kode keluar 0]

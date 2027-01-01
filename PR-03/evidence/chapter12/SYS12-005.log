@@ -1,0 +1,11 @@
+== SYS12-005 ==
+paket: /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram (RM_IHPSG13_1P_256x32_c2_bm_bist), Copyright 2025 IHP PDK Authors, Apache-2.0
+$ iverilog -g2012 -o build/CH12/sram.vvp /foss/pdks/ihp-sg13g2/libs.ref/sg13g2_sram/verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v build/CH12/tb_sram.v && vvp -n build/CH12/sram.vvp
+alamat 5 dipasang, sebelum tepi clock : q=xxxxxxxx
+sesudah tepi clock                    : q=1122aa44
+alamat 6 dipasang, sebelum tepi clock : q=1122aa44
+sesudah tepi clock                    : q=a1b2c3d4
+PASS SRAM
+build/CH12/tb_sram.v:9: $finish called at 5600 (10ps)
+datasheet, clock ke data: 5.19 ns (1,08 V 125C), 3.09 ns (1,20 V 25C), 1.9 ns (1,32 V -55C)
+PASS SYS12-005: data baca baru berganti sesudah tepi clock, jadi bukan memori zero-wait

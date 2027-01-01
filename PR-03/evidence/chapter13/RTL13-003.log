@@ -1,0 +1,94 @@
+LATIHAN  : RTL13-003 - Penahan hasil EXECUTE dan data memori
+TANGGAL  : 2027-01-01 04:41 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : c4019bae8d0e900c19649e90128aefd2828fa086d5d3c5736492aad276d8862e  CH13/rtl/edurv32_mc_state.sv
+SHA256   : 2d96c635ab0b1e34a090fa1869d0950ce8a369ebd8f2f0b4b1459d8cf26b130d  CH13/tb/tb_mc_state.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL13-003: 1500 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> enable EXECUTE hilang | FAIL t=46 exec_q enable ir/op/ex/mdr=0010 harap=f17ca269 dapat=00000000
+  [OK   ] gelombang -> evidence/chapter13/RTL13-003_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> MDR menangkap di fase EXECUTE | FAIL t=46 mdr_q enable ir/op/ex/mdr=0010 harap=00000000 dapat=57c3cca5
+  [OK   ] mutan M3 FAIL -> syarat cabang tidak disimpan | FAIL t=46 cond_q enable ir/op/ex/mdr=0010 harap=00000001 dapat=00000000
+  [OK   ] PASS setelah repair -> PASS RTL13-003: 1500 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH13/model/jadwal_mc.py bank hasil build/RTL13-003.txt
+1500 vektor -> build/RTL13-003.txt
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-003/bersih.vvp CH13/rtl/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-003/bersih.vvp  +vec=build/RTL13-003.txt +id=RTL13-003
+PASS RTL13-003: 1500 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 15016 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mc_state CH13/rtl/edurv32_mc_state.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH13/rtl/edurv32_mc_state.sv; hierarchy -check -top edurv32_mc_state; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mc_state; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH13/RTL13-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mc_state ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       24 wires
+      458 wire bits
+       24 public wires
+      458 public wire bits
+       24 ports
+      458 port bits
+      226 cells
+      226   $_DFFE_PN0P_
+
+== MUTAN M1: enable EXECUTE hilang ==
+berkas  : edurv32_mc_state.sv
+semula  : if (exec_we_i) begin
+menjadi : if (1'b0) begin
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-003/M1.vvp build/CH13/RTL13-003/M1/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-003/M1.vvp  +vec=build/RTL13-003.txt +id=RTL13-003 +vcd=build/CH13/RTL13-003/M1.vcd
+FAIL t=46 exec_q enable ir/op/ex/mdr=0010 harap=f17ca269 dapat=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 46  Scope: tb_mc_state.gagal
+[kode keluar 1]
+gelombang: evidence/chapter13/RTL13-003_M1_gelombang.svg
+
+== MUTAN M2: MDR menangkap di fase EXECUTE ==
+berkas  : edurv32_mc_state.sv
+semula  : if (mdr_we_i) mdr_q
+menjadi : if (exec_we_i) mdr_q
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-003/M2.vvp build/CH13/RTL13-003/M2/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-003/M2.vvp  +vec=build/RTL13-003.txt +id=RTL13-003
+FAIL t=46 mdr_q enable ir/op/ex/mdr=0010 harap=00000000 dapat=57c3cca5
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 46  Scope: tb_mc_state.gagal
+[kode keluar 1]
+
+== MUTAN M3: syarat cabang tidak disimpan ==
+berkas  : edurv32_mc_state.sv
+semula  : cond_q       <= cond_i;
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-003/M3.vvp build/CH13/RTL13-003/M3/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-003/M3.vvp  +vec=build/RTL13-003.txt +id=RTL13-003
+FAIL t=46 cond_q enable ir/op/ex/mdr=0010 harap=00000001 dapat=00000000
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 46  Scope: tb_mc_state.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_state -o build/CH13/RTL13-003/repair.vvp CH13/rtl/edurv32_mc_state.sv CH13/tb/tb_mc_state.sv
+$ vvp -n build/CH13/RTL13-003/repair.vvp  +vec=build/RTL13-003.txt +id=RTL13-003
+PASS RTL13-003: 1500 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 15016 (1s)
+[kode keluar 0]

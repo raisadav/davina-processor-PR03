@@ -1,3 +1,4 @@
 latihan,pemeriksaan,hasil,rincian
+RTL6-002,vektor,OK,
 RTL6-002,Verilator+SVA PASS,OK,PASS
 RTL6-002,SVA menangkap M3,OK,FAIL t=875 invariant bit 0 immediate B/J harus nol: instr=818ee163 jenis=2 imm=fffff801

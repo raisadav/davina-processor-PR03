@@ -1,0 +1,48 @@
+== A. PROGRAM YANG SAMA DI TIGA INTI ==
+$ vvp -n build/CH11/RTL11-005/bersih.vvp +id=GATE3 +prog=build/GATE3/single.txt +jejak=build/GATE3/single.csv
+326 program selesai, state akhir register dan memori sama dengan model
+PASS GATE3: 6999 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 76506 (1s)
+  [OK   ] inti single cocok dengan model arsitektur
+$ vvp -n build/CH13/RTL13-005/bersih.vvp +id=GATE3 +prog=build/GATE3/multi.txt +jejak=build/GATE3/multi.csv
+326 program, 6999 instruksi, 28964 siklus, CPI terukur 4.138
+PASS GATE3: 6999 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 296156 (1s)
+  [OK   ] inti multi cocok dengan model arsitektur
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/pipeline.txt +jejak=build/GATE3/pipeline.csv
+326 program, 6103 commit, 7724 siklus
+siklus dengan isi pipa 0..5: 0 658 666 632 626 5142 | reset saat isi pipa 0..5: 0 0 0 0 0 0
+PASS GATE3: 6103 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 87021 (1s)
+  [OK   ] inti pipeline cocok dengan model arsitektur
+  [OK   ] jejak commit tiga inti sama: 326 program, 6103 instruksi
+  Program tanpa instruksi ditolak: 5175 instruksi. Siklus single 5175 (CPI 1.00), multi 22231 (CPI 4.30), pipeline 6151 (CPI 1.19 termasuk isi dan kuras)
+  Angka siklus bukan waktu. Periode clock ketiga inti belum diukur, jadi tidak ada klaim mana yang lebih cepat.
+
+== B. PEMBANDING HARUS PEKA ==
+  [OK   ] dua nilai dirusak (baris 3 dan 5), yang dilaporkan hanya baris 3: (3, 'rd')
+
+== C. MELANGGAR PROFIL DENGAN SENGAJA ==
+  raw-jarak-1: profil RAW -> Bab 15
+    FAIL t=72 FIRST DIVERGENCE program=raw-jarak-1 baris=1 pc=00000004 insn=00528333 field=rd_data expected=00000012 actual=000007d0
+  [OK   ] raw-jarak-1: konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18
+  raw-jarak-2: profil RAW -> Bab 15
+    FAIL t=82 FIRST DIVERGENCE program=raw-jarak-2 baris=2 pc=00000008 insn=00528333 field=rd_data expected=00000012 actual=000007d0
+  [OK   ] raw-jarak-2: konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18
+  raw-jarak-3: profil RAW -> Bab 15
+    FAIL t=92 FIRST DIVERGENCE program=raw-jarak-3 baris=3 pc=0000000c insn=00528333 field=rd_data expected=00000012 actual=000007d0
+  [OK   ] raw-jarak-3: konsumen membaca x5 lama: 1000 + 1000 = 2000, seharusnya 18
+  raw-jarak-4: profil bebas hazard
+    PASS GATE3: 5 pemeriksaan, 0 kegagalan
+  [OK   ] raw-jarak-4: jarak 4 sudah aman, x5 baru sudah ada di register file
+  load-use: profil LOAD-USE -> Bab 15
+    FAIL t=72 FIRST DIVERGENCE program=load-use baris=1 pc=00000004 insn=00128333 field=rd_data expected=80ff8002 actual=00000606
+  [OK   ] load-use: konsumen membaca x5 sebelum load selesai
+  store-lalu-load: profil PORT MEMORI -> Bab 15
+    FAIL t=72 FIRST DIVERGENCE program=store-lalu-load baris=1 pc=00000004 insn=000e2503 field=rd_data expected=00000101 actual=00000000
+  [OK   ] store-lalu-load: store di WB dan load di MEM berebut satu port memori
+  branch-diambil: profil BELOK -> Bab 16
+    FAIL t=72 FIRST DIVERGENCE program=branch-diambil baris=1 pc=00000010 insn=00128693 field=pc expected=00000010 actual=00000004
+  [OK   ] branch-diambil: instruksi di jalur salah ikut commit karena belum ada flush
+
+PASS GATE3: 12 pemeriksaan, 0 gagal 

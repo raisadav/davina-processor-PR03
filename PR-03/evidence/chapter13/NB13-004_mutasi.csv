@@ -1,0 +1,14 @@
+mutan,cacat,yang pertama salah,prediksi,teramati pertama kali,cocok
+M1,PC diperbarui di FETCH,PC,sesudah FETCH program A,PC DINI program=A baris=0 insn=00500093 sesudah FETCH: 00000000 menjadi 00000004,OK
+M2,register ditulis di EXECUTE,register,"sesudah EXECUTE, baris 1",REGISTER DINI program=A baris=1 insn=00700113 sesudah EXECUTE: x2 00000000 menjadi 00000005,OK
+M3,store menulis di MEMORY,memori,"di MEMORY, baris SW program B",EFEK DINI program=B baris=3 insn=0020a023 state=MEMORY rf_we=0 mem_write=1 pc_we=0,OK
+M4,register instruksi selalu menangkap,instr_q,berubah sesudah DECODE,TIDAK DITAHAN program=A baris=0 instr_q berubah sesudah DECODE: 00500093 menjadi ffafff6c,OK
+M5,operand B tidak ditangkap,b_q,"x2 terbaca 0, bukan 7",REGISTER SEMENTARA program=A baris=2 pc=00000008 insn=002081b3 state=EXECUTE field=b_q expected=00000007 actua,OK
+M6,register hasil EXECUTE tidak aktif,exec_q,kosong di COMMIT,REGISTER SEMENTARA program=A baris=0 pc=00000000 insn=00500093 state=COMMIT field=exec_q expected=00000005 act,OK
+M7,load melewati MEMORY,jadwal,"load 4 siklus, MEMORY hilang",JADWAL program=B baris=4 siklus_ke=4 pc=00000010 insn=00008183 expected=MEMORY actual=COMMIT,OK
+M8,MDR menangkap setiap siklus,mdr_q,tertimpa sebelum COMMIT,TIDAK DITAHAN program=B baris=4 mdr_q berubah sesudah COMMIT: 11223344 menjadi 00000000,OK
+M9,branch membelokkan PC di EXECUTE,PC,"belok di EXECUTE, program C",PC DINI program=C baris=2 insn=fe009ee3 sesudah EXECUTE: 00000008 menjadi 00000004,OK
+M10,instruksi deferred memajukan PC,next_pc,EBREAK memajukan PC,FIRST DIVERGENCE program=A baris=5 pc=00000014 insn=00100073 field=next_pc expected=00000014 actual=00000018,OK
+M11,kontroler mengirim memori langsung ke COMMIT,jadwal,store tanpa MEMORY,JADWAL program=B baris=3 siklus_ke=4 pc=0000000c insn=0020a023 expected=MEMORY actual=COMMIT,OK
+M12,kode state asing kembali ke FETCH diam-diam,status,kode asing 5 tidak dilaporkan,GANGGUAN kode=5 tidak dilaporkan: state=FETCH illegal=0 retire=0 supported=0,OK
+M13,default buku: COMMIT tanpa tanda illegal,status,kode asing 5 commit tanpa illegal,GANGGUAN kode=5 tidak dilaporkan: state=COMMIT illegal=0 retire=1 supported=0,OK

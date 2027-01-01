@@ -1,0 +1,28 @@
+
+7. Printing statistics.
+
+=== edurv32_pipeline_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     5066 wires
+    11805 wire bits
+      288 public wires
+     6969 public wire bits
+       21 ports
+      315 port bits
+     6904 cells
+      164   $_ANDNOT_
+      811   $_AND_
+       31   $_DFFE_PN0P_
+     1024   $_DFFE_PP_
+      645   $_DFF_PN0_
+     2325   $_MUX_
+     1101   $_NAND_
+       71   $_NOR_
+       18   $_NOT_
+      200   $_ORNOT_
+      237   $_OR_
+      102   $_XNOR_
+      175   $_XOR_
+

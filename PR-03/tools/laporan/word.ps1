@@ -10,7 +10,7 @@ try {
   [void]$COM.InvokeMember('DisplayAlerts','SetProperty',$null,$w,@(0),$ci)
   $ds=$COM.InvokeMember('Documents','GetProperty',$null,$w,$null,$ci)
   $d=$COM.InvokeMember('Open','InvokeMethod',$null,$ds,@($f,$false,$false,$false),$ci)
-  $tocs=$COM.InvokeMember('TablesOfContents','GetProperty',$null,$d,$null,$ci); $toc=$COM.InvokeMember('Item','InvokeMethod',$null,$tocs,@(1),$ci); [void]$COM.InvokeMember('Update','InvokeMethod',$null,$toc,$null,$ci)
+  if ($Hari -lt 3) { $tocs=$COM.InvokeMember('TablesOfContents','GetProperty',$null,$d,$null,$ci); $toc=$COM.InvokeMember('Item','InvokeMethod',$null,$tocs,@(1),$ci); [void]$COM.InvokeMember('Update','InvokeMethod',$null,$toc,$null,$ci) }
   "halaman $($COM.InvokeMember('ComputeStatistics','InvokeMethod',$null,$d,@(2),$ci))"
   [void]$COM.InvokeMember('Save','InvokeMethod',$null,$d,$null,$ci); [void]$COM.InvokeMember('ExportAsFixedFormat','InvokeMethod',$null,$d,@($o,17),$ci); [void]$COM.InvokeMember('Close','InvokeMethod',$null,$d,@($false),$ci)
 } catch { "GAGAL baris $($_.InvocationInfo.ScriptLineNumber): $($_.Exception.Message)" }

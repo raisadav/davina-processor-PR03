@@ -1,0 +1,5 @@
+N,siklus,commit pertama,commit terakhir,siklus per instruksi,isi pipa terbanyak
+1,5,5,5,5.00,1
+2,6,5,6,3.00,2
+5,9,5,9,1.80,5
+20,24,5,24,1.20,5

@@ -1,0 +1,121 @@
+bin,jumlah,wajib
+instruksi add,213,ya
+instruksi sub,194,ya
+instruksi sll,198,ya
+instruksi slt,198,ya
+instruksi sltu,222,ya
+instruksi xor,198,ya
+instruksi srl,195,ya
+instruksi sra,203,ya
+instruksi or,208,ya
+instruksi and,198,ya
+instruksi addi,261,ya
+instruksi slti,185,ya
+instruksi sltiu,147,ya
+instruksi xori,162,ya
+instruksi ori,166,ya
+instruksi andi,163,ya
+instruksi slli,170,ya
+instruksi srli,191,ya
+instruksi srai,152,ya
+instruksi lui,267,ya
+instruksi auipc,272,ya
+instruksi jal,22,ya
+instruksi jalr,32,ya
+instruksi beq,122,ya
+instruksi bne,14,ya
+instruksi blt,83,ya
+instruksi bge,51,ya
+instruksi bltu,78,ya
+instruksi bgeu,42,ya
+instruksi lb,183,ya
+instruksi lh,173,ya
+instruksi lw,200,ya
+instruksi lbu,181,ya
+instruksi lhu,155,ya
+instruksi sb,340,ya
+instruksi sh,305,ya
+instruksi sw,319,ya
+beq diambil,22,ya
+beq tidak diambil,100,ya
+bne diambil,3,ya
+bne tidak diambil,11,ya
+blt diambil,3,ya
+blt tidak diambil,80,ya
+bge diambil,2,ya
+bge tidak diambil,49,ya
+bltu diambil,4,ya
+bltu tidak diambil,74,ya
+bgeu diambil,4,ya
+bgeu tidak diambil,38,ya
+JAL link,20,ya
+JAL rd=x0,2,ya
+JALR link,30,ya
+JALR rd=x0,2,ya
+lb offset 0,37,ya
+lb offset 1,49,ya
+lb offset 2,52,ya
+lb offset 3,45,ya
+lbu offset 0,46,ya
+lbu offset 1,39,ya
+lbu offset 2,53,ya
+lbu offset 3,43,ya
+sb offset 0,89,ya
+sb offset 1,74,ya
+sb offset 2,77,ya
+sb offset 3,100,ya
+lh offset 0,90,ya
+lh offset 2,83,ya
+lhu offset 0,86,ya
+lhu offset 2,69,ya
+sh offset 0,165,ya
+sh offset 2,140,ya
+load ke x0,39,ya
+sumber x0,268,ya
+rd = rs1,121,ya
+rd = rs2,87,ya
+status SUPPORTED,6463,ya
+status DEFERRED,38,ya
+status ILLEGAL,14,ya
+status ACCESS_MISALIGNED,23,ya
+status TARGET_MISALIGNED,14,ya
+store lalu load alamat sama,89,ya
+belok maju,89,ya
+occupancy 0,430,ya
+occupancy 1,996,ya
+occupancy 2,1509,ya
+occupancy 3,2141,ya
+occupancy 4,2022,ya
+occupancy 5,3187,ya
+IF valid,6892,ya
+IF kosong,3036,ya
+ID valid,6892,ya
+ID kosong,3036,ya
+EX valid,6892,ya
+EX kosong,3036,ya
+MEM valid,6892,ya
+MEM kosong,3036,ya
+WB valid,6892,ya
+WB kosong,3036,ya
+kelas ALU di EX,4163,ya
+kelas ALU di MEM,4163,ya
+kelas ALU di WB,4163,ya
+kelas LOAD di EX,901,ya
+kelas LOAD di MEM,901,ya
+kelas LOAD di WB,901,ya
+kelas STORE di EX,978,ya
+kelas STORE di MEM,978,ya
+kelas STORE di WB,978,ya
+kelas BRANCH di EX,390,ya
+kelas BRANCH di MEM,390,ya
+kelas BRANCH di WB,390,ya
+kelas JUMP di EX,68,ya
+kelas JUMP di MEM,68,ya
+kelas JUMP di WB,68,ya
+commit berturut-turut,5106,ya
+commit berjarak,1089,ya
+status SUPPORTED di WB,6463,ya
+status DEFERRED di WB,38,ya
+status ILLEGAL di WB,14,ya
+status ACCESS_MISALIGNED di WB,23,ya
+status TARGET_MISALIGNED di WB,14,ya

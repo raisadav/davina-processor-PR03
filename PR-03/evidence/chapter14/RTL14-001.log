@@ -1,0 +1,99 @@
+LATIHAN  : RTL14-001 - Register tahap: valid dan payload
+TANGGAL  : 2027-01-01 04:44 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : a034f3ffc2b16f0a242e75e0fd6e88313caeea341380cdabe107c3ebc0226294  CH14/rtl/edurv32_pipe_reg.sv
+SHA256   : 37fd88721764f725ab476bc31cba54da381aee0b9f3e15fd08cc3f8be61cbc5c  CH14/tb/tb_pipe_reg.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL14-001: 2000 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> valid berubah walau enable mati | FAIL t=56    tahan: valid_i=0 harap valid=1 payload=47c67a9055 dapat valid=0 payload=47c67a9055
+  [OK   ] gelombang -> evidence/chapter14/RTL14-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> reset tidak mencabut valid | FAIL t=1059 reset: valid=1 belum dicabut
+  [OK   ] mutan M3 FAIL -> payload tidak ikut ditahan | FAIL t=36    tahan: valid_i=0 harap valid=0 payload=28b8124544 dapat valid=0 payload=47cba87e09
+  [OK   ] PASS setelah repair -> PASS RTL14-001: 2000 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH14/model/jadwal_pl.py pipa build/CH14_pipa.txt
+2000 vektor -> build/CH14_pipa.txt
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_pipe_reg -o build/CH14/RTL14-001/bersih.vvp CH14/rtl/edurv32_pipe_reg.sv CH14/tb/tb_pipe_reg.sv
+$ vvp -n build/CH14/RTL14-001/bersih.vvp  +vec=build/CH14_pipa.txt
+803 siklus ditahan, 68 kali reset
+PASS RTL14-001: 2000 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 20016 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_pipe_reg CH14/rtl/edurv32_pipe_reg.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH14/rtl/edurv32_pipe_reg.sv; hierarchy -check -top edurv32_pipe_reg; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_pipe_reg; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH14/RTL14-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_pipe_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       69 wire bits
+        7 public wires
+       69 public wire bits
+        7 ports
+       69 port bits
+       33 cells
+       33   $_DFFE_PN0P_
+
+== MUTAN M1: valid berubah walau enable mati ==
+berkas  : edurv32_pipe_reg.sv
+semula  : end else if (en_i) begin
+menjadi : end else if (!en_i) valid_o <= valid_i;
+    else begin
+$ iverilog -g2012 -Wall -Itools -s tb_pipe_reg -o build/CH14/RTL14-001/M1.vvp build/CH14/RTL14-001/M1/edurv32_pipe_reg.sv CH14/tb/tb_pipe_reg.sv
+$ vvp -n build/CH14/RTL14-001/M1.vvp  +vec=build/CH14_pipa.txt +vcd=build/CH14/RTL14-001/M1.vcd
+FAIL t=56    tahan: valid_i=0 harap valid=1 payload=47c67a9055 dapat valid=0 payload=47c67a9055
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 56  Scope: tb_pipe_reg.gagal
+[kode keluar 1]
+gelombang: evidence/chapter14/RTL14-001_M1_gelombang.svg
+
+== MUTAN M2: reset tidak mencabut valid ==
+berkas  : edurv32_pipe_reg.sv
+semula  : valid_o   <= 1'b0;
+menjadi : (dihapus)
+$ iverilog -g2012 -Wall -Itools -s tb_pipe_reg -o build/CH14/RTL14-001/M2.vvp build/CH14/RTL14-001/M2/edurv32_pipe_reg.sv CH14/tb/tb_pipe_reg.sv
+$ vvp -n build/CH14/RTL14-001/M2.vvp  +vec=build/CH14_pipa.txt
+FAIL t=1059 reset: valid=1 belum dicabut
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1059  Scope: tb_pipe_reg.gagal
+[kode keluar 1]
+
+== MUTAN M3: payload tidak ikut ditahan ==
+berkas  : edurv32_pipe_reg.sv
+semula  : payload_o <= payload_i;
+    end
+menjadi : end
+    if (rst_ni) payload_o <= payload_i;
+$ iverilog -g2012 -Wall -Itools -s tb_pipe_reg -o build/CH14/RTL14-001/M3.vvp build/CH14/RTL14-001/M3/edurv32_pipe_reg.sv CH14/tb/tb_pipe_reg.sv
+$ vvp -n build/CH14/RTL14-001/M3.vvp  +vec=build/CH14_pipa.txt
+FAIL t=36    tahan: valid_i=0 harap valid=0 payload=28b8124544 dapat valid=0 payload=47cba87e09
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_pipe_reg.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_pipe_reg -o build/CH14/RTL14-001/repair.vvp CH14/rtl/edurv32_pipe_reg.sv CH14/tb/tb_pipe_reg.sv
+$ vvp -n build/CH14/RTL14-001/repair.vvp  +vec=build/CH14_pipa.txt
+803 siklus ditahan, 68 kali reset
+PASS RTL14-001: 2000 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 20016 (1s)
+[kode keluar 0]

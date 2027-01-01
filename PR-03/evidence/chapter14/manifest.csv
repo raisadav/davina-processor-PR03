@@ -1,0 +1,74 @@
+latihan,pemeriksaan,hasil,rincian
+RTL14-001,vektor,OK,
+RTL14-001,PASS awal,OK,"PASS RTL14-001: 2000 pemeriksaan, 0 kegagalan"
+RTL14-001,lint,OK,
+RTL14-001,sintesis,OK,
+RTL14-001,mutan M1 FAIL,OK,valid berubah walau enable mati | FAIL t=56    tahan: valid_i=0 harap valid=1 payload=47c67a9055 dapat valid=0 payload=47c67a9055
+RTL14-001,gelombang,OK,evidence/chapter14/RTL14-001_M1_gelombang.svg
+RTL14-001,mutan M2 FAIL,OK,reset tidak mencabut valid | FAIL t=1059 reset: valid=1 belum dicabut
+RTL14-001,mutan M3 FAIL,OK,payload tidak ikut ditahan | FAIL t=36    tahan: valid_i=0 harap valid=0 payload=28b8124544 dapat valid=0 payload=47cba87e09
+RTL14-001,PASS setelah repair,OK,"PASS RTL14-001: 2000 pemeriksaan, 0 kegagalan"
+RTL14-002,vektor,OK,
+RTL14-002,PASS awal,OK,"PASS RTL14-002: 1000 pemeriksaan, 0 kegagalan"
+RTL14-002,lint,OK,
+RTL14-002,sintesis,OK,
+RTL14-002,mutan M1 FAIL,OK,rd di ID/EX dari token sebelumnya | FAIL t=36 ID/EX rd token pc=05c85260 insn=00710293 harap=00000005 dapat=00000000
+RTL14-002,gelombang,OK,evidence/chapter14/RTL14-002_M1_gelombang.svg
+RTL14-002,mutan M2 FAIL,OK,PC di ID/EX diambil dari tahap IF | FAIL t=36 ID/EX pc token pc=05c85260 insn=00710293 harap=05c85260 dapat=e865b250
+RTL14-002,mutan M3 FAIL,OK,immediate dari instruksi yang baru di-fetch | FAIL t=56 ID/EX imm token pc=4323ff10 insn=00356613 harap=00000003 dapat=00000002
+RTL14-002,mutan M4 FAIL,OK,load kehilangan niat tulis rd | FAIL t=256 ID/EX niat rf_we token pc=e6c3bfd0 insn=000e2503 harap=00000001 dapat=00000000
+RTL14-002,PASS setelah repair,OK,"PASS RTL14-002: 1000 pemeriksaan, 0 kegagalan"
+RTL14-003,vektor,OK,
+RTL14-003,PASS awal,OK,"PASS RTL14-003: 1500 pemeriksaan, 0 kegagalan"
+RTL14-003,lint,OK,
+RTL14-003,sintesis,OK,
+RTL14-003,mutan M1 FAIL,OK,rd tertukar dengan token berikutnya | FAIL t=36 MEM/WB rd token pc=62cdb8b4 insn=4ed40775 harap=00000018 dapat=0000000d
+RTL14-003,gelombang,OK,evidence/chapter14/RTL14-003_M1_gelombang.svg
+RTL14-003,mutan M2 FAIL,OK,strobe store memakai ukuran token lain | FAIL t=36 MEM/WB store_wdata token pc=62cdb8b4 insn=4ed40775 harap=0000d254 dapat=4b67d254
+RTL14-003,mutan M3 FAIL,OK,status target misaligned hilang | FAIL t=1286 MEM/WB status token pc=64721d74 insn=24f37f7c harap=00000001 dapat=00000010
+RTL14-003,mutan M4 FAIL,OK,load meminta memori walau slot kosong | FAIL t=168 permintaan load harap=0 87b35840 dapat=1 87b35840
+RTL14-003,PASS setelah repair,OK,"PASS RTL14-003: 1500 pemeriksaan, 0 kegagalan"
+RTL14-004,vektor,OK,
+RTL14-004,PASS awal,OK,"PASS RTL14-004: 1536 pemeriksaan, 0 kegagalan"
+RTL14-004,lint,OK,
+RTL14-004,sintesis,OK,
+RTL14-004,mutan M1 FAIL,OK,token tidak valid tidak ditahan | FAIL t=5 valid=0 berhenti=0 status=00000 we=0 rd=0 store=0 harap=0000 dapat=1000
+RTL14-004,gelombang,OK,evidence/chapter14/RTL14-004_M1_gelombang.svg
+RTL14-004,mutan M2 FAIL,OK,status diabaikan | FAIL t=7685 valid=1 berhenti=0 status=00000 we=0 rd=0 store=0 harap=1000 dapat=1100
+RTL14-004,mutan M3 FAIL,OK,aturan berhenti diabaikan | FAIL t=11525 valid=1 berhenti=1 status=00000 we=0 rd=0 store=0 harap=0000 dapat=1000
+RTL14-004,mutan M4 FAIL,OK,rd x0 tetap meminta tulis | FAIL t=9665 assertion a_x0 rd=x0 tetap ditulis
+RTL14-004,PASS setelah repair,OK,"PASS RTL14-004: 1536 pemeriksaan, 0 kegagalan"
+HDS14-001,vektor,OK,
+HDS14-001,PASS awal,OK,"PASS HDS14-001: 3 pemeriksaan, 0 kegagalan"
+HDS14-001,lint,OK,
+HDS14-001,sintesis,OK,
+HDS14-001,mutan M1 FAIL,OK,rd MEM/WB diambil dari token di EX | FAIL t=72 FIRST DIVERGENCE program=golden-addi baris=0 pc=00001000 insn=00710293 field=rd expected=00000005 actual=00000009
+HDS14-001,mutan M2 FAIL,OK,rd MEM/WB diambil dari token di ID | FAIL t=72 FIRST DIVERGENCE program=golden-addi baris=0 pc=00001000 insn=00710293 field=rd expected=00000005 actual=0000000c
+HDS14-001,gelombang,OK,evidence/chapter14/HDS14-001_M2_gelombang.svg
+HDS14-001,PASS setelah repair,OK,"PASS HDS14-001: 3 pemeriksaan, 0 kegagalan"
+RTL14-005,vektor,OK,
+RTL14-005,PASS awal,OK,"PASS RTL14-005: 616 pemeriksaan, 0 kegagalan"
+RTL14-005,lint,OK,
+RTL14-005,sintesis,OK,
+RTL14-005,mutan M1 FAIL,OK,"valid IF/ID tidak ikut direset | FAIL t=319 RESET DALAM program=lima-alu sesudah 1 siklus: occupancy=01000 retire=0 rf_we=0 mem_write=0, semua harus 0"
+RTL14-005,mutan M2 FAIL,OK,rd di ID/EX tertahan dari token sebelumnya | FAIL t=72 FIRST DIVERGENCE program=golden-addi baris=0 pc=00001000 insn=00710293 field=rd_we expected=00000001 actual=00000000
+RTL14-005,mutan M3 FAIL,OK,kendali EX/MEM dilewati: niat tulis dari token yang lebih muda | FAIL t=92 FIRST DIVERGENCE program=golden-addi baris=2 pc=00001008 insn=00356613 field=rd_we expected=00000001 actual=00000000
+RTL14-005,mutan M4 FAIL,OK,valid MEM/WB terlambat satu siklus | FAIL t=72 JADWAL program=golden-addi siklus=5 valid IF/ID/EX/MEM/WB expected=00111 actual=00110
+RTL14-005,mutan M5 FAIL,OK,slot WB kosong tetap menulis register | FAIL t=62 EFEK TANPA COMMIT program=golden-addi siklus=4 occupancy=01110 rf_we=1 rd=x5 mem_write=0
+RTL14-005,mutan M6 FAIL,OK,strobe store memakai ukuran token lain | FAIL t=4222 FIRST DIVERGENCE program=store-bebas baris=0 pc=00000000 insn=001e8023 field=mem_wstrb expected=00000001 actual=00000003
+RTL14-005,mutan M7 FAIL,OK,identitas commit tertukar dengan token di MEM | FAIL t=72 FIRST DIVERGENCE program=golden-addi baris=0 pc=00001000 insn=00710293 field=pc expected=00001000 actual=00001004
+RTL14-005,mutan M8 FAIL,OK,status misaligned hilang di EX/MEM | FAIL t=8932 FIRST DIVERGENCE program=ditolak-jal-misaligned baris=1 pc=00000004 insn=006005ef field=status expected=00000001 actual=00000010
+RTL14-005,mutan M9 FAIL,OK,rd MEM/WB diambil dari token di EX | FAIL t=72 FIRST DIVERGENCE program=golden-addi baris=0 pc=00001000 insn=00710293 field=rd expected=00000005 actual=00000009
+RTL14-005,gelombang,OK,evidence/chapter14/RTL14-005_M9_gelombang.svg
+RTL14-005,mutan M10 FAIL,OK,rd MEM/WB diambil dari token di ID | FAIL t=72 FIRST DIVERGENCE program=golden-addi baris=0 pc=00001000 insn=00710293 field=rd expected=00000005 actual=0000000c
+RTL14-005,mutan M11 FAIL,OK,instruksi muda tetap commit sesudah ada yang ditolak | FAIL t=8292 WAKTU COMMIT program=ditolak-fence siklus=7 expected=0 actual=1 status=10000
+RTL14-005,mutan M12 FAIL,OK,"store dilepas di MEM, satu siklus terlalu cepat | FAIL t=4862 FIRST DIVERGENCE program=store-bebas baris=6 pc=00000018 insn=007e8da3 field=mem_write expected=00000001 actual=00000000"
+RTL14-005,PASS setelah repair,OK,"PASS RTL14-005: 616 pemeriksaan, 0 kegagalan"
+RTL14-RILIS,vektor,OK,
+RTL14-RILIS,PASS awal,OK,"PASS RTL14-RILIS: 6552 pemeriksaan, 0 kegagalan"
+RTL14-RILIS,lint,OK,
+RTL14-RILIS,sintesis,OK,
+RTL14-RILIS,mutan M1 FAIL,OK,kendali EX/MEM dilewati: niat tulis dari token yang lebih muda | FAIL t=92 FIRST DIVERGENCE program=golden-addi baris=2 pc=00001008 insn=00356613 field=rd_we expected=00000001 actual=00000000
+RTL14-RILIS,gelombang,OK,evidence/chapter14/RTL14-RILIS_M1_gelombang.svg
+RTL14-RILIS,mutan M2 FAIL,OK,strobe store memakai ukuran token lain | FAIL t=802 FIRST DIVERGENCE program=store-bebas baris=0 pc=00000000 insn=001e8023 field=mem_wstrb expected=00000001 actual=00000003
+RTL14-RILIS,PASS setelah repair,OK,"PASS RTL14-RILIS: 6552 pemeriksaan, 0 kegagalan"

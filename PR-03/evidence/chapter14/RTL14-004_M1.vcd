@@ -1,0 +1,78 @@
+$date
+	Fri Jan  1 05:44:44 2027
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_pl_commit_gate $end
+$var wire 1 ! rf_we_o $end
+$var wire 1 " retire_o $end
+$var wire 1 # mem_we_o $end
+$var wire 1 $ accept_o $end
+$var reg 1 % berhenti_i $end
+$var reg 4 & h [3:0] $end
+$var reg 5 ' rd_i [4:0] $end
+$var reg 1 ( rf_we_i $end
+$var reg 32 ) rng [31:0] $end
+$var reg 5 * status_i [4:0] $end
+$var reg 1 + store_i $end
+$var reg 1 , valid_i $end
+$var integer 32 - fd [31:0] $end
+$var reg 32 . n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 $ accept_o $end
+$var wire 1 % berhenti_i $end
+$var wire 1 # mem_we_o $end
+$var wire 5 / rd_i [4:0] $end
+$var wire 1 ( rf_we_i $end
+$var wire 1 ! rf_we_o $end
+$var wire 5 0 status_i [4:0] $end
+$var wire 1 + store_i $end
+$var wire 1 , valid_i $end
+$var wire 1 " retire_o $end
+$upscope $end
+$scope begin a_berhenti $end
+$upscope $end
+$scope begin a_ditolak $end
+$upscope $end
+$scope begin a_invalid $end
+$upscope $end
+$scope begin a_x0 $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 0
+b0 /
+b0 .
+b10000000000000000000000000000011 -
+0,
+0+
+b0 *
+b1 )
+0(
+b0 '
+b0 &
+0%
+0$
+0#
+1"
+0!
+$end
+#5
+b1 .

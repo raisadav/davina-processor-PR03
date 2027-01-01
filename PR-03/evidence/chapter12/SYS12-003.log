@@ -1,0 +1,53 @@
+== SYS12-003 ==
+Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+Unable to get version from "/foss/tools/iverilog/lib/ivl/ivlpp -V"
+Unable to get version from "/foss/tools/iverilog/lib/ivl/ivl -V -C"/tmp/ivrlh4fe854e7" -C"/foss/tools/iverilog/lib/ivl/vvp.conf""
+Icarus Verilog runtime version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+
+Copyright (c) 2001-2026 Stephen Williams (steve@icarus.com)
+
+  This program is free software; you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation; either version 2 of the License, or
+  (at your option) any later version.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+  You should have received a copy of the GNU General Public License along
+  with this program; if not, write to the Free Software Foundation, Inc.,
+  51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+
+Python 3.12.3
+$ python3 CH11/model/arsitektur.py abc build/RTL11-004.txt
+$ iverilog -g2012 -Wall -Itools -s tb_singlecycle_core -o build/CH11/RTL11-004/bersih.vvp CH04/rtl/edurv32_alu.sv CH05/rtl/edurv32_regfile.sv CH06/rtl/edurv32_instruction_fields.sv CH06/rtl/edurv32_imm_gen.sv CH06/rtl/edurv32_alu_decode.sv CH07/rtl/edurv32_branch_compare.sv CH07/rtl/edurv32_control_flow.sv CH07/rtl/edurv32_pc.sv CH08/rtl/edurv32_alu_a_select.sv CH08/rtl/edurv32_alu_b_select.sv CH08/rtl/edurv32_wb_select.sv CH08/rtl/edurv32_datapath_select.sv CH09/rtl/edurv32_control_unit.sv CH10/rtl/edurv32_mem_decode.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH11/rtl/edurv32_commit_compose.sv CH11/rtl/edurv32_singlecycle_core.sv CH11/tb/edurv32_imem_model.sv CH11/tb/edurv32_dmem_model.sv CH11/tb/tb_singlecycle_core.sv
+$ vvp -n build/CH11/RTL11-004/bersih.vvp  +id=RTL11-004 +prog=build/RTL11-004.txt +jejak=evidence/chapter11/RTL11-004_dut.csv
+PASS RTL11-004: 32 pemeriksaan, 0 kegagalan
+sha256 4999884ff5b1c3db  CH04/rtl/edurv32_alu.sv
+sha256 49d147dfacb32b74  CH05/rtl/edurv32_regfile.sv
+sha256 478a85a65906f8c6  CH06/rtl/edurv32_alu_decode.sv
+sha256 9a8ba5e81cea6d80  CH06/rtl/edurv32_imm_gen.sv
+sha256 1d7f6b480d407994  CH06/rtl/edurv32_instruction_fields.sv
+sha256 d705049d3eb14f45  CH07/rtl/edurv32_branch_compare.sv
+sha256 b4439e542da27193  CH07/rtl/edurv32_control_flow.sv
+sha256 5b602826072124f6  CH07/rtl/edurv32_pc.sv
+sha256 51afc2932458143a  CH08/rtl/edurv32_alu_a_select.sv
+sha256 dcdb93dd2efe9a48  CH08/rtl/edurv32_alu_b_select.sv
+sha256 a7818fa2bbc9f334  CH08/rtl/edurv32_datapath_select.sv
+sha256 2aacb11afb33d294  CH08/rtl/edurv32_wb_select.sv
+sha256 7c280122a1320e55  CH09/rtl/edurv32_control_unit.sv
+sha256 b525ded47930af48  CH10/rtl/edurv32_load_unit.sv
+sha256 c8bf3f5d0279e3c7  CH10/rtl/edurv32_mem_decode.sv
+sha256 ed31df80b03d9860  CH10/rtl/edurv32_mem_path.sv
+sha256 ddbc59355bf2a8c6  CH10/rtl/edurv32_store_unit.sv
+sha256 8c8fbd4d5cfb1b94  CH11/rtl/edurv32_commit_compose.sv
+sha256 2f5caca041646802  CH11/rtl/edurv32_singlecycle_core.sv
+sha256 458167491f52376b  CH11/rtl/edurv32_status_compose.sv
+sha256 1c8453d193d4ba51  CH11/tb/edurv32_dmem_model.sv
+sha256 85f686c517a1d24f  CH11/tb/edurv32_imem_model.sv
+sha256 504b85a0c99245ae  CH11/tb/tb_singlecycle_core.sv
+jejak tersimpan : ce8151c27e7e479e2fcdff938b8da496bf6bad3beff3c5f6744f204dfedcf59a
+jejak ulangan   : ce8151c27e7e479e2fcdff938b8da496bf6bad3beff3c5f6744f204dfedcf59a
+PASS SYS12-003: kriteria = jejak commit sama bit demi bit; log boleh berbeda di tanggal

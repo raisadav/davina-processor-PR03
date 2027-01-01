@@ -1,0 +1,145 @@
+$version
+	Icarus Verilog
+$end
+$timescale
+	1s
+$end
+$scope module tb_mc_commit_gate $end
+$var wire 1 ! rf_we_o $end
+$var wire 1 " pc_we_o $end
+$var wire 1 # mem_write_o $end
+$var reg 1 $ commit_phase_i $end
+$var reg 1 % final_accept_i $end
+$var reg 3 & h [2:0] $end
+$var reg 1 ' rf_write_i $end
+$var reg 32 ( rng [31:0] $end
+$var reg 1 ) store_i $end
+$var integer 32 * fd [31:0] $end
+$var reg 32 + n_cek [31:0] $end
+$scope function acak $end
+$upscope $end
+$scope module dut $end
+$var wire 1 $ commit_phase_i $end
+$var wire 1 % final_accept_i $end
+$var wire 1 ' rf_write_i $end
+$var wire 1 ) store_i $end
+$var reg 1 # mem_write_o $end
+$var reg 1 " pc_we_o $end
+$var reg 1 ! rf_we_o $end
+$upscope $end
+$scope begin a_ditolak $end
+$upscope $end
+$scope begin a_sebelum_commit $end
+$upscope $end
+$scope task gagal $end
+$upscope $end
+$scope task lulus $end
+$upscope $end
+$scope task mulai $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 +
+b10000000000000000000000000000011 *
+0)
+b1 (
+0'
+b0 &
+0%
+0$
+0#
+0"
+0!
+$end
+#5
+b1 +
+#10
+1)
+#15
+b10 +
+#20
+0)
+1'
+#25
+b11 +
+#30
+1)
+#35
+b100 +
+#40
+0)
+0'
+1%
+#45
+b101 +
+#50
+1)
+#55
+b110 +
+#60
+0)
+1'
+#65
+b111 +
+#70
+1)
+#75
+b1000 +
+#80
+0)
+0'
+0%
+1$
+#85
+b1001 +
+#90
+1)
+#95
+b1010 +
+#100
+0)
+1'
+#105
+b1011 +
+#110
+1)
+#115
+b1100 +
+#120
+1"
+b1 &
+0)
+0'
+1%
+#125
+b1101 +
+#130
+1#
+1"
+b11 &
+1)
+#135
+b1110 +
+#140
+1!
+1"
+0#
+b101 &
+0)
+1'
+#145
+b1111 +
+#150
+1#
+1"
+1!
+b111 &
+1)
+#155
+b10000 +
+#160

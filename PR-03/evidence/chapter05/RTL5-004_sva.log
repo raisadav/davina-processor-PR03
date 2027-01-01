@@ -1,5 +1,5 @@
 LATIHAN  : RTL5-004 - Register file EduRV-32 lengkap
-TANGGAL  : 2026-12-31 07:04 UTC
+TANGGAL  : 2027-01-01 04:42 UTC
 ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
 ALAT     : Verilator 5.054 2026-11-01 rev v5.054
 ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
@@ -11,21 +11,26 @@ SHA256   : 06b3b2086ecc222565495d25580d99c09d4c7a7c6a44520810dc22577b80f85c  CH0
 SHA256   : f1f0351c1c53f25226f608e68b26517c9d5e4032eb749bcc3b553fcd9477d071  CH05/tb/tb_regfile.sv
 
 RINGKASAN
+  [OK   ] vektor
   [OK   ] Verilator+SVA PASS -> PASS
   [OK   ] SVA menangkap M1 -> [345] %Error: sva_regfile.sv:13: Assertion failed in tb_regfile.a.a_x0_port1: SVA a_x0_port1: x0 tidak nol di port 1
 STATUS   : LULUS
 
 
+== VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH05/model/regfile_model.py x0 build/sva/RTL5-004_vektor.txt 5504 1000
+1074 siklus -> build/sva/RTL5-004_vektor.txt (seed 5504): belum-ditulis=1, inisialisasi=32, baca-semua=32, dua-port=2, alamat-sama=1, tulis-x0=1, x0-sesudah-tulis=1, tulis=1, we-mati=1, tabrakan=2, acak=1000
+
 == SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
 $ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_regfile --prefix Vsim --Mdir /tmp/verilator/RTL5-004_bersih -o sim CH05/rtl/edurv32_regfile.sv CH05/assertions/sva_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
-$ /tmp/verilator/RTL5-004_bersih/sim +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt 
+$ /tmp/verilator/RTL5-004_bersih/sim +seed=5504 +vec=build/sva/RTL5-004_vektor.txt 
 CAKUPAN ra1 x0/rendah/tinggi=32/504/538 ra2=37/474/563 wa=73/491/510 we 1/0=649/425
 CAKUPAN tabrakan p1/p2=166/165 alamat sama=216 tulis x0=21 tahan terlihat=77; ditulis=ffffffff dibaca1=ffffffff dibaca2=ffffffff
 PASS RTL5-004: 4296 pemeriksaan, 0 kegagalan
 [kode keluar 0]
 -- mutan M1 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
 $ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_regfile --prefix Vsim --Mdir /tmp/verilator/RTL5-004_M1 -o sim build/CH05/RTL5-004_sva/M1/edurv32_regfile.sv CH05/assertions/sva_regfile.sv CH05/assertions/rf_kendali_dikenal.sv CH05/tb/rf_penguji.sv CH05/tb/tb_regfile.sv
-$ /tmp/verilator/RTL5-004_M1/sim +seed=5504 +vec=evidence/chapter05/RTL5-004_vektor.txt +hanya_sva
+$ /tmp/verilator/RTL5-004_M1/sim +seed=5504 +vec=build/sva/RTL5-004_vektor.txt +hanya_sva
 [345] %Error: sva_regfile.sv:13: Assertion failed in tb_regfile.a.a_x0_port1: SVA a_x0_port1: x0 tidak nol di port 1
 %Error: CH05/assertions/sva_regfile.sv:13: Verilog $stop
 Aborting...

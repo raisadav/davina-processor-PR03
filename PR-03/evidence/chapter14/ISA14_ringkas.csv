@@ -1,0 +1,4 @@
+latihan,program,instruksi,siklus,commit di siklus,tulis register,tulis memori,efek selalu bersama commit
+ISA14-001,delapan-alu,10,14,5..14,10,0,ya
+ISA14-002,load-dan-alu,9,13,5..13,9,0,ya
+ISA14-003,store-bebas,7,11,5..11,0,7,ya

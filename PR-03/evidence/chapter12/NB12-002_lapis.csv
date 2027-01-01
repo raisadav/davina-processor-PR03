@@ -1,0 +1,21 @@
+id,lapis,alasan,keyakinan,dibanding kunci
+D01,1 normatif,menunjuk aturan dari luar proyek,tinggi,cocok
+D02,2 proyek,memuat kewajiban atau keputusan proyek,tinggi,cocok
+D03,2 proyek,memuat kewajiban atau keputusan proyek,tinggi,cocok
+D04,2 proyek,pernyataan tentang proyek tanpa ciri lain,rendah,cocok
+D05,3 model acuan,"kode Python yang menghitung harapan, tanpa membaca RTL",sedang,cocok
+D06,3 model acuan,"kode Python yang menghitung harapan, tanpa membaca RTL",sedang,cocok
+D07,4 implementasi,kode yang membentuk hardware,tinggi,cocok
+D08,4 implementasi,kode yang membentuk hardware,tinggi,cocok
+D09,5 bukti,memuat assertion yang memantau RTL,tinggi,cocok
+D10,5 bukti,memuat putusan PASS/FAIL sebuah uji,tinggi,cocok
+D11,5 bukti,tabel angka hasil pengukuran,sedang,cocok
+D12,5 bukti,tabel angka hasil pengukuran,sedang,cocok
+D13,5 bukti,laporan jumlah sel hasil sintesis,tinggi,cocok
+D14,5 bukti,daftar uji atau harapan sebuah uji,sedang,cocok
+D15,5 bukti,memuat putusan PASS/FAIL sebuah uji,tinggi,cocok
+D16,2 proyek,pernyataan tentang proyek tanpa ciri lain,rendah,cocok
+K1,2 proyek,memuat kewajiban atau keputusan proyek,tinggi,cocok
+K2,2 proyek,memuat kewajiban atau keputusan proyek,tinggi,cocok
+K3,4 implementasi,kode yang membentuk hardware,tinggi,cocok
+K4,5 bukti,daftar uji atau harapan sebuah uji,sedang,cocok

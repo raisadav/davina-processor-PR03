@@ -78,3 +78,40 @@ Disalin dari tulisan tangan Davina, setelah membaca panduan belajar yang disusun
 | ADR-MEM-001 | setuju | ALU yang sudah ada digunakan untuk menghitung alamat agar tidak perlu penjumlah baru | jalur menuju memori menjadi lebih panjang |
 | ADR-MEM-002 | setuju | alamat tidak rata ditolak agar akses memori lebih sederhana | program tidak bisa melanjutkan akses tersebut |
 | ADR-MEM-003 | setuju | mux tambahan digunakan agar kode pemilih Bab 8 tidak perlu diubah | rangkaian menjadi lebih kompleks |
+
+## Hari 3 (Bab 11 sampai 14)
+
+| ADR | Keputusan | Alasan | Alternatif | Bukti | Risiko | Ditinjau ulang bila |
+|---|---|---|---|---|---|---|
+| ADR-CORE-001 | selama reset tidak ada instruksi yang diterima (`aktif = rst_ni`) | instruksi di alamat 0 sudah terbaca selama reset; tanpa ini ia menulis register atau memori terlalu dini. Menutup batasan yang dicatat di Bab 10 | memori diisi NOP oleh testbench | RTL11-005 M2, M3, M13 | `rst_ni` masuk ke jalur write enable | analisis pelepasan reset |
+| ADR-CORE-002 | instruksi yang tidak tertangani membuat inti berhenti di tempat | HDS-CORE-021; melewatinya berarti program salah tanpa tanda | maju ke PC + 4 | RTL11-005 M10 | program tidak bisa lanjut | trap Bab 25 |
+| ADR-MC-001 | semua efek arsitektur hanya di COMMIT | satu batas untuk dibandingkan dan diperiksa | store menulis di MEMORY | RTL13-005 M1, M2, M3, M9 | satu siklus lebih panjang untuk store | bukti kebutuhan kinerja |
+| ADR-MC-002 | fase MEMORY ada, tetapi port memori tetap zero-wait | mengajarkan batas selesai memori tanpa mengubah antarmuka | menambah ready/valid | RTL13-001 M4 | penungguan panjang baru diuji di tingkat kontroler | memori nyata dipasang |
+| ADR-MC-003 | kode state asing: semua enable mati, ke COMMIT **dengan tanda illegal** | HDS-MC-045 meminta dilaporkan; cabang default di Listing 13.3 buku tidak melaporkan | langsung ke COMMIT; kembali ke FETCH | RTL13-005 M12, M13 | satu bit state tambahan | sintesis mengubah encoding |
+| ADR-PL-001 | setiap batas tahap memakai satu modul register dan satu struct | valid dan isi tidak bisa bergerak terpisah | register per field | RTL14-001 M1, M3; RTL14-005 M2, M9 | lebar register besar | optimasi area |
+| ADR-PL-002 | store ditulis di WB; load dibaca di MEM; keduanya berbagi satu port, store didahulukan | HDS-PL-029; port Bab 10 tidak berubah | store di MEM; port kedua | RTL14-005 M12, SVA a_port_tunggal | load tepat sesudah store bentrok, jadi dikeluarkan dari profil | Bab 15 |
+| ADR-PL-003 | sesudah ada instruksi ditolak, token muda kehilangan izin dan fetch berhenti | aturan berhenti Bab 11 harus tetap berlaku walau token muda sudah di dalam pipa | membiarkan token muda commit | RTL14-005 M11, SVA a_henti | satu bit keadaan tambahan | trap dan flush Bab 16, 25 |
+| ADR-PL-004 | profil bebas hazard: sumber tidak ditulis tiga instruksi sebelumnya, tanpa load tepat sesudah store, lompatan diambil hanya di akhir | buku menunda hazard ke Bab 15 dan 16 | menambah stall sekarang | gate_hari3.py bagian C | pemakai bisa lupa batasnya | Bab 15 dan 16 selesai |
+
+Pendapat Davina untuk sembilan ADR ini ada di bawah. Persetujuan pembimbing: OPEN.
+
+### Tinjauan Davina, 2027-01-01
+
+Dijawab lewat teks sesudah membaca penjelasan tiap keputusan yang disusun dengan bantuan AI, dan disalin apa adanya: 8 setuju, 1 ragu. Persetujuan pembimbing: OPEN.
+
+| ADR | Pendapat | Alasan | Ruginya |
+|---|---|---|---|
+| ADR-CORE-001 | setuju | instruksi tidak akan dijalankan saat reset, jadi tidak ada data yang berubah sebelum prosesor siap | perlu rangkaian tambahan untuk mengatur izin tulis |
+| ADR-CORE-002 | setuju | kalau instruksi yang tidak didukung dilewati, program bisa terus berjalan dengan hasil yang salah | prosesor berhenti dan instruksi setelahnya tidak dijalankan |
+| ADR-MC-001 | setuju | perubahan hanya dilakukan saat COMMIT sehingga lebih mudah memastikan hasil instruksi benar | store membutuhkan 5 siklus, sedangkan jika selesai di MEMORY cukup 4 siklus |
+| ADR-MC-002 | setuju | untuk rancangan sekarang, memori dibuat sederhana dan selesai dalam satu siklus | belum bisa menangani memori yang membutuhkan waktu lebih lama |
+| ADR-MC-003 | setuju | kode state yang tidak dikenal harus diketahui sebagai kesalahan, bukan dibiarkan begitu saja | perlu tambahan rangkaian untuk mendeteksi kode ilegal dan mencatat status kesalahannya |
+| ADR-PL-001 | setuju | data setiap instruksi lebih terjaga karena dibawa bersama dalam satu paket | ukuran register menjadi lebih besar karena semua informasi ikut disimpan |
+| ADR-PL-002 | ragu | penulisan store di WB membuat perubahan memori lebih aman karena dilakukan saat commit | kalau load datang setelah store, keduanya bisa membutuhkan jalur memori yang sama sehingga perlu pengaturan tambahan agar tidak bertabrakan |
+| ADR-PL-003 | setuju | instruksi setelah instruksi yang ditolak tidak boleh mengubah data karena bisa membuat hasil program salah | rangkaian perlu mengingat bahwa sudah ada instruksi yang ditolak dan menahan izin commit instruksi berikutnya |
+| ADR-PL-004 | setuju | untuk tahap ini lebih baik membatasi program yang dijalankan agar hasilnya tidak salah karena masalah hazard | program yang memiliki ketergantungan antar-instruksi belum bisa dijalankan dengan benar |
+
+Catatan pemeriksa (AI):
+
+- ADR-MC-002: kontroler FSM sudah bisa menunggu di MEMORY dan itu sudah diuji sendiri (RTL13-001). Yang belum diuji adalah inti lengkap dengan memori lambat.
+- ADR-PL-002: keraguannya tepat dan dibiarkan terbuka untuk pembimbing. Saat ini bentrokan dihindari dengan melarang load tepat sesudah store; keputusan ini ditinjau ulang di Bab 15.

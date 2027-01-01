@@ -215,3 +215,64 @@ State: 32 bit PC. Jalur baru: register file, pembanding, mux next PC, setup PC.
 | HDS-MEM-028 | semua keluaran pasti |
 | HDS-MEM-029 | data baca datang di siklus yang sama |
 | HDS-MEM-030 | cache, bus, FENCE, trap, dan timing di luar lingkup |
+
+## Hari 3 (Bab 11 sampai 14)
+
+Port inti, sama untuk ketiga organisasi: `clk_i`, `rst_ni`, `imem_addr_o`, `imem_rdata_i`, `mem_addr_o`, `mem_read_o`, `mem_write_o`, `mem_wdata_o`, `mem_wstrb_o`, `mem_rdata_i`, ditambah port jejak. Pipeline menambah `fetch_valid_i` dan `occupancy_o`.
+
+### HDS-CORE (Bab 11), `edurv32_singlecycle_core`
+
+| ID | Requirement |
+|---|---|
+| HDS-CORE-001, 002 | alamat instruksi = PC; kata datang di siklus yang sama |
+| HDS-CORE-003, 004 | reset PC 0; x0 tetap milik register file |
+| HDS-CORE-005 sampai 008 | field, immediate, kontrol, dan selector dari blok beku Bab 6, 8, 9; LOAD/STORE dipetakan dari status deferred Bab 9 |
+| HDS-CORE-009, 016 | selector writeback kode 3 tetap cadangan; data load lewat mux commit tahap kedua |
+| HDS-CORE-010, 011 | alamat efektif = rs1 + immediate memakai ALU yang sama |
+| HDS-CORE-012, 013 | alur kendali Bab 7 dan port memori Bab 10 tidak berubah |
+| HDS-CORE-014, 015 | load ke x0 tetap membaca; store tidak menulis register |
+| HDS-CORE-017, 018 | FENCE, ECALL, EBREAK deferred; kata tak dikenal illegal |
+| HDS-CORE-019, 020 | diterima hanya bila supported dan tanpa status lain; PC maju ke calon Bab 7 |
+| HDS-CORE-021 | instruksi yang tidak tertangani menahan PC (berhenti di tempat) |
+| HDS-CORE-022 | instruksi yang tidak tertangani menahan tulis register |
+| HDS-CORE-023 | instruksi yang tidak tertangani menahan tulis memori |
+| HDS-CORE-024, 025 | data misaligned dan target misaligned dilaporkan terpisah dari illegal dan deferred |
+| HDS-CORE-026, 027 | lima status saling meniadakan; kendali internal yang ilegal dilaporkan illegal |
+| HDS-CORE-028 sampai 030 | commit load, non-memori, dan store masing-masing hanya punya efeknya sendiri |
+| HDS-CORE-031 sampai 034 | jejak: PC, instruksi, register, memori; semuanya pasti |
+| HDS-CORE-035 sampai 037 | model independen; bandingkan divergensi pertama; cacat sengaja harus tertangkap |
+| HDS-CORE-038 sampai 040 | memori zero-wait; batas klaim; blok beku tidak disunting |
+
+### HDS-MC (Bab 13), `edurv32_multicycle_core`
+
+| ID | Requirement |
+|---|---|
+| HDS-MC-001, 002 | hasil arsitektur sama dengan Bab 11; hanya satu instruksi aktif |
+| HDS-MC-003 sampai 006, 010 | FETCH menangkap instruksi dan PC-nya; keduanya stabil sampai COMMIT; decode memakai tangkapan itu |
+| HDS-MC-007 sampai 009 | DECODE menangkap operand dan immediate; register sementara bukan register arsitektur |
+| HDS-MC-011 sampai 020 | reset ke FETCH; F, D, X, lalu M hanya untuk LOAD/STORE, lalu C; yang ditolak boleh D langsung ke C |
+| HDS-MC-021 sampai 024 | tulis register, tulis store, dan pembaruan PC hanya di COMMIT |
+| HDS-MC-025, 026 | efek dilepas hanya bila diterima |
+| HDS-MC-027 sampai 030 | kode 3 tetap cadangan; load ke x0 membaca; store tidak menulis register; PC + 4 dari PC yang ditangkap |
+| HDS-MC-031 sampai 037 | perilaku memori dan lompatan sama dengan Bab 7 dan 10; target boleh dihitung lebih awal, tidak boleh dipakai lebih awal |
+| HDS-MC-038 sampai 040 | tidak ada handshake memori baru; latensi tidak boleh mengubah hasil |
+| HDS-MC-041 sampai 043 | bandingkan di batas commit; periksa urutan fase; 4, 5, atau 3 siklus |
+| HDS-MC-044, 045 | enable pasti untuk setiap state; kode state asing dibuang dengan aman **dan dilaporkan illegal** |
+| HDS-MC-046 sampai 050 | dua model terpisah; cacat waktu harus tertangkap; bukan bukti pipeline atau timing |
+
+### HDS-PL (Bab 14), `edurv32_pipeline_core`
+
+| ID | Requirement |
+|---|---|
+| HDS-PL-001 sampai 004 | arti instruksi tetap; token maju dan commit berurutan; commit beda dari hitungan internal |
+| HDS-PL-005 sampai 008 | slot kosong tanpa efek; x0 tetap nol; perilaku memori dan penolakan diwarisi |
+| HDS-PL-009, 010 | jejak commit dibandingkan dengan model sekuensial; jadwal bukan definisi perilaku ISA |
+| HDS-PL-011 sampai 014 | isi IF/ID, ID/EX, EX/MEM, MEM/WB |
+| HDS-PL-015 sampai 020 | satu bundle = satu token; tahan berarti data dan valid ditahan bersama; gelembung = valid 0, bukan NOP |
+| HDS-PL-021 sampai 024 | tugas IF, ID, EX, MEM hanya untuk token miliknya |
+| HDS-PL-025 | WB/COMMIT memberi izin hanya untuk token valid yang diterima |
+| **HDS-PL-026** | **register tujuan dan datanya berasal dari token yang sama** |
+| HDS-PL-027 sampai 030 | alamat, data, strobe store satu token; register dan memori tidak ditulis sebelum commit; catatan commit punya identitas |
+| HDS-PL-031 sampai 035 | reset mengosongkan semua tahap; status ikut token; slot kosong tetap diam walau isinya basi |
+| HDS-PL-036 sampai 040 | program uji dinyatakan di dalam atau di luar profil; RAW milik Bab 15; lompatan diambil milik Bab 16; batas ini selalu ditulis |
+| HDS-PL-041 sampai 050 | dua model terpisah, uji isi/kuras/reset/status, acak dalam profil, assertion, coverage, mutasi, divergensi pertama, catatan alat |

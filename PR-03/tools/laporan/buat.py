@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Membuat final/LAPORAN_HARIn.docx dari isi.md (Hari 1) atau isi2.md (Hari 2) dan berkas bukti. Pemakaian: buat.py [1|2]"""
+"""Membuat final/LAPORAN_HARIn.docx dari isi.md, isi2.md, atau isi3.md dan berkas bukti. Pemakaian: buat.py [1|2|3]"""
 import csv, glob, os, re, subprocess, sys, zipfile
 from lxml import etree
 HARI = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-BAB = range(7) if HARI == 1 else range(7, 11)
+BAB = {1: range(7), 2: range(7, 11), 3: (11, 13, 14)}[HARI]      # Bab 12 tidak punya uji RTL
+TANGGAL = {1: "30 Desember 2026", 2: "31 Desember 2026", 3: "1 Januari 2027"}[HARI]
 B = "build/lap"; os.makedirs(B, exist_ok=True)
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"; q = lambda t: "{%s}%s" % (W, t)
 baca = lambda p: open(p, encoding="utf-8").read()
@@ -22,6 +23,10 @@ for n, s in DOT.items(): subprocess.run(["dot", "-Tpng", "-Gdpi=220", "-o", f"{B
 if HARI == 2:
     import cairosvg
     for n, s in dict(bab7="CH07/diagram/next_pc", bab8="CH08/diagram/datapath", bab9="CH09/diagram/kontrol", bab9s="CH09/diagram/status", bab10="CH10/diagram/jalur_memori", bab10b="CH10/diagram/jalur_byte").items(): cairosvg.svg2png(url=s + ".svg", write_to=f"{B}/{n}.png", output_width=1800)
+
+if HARI == 3:
+    import cairosvg
+    for n, s in dict(bab11="CH11/diagram/inti", bab13="CH13/diagram/fsm_fase", bab13b="CH13/diagram/register_sementara", bab14="CH14/diagram/pipa", tiga_inti="CH14/diagram/tiga_inti").items(): cairosvg.svg2png(url=s + ".svg", write_to=f"{B}/{n}.png", output_width=1800)
 
 # ---- data bukti
 mani, mutan = {}, []
@@ -45,18 +50,20 @@ if HARI == 1:
     m80 = re.search(r"(\d+)/(\d+) latihan dan mini-project", baca("evidence/chapter00/REPRODUKSI.log")).groups()
     nb = sum(int(x) for x in re.findall(r"PASS NB CH0\d: \d+/(\d+)", baca("evidence/chapter00/REPRODUKSI.log")))
 else:
-    s = [x for x in re.findall(r"^\| ((?:NB|RTL|ISA)(?:7|8|9|10)-\d+|Mini-project [^|]+?) \| (\w+) \|", baca("final/MATRIKS_TUGAS.md").split("## Bab 7 ")[1], re.M)]
-    m80 = (sum(x[1] == "DONE" for x in s), len(s)); k = [re.search(r"PASS NB CH\d\d: (\d+)/(\d+)", baca(f"CH{b:02}/notebook/NB_CH{b:02}.ipynb")).groups() for b in BAB]
+    m = baca("final/MATRIKS_TUGAS.md"); m = m.split("## Bab 11 ")[1] if HARI == 3 else m.split("## Bab 7 ")[1].split("## Bab 11 ")[0]
+    s = [x for x in re.findall(r"^\| ((?:NB|RTL|ISA|DOC|SYS|HDS)\d+-\d+(?: Challenge)?|Mini-project [^|]+?) \| (\w+)[^|]* \|", m, re.M)]
+    m80 = (sum(x[1] == "DONE" for x in s), len(s)); k = [re.search(r"PASS NB CH\d\d: (\d+)/(\d+)", baca(f"CH{b:02}/notebook/NB_CH{b:02}.ipynb")).groups() for b in (range(11, 15) if HARI == 3 else BAB)]
     assert all(x == y for x, y in k); nb = sum(int(x) for x, _ in k)
 
 def ringkas():
-    J = {0: "Sebelum membangun prosesor", 1: "Bit menjadi perangkat keras", 2: "Logika kombinasional", 3: "Logika sekuensial", 4: "Aritmetika dan ALU", 5: "Register file", 6: "Encoding dan decode", 7: "Program counter dan alur kontrol", 8: "Datapath satu siklus", 9: "Unit kontrol", 10: "Load, store, dan memori"}
+    J = {0: "Sebelum membangun prosesor", 1: "Bit menjadi perangkat keras", 2: "Logika kombinasional", 3: "Logika sekuensial", 4: "Aritmetika dan ALU", 5: "Register file", 6: "Encoding dan decode", 7: "Program counter dan alur kontrol", 8: "Datapath satu siklus", 9: "Unit kontrol", 10: "Load, store, dan memori", 11: "Prosesor single-cycle", 13: "Prosesor multi-cycle", 14: "Pipeline lima tahap"}
     R = []
     for b in BAB:
         L = [i for (x, i) in mani if x == b]
         R.append((b, J[b], f"{len(L)} dari {len(L)} lulus", ribu(sum(cek(b, i) for i in L)), f"{sum(nmut(i) for i in L)} dari {sum(nmut(i) for i in L)}"))
+    if HARI == 3: R.insert(1, (12, "Dokumen teknik", "tanpa RTL baru", "-", "-"))
     n = len(mani); R.append(("", "**Jumlah**", f"**{n} dari {n} lulus**", f"**{ribu(sum(cek(*k) for k in mani))}**", f"**{len(mutan)} dari {len(mutan)}**"))
-    return tab(["Bab", "Materi", "Uji RTL", "Pemeriksaan", "Mutan tertangkap"], R) + f"\n\nSelain uji RTL, notebook menjalankan {nb} pemeriksaan otomatis dan semuanya lulus. Dari {m80[1]} latihan dan mini-project Bab {BAB[0]} sampai {BAB[-1]} di buku, {m80[0]} punya bukti lulus."
+    return tab(["Bab", "Materi", "Uji RTL", "Pemeriksaan", "Mutan tertangkap"], R) + f"\n\nSelain uji RTL, notebook menjalankan {nb} pemeriksaan otomatis dan semuanya lulus. Dari {m80[1]} latihan dan mini-project Bab {BAB[0]} sampai {BAB[-1]} di buku, {m80[0]} " + ("sudah dikerjakan dan punya bukti." if HARI == 3 else "punya bukti lulus.")
 def hasil(b):
     b = int(b); return "{{TABEL Hasil uji RTL Bab %d}}\n" % b + tab(["Latihan", "Isi", "Pemeriksaan", "Mutan tertangkap", "Hasil"], [(i, esc(kecil(NAMA[i])), ribu(cek(b, i)), f"{nmut(i)} dari {nmut(i)}", "LULUS") for (x, i) in mani if x == b])
 def tmutan(b, *ids):
@@ -112,14 +119,52 @@ def cov2(a):
     r = list(csv.DictReader(open("evidence/chapter10/RTL10-005_coverage.csv", encoding="utf-8"))); assert all(int(x["jumlah"]) for x in r); f = lambda p: [int(x["jumlah"]) for x in r if re.search(p, x["bin"])]
     K = [("Load dan store di setiap offset yang sah", r"^[LS]\w+ offset"), ("Akses ditolak karena alamat", "ditolak"), ("Bit tanda data load 0 dan 1", "bit tanda"), ("Offset negatif, positif, dan alamat berputar", "offset (neg|pos)|2\\^32"), ("Load ke x0 dan rd = rs1", "^load "), ("funct3 memori yang ilegal", "funct3 ilegal"), ("Kelas non-memori", "^kelas"), ("Status", "^status")]
     assert sum(len(f(p)) for _, p in K) == len(r), (sum(len(f(p)) for _, p in K), len(r)); return tab(["Yang dicakup", "Bin", "Terisi", "Paling sedikit"], [(n, len(f(p)), len(f(p)), min(f(p))) for n, p in K])
+STATUS = {"00000010": "diterima", "00000008": "ditunda", "00000004": "tidak sah", "00000002": "alamat data tidak rata", "00000001": "target tidak rata"}
+FIELD = dict(next_pc="PC berikutnya", pc="PC yang dilaporkan", rd_we="izin tulis register", rd="register tujuan", mem_addr="alamat memori", mem_read="permintaan baca", mem_write="izin tulis memori", mem_wstrb="strobe store", status="status")
+def manusia(g):
+    """Ubah pesan kegagalan testbench menjadi kalimat pendek; angkanya tetap dari log."""
+    u = lambda i: f"instruksi ke-{int(i) + 1}"; h = lambda x: (x.lstrip("0") or "0").upper()
+    if m := re.search(r"FIRST DIVERGENCE program=(\S+) baris=(\d+) .*field=(\w+) expected=(\w+) actual=(\w+)", g):
+        a, b = (STATUS[x] if m[3] == "status" else f"x{int(x, 16)}" if m[3] == "rd" else ("ada" if int(x, 16) else "tidak ada") if m[3] in ("rd_we", "mem_read", "mem_write") else h(x) for x in (m[4], m[5]))
+        return f"Program {m[1]}, {u(m[2])}: {FIELD[m[3]]} seharusnya {a}, ternyata {b}"
+    if m := re.search(r"RESET program=(\S+) (\S+) berubah selama reset: semula=(\w+) sekarang=(\w+)", g): return f"Program {m[1]}: {m[2].replace('mem[0000', 'memori [')} berubah dari {h(m[3])} menjadi {h(m[4])} saat reset masih aktif"
+    if m := re.search(r"(PC|REGISTER) DINI program=(\S+) baris=(\d+) \S+ sesudah (\w+): (?:(x\d+) )?(\w+) menjadi (\w+)", g): return f"Program {m[2]}, {u(m[3])}: {m[5] or 'PC'} sudah berubah dari {h(m[6])} menjadi {h(m[7])} sesudah {m[4]}"
+    if m := re.search(r"EFEK DINI program=(\S+) baris=(\d+) .*state=(\w+)", g): return f"Program {m[1]}, {u(m[2])}: memori sudah ditulis di {m[3]}"
+    if m := re.search(r"TIDAK DITAHAN program=(\S+) baris=(\d+) (\w+) berubah sesudah (\w+): (\w+) menjadi (\w+)", g): return f"Program {m[1]}, {u(m[2])}: {m[3]} berubah dari {h(m[5])} menjadi {h(m[6])} sesudah {m[4]}"
+    if m := re.search(r"REGISTER SEMENTARA program=(\S+) baris=(\d+) .*state=(\w+) field=(\w+) expected=(\w+) actual=(\w+)", g): return f"Program {m[1]}, {u(m[2])}: di {m[3]}, {m[4]} seharusnya {h(m[5])}, ternyata {h(m[6])}"
+    if m := re.search(r"JADWAL program=(\S+) baris=(\d+) siklus_ke=(\d+) .*expected=(\w+) actual=(\w+)", g): return f"Program {m[1]}, {u(m[2])}, siklus ke-{m[3]}: seharusnya {m[4]}, ternyata {m[5]}"
+    if m := re.search(r"JADWAL program=(\S+) siklus=(\d+) .*expected=(\d+) actual=(\d+)", g): return f"Program {m[1]}, siklus {m[2]}: tahap yang terisi seharusnya {m[3]}, ternyata {m[4]}"
+    if m := re.search(r"GANGGUAN kode=(\d) tidak dilaporkan: state=(\w+)", g): return f"Kode langkah {m[1]} yang tidak dikenal menuju {m[2]} tanpa dilaporkan"
+    if m := re.search(r"RESET DALAM program=(\S+) sesudah (\d+) siklus: occupancy=(\d+)", g): return f"Program {m[1]}: sesudah reset, tahap yang terisi {m[3]}, seharusnya kosong"
+    if m := re.search(r"EFEK TANPA COMMIT program=(\S+) siklus=(\d+) .*rd=(x\d+)", g): return f"Program {m[1]}, siklus {m[2]}: {m[3]} ditulis padahal belum ada yang commit"
+    if m := re.search(r"WAKTU COMMIT program=(\S+) siklus=(\d+)", g): return f"Program {m[1]}, siklus {m[2]}: ada commit padahal seharusnya tidak ada"
+    raise SystemExit("pesan tidak dikenal: " + g)
+def mutan3(a):
+    R = [(m, esc(d), manusia(g)) for x, i, m, d, g in mutan if i in a.split()[1:]]; assert R; return tab(["Mutan", "Kesalahan yang disisipkan", "Tanda pertama"], R)
+def cov3(a):
+    b, i = a.split(); r = list(csv.DictReader(open(f"evidence/chapter{b}/{i}_coverage.csv", encoding="utf-8"))); pakai = set(); R = []
+    K = [("Ke-37 instruksi", r"^instruksi "), ("Branch diambil dan tidak diambil", r"^b\w+ (tidak )?diambil"), ("JAL dan JALR, dengan dan tanpa link", "^JALR? "), ("Load dan store di setiap posisi byte", r"^[ls]\w+ offset"), ("x0 dan register yang sama", "^(load ke x0|sumber x0|rd = )"), ("Status instruksi", r"^status \w+$"), ("Store lalu load di alamat sama", "^store lalu"), ("Arah lompatan", "^belok"),
+         ("Langkah multi-cycle", "^state "), ("Perpindahan langkah", "^transisi "), ("Lama instruksi 3, 4, 5 siklus", "^jadwal "), ("Jenis perubahan saat COMMIT", "^efek commit"), ("Penolakan pada langkah akhir", "setelah . siklus"),
+         ("Jumlah tahap yang terisi, 0 sampai 5", "^occupancy"), ("Setiap tahap terisi dan kosong", "^(IF|ID|EX|MEM|WB) (valid|kosong)"), ("Jenis instruksi di EX, MEM, dan WB", "^kelas "), ("Commit berurutan dan berjarak", "^commit ber"), ("Status di tahap WB", "^status .* di WB")]
+    for n, p in K:
+        v = [(x["bin"], int(x["jumlah"])) for x in r if re.search(p, x["bin"])]
+        if v: assert not pakai & {k for k, _ in v}, n; pakai |= {k for k, _ in v}; R.append((n, len(v), sum(c > 0 for _, c in v), ribu(min(c for _, c in v))))
+    assert len(pakai) == len(r), [x["bin"] for x in r if x["bin"] not in pakai]; assert all(x[1] == x[2] for x in R)
+    if b == "13": R = [x for x in R if x[0] in ("Langkah multi-cycle", "Perpindahan langkah", "Lama instruksi 3, 4, 5 siklus", "Jenis perubahan saat COMMIT", "Penolakan pada langkah akhir")]
+    return tab(["Yang dicakup", "Keadaan", "Terisi", "Paling sedikit"], R)
+def pipa(p):
+    N = {"00001000": "ADDI", "00001004": "XOR", "00001008": "ORI"}; R = []
+    for x in csv.DictReader(open("evidence/" + p, encoding="utf-8")):
+        v = x["valid_IF_ID_EX_MEM_WB"]; R.append([x["siklus"]] + [N.get(x[s], "-") if v[k] == "1" else "-" for k, s in enumerate(("IF", "ID", "EX", "MEM", "WB"))] + [f"x{x['rd']} = {int(x['rd_data'], 16)}" if x["rf_we"] == "1" else "tidak ada"])
+    return tab(["Siklus", "IF", "ID", "EX", "MEM", "WB", "Register yang berubah"], R)
 def kode(a):
     p, x, y, j = a.split("|"); t = baca(p).split("\n"); s = next(k for k, l in enumerate(t) if x in l); e = next(k for k in range(s, len(t)) if y in t[k])
-    if HARI == 2: t = [re.sub(r" {3,}//", "  //", l) for l in t]
+    if HARI > 1: t = [re.sub(r" {3,}//", "  //", l) for l in t]
     return f"::: {{custom-style=\"KodeJudul\"}}\nKode: {j} (`{p}`)\n:::\n\n```\n" + "\n".join(t[s:e + 1]) + "\n```"
 
-F = dict(JPROG=jprog, COV2=cov2, RINGKAS=lambda a: ringkas(), HASIL=hasil, MUTAN=lambda a: tmutan(*a.split()), CSV=lambda a: tcsv(*a.split()), ALUOPS=lambda a: aluops(), IMM=lambda a: imm(), JEJAK=lambda a: jejak(), COVERAGE=coverage, KODE=kode,
+F = dict(MUTAN3=mutan3, COV3=cov3, PIPA=pipa, JPROG=jprog, COV2=cov2, RINGKAS=lambda a: ringkas(), HASIL=hasil, MUTAN=lambda a: tmutan(*a.split()), CSV=lambda a: tcsv(*a.split()), ALUOPS=lambda a: aluops(), IMM=lambda a: imm(), JEJAK=lambda a: jejak(), COVERAGE=coverage, KODE=kode,
          SEMUAMUTAN=lambda a: tab(["Latihan", "Mutan", "Kesalahan yang disisipkan"], [(i, m, esc(d)) for _, i, m, d, _ in mutan]))
-isi = baca("tools/laporan/isi.md" if HARI == 1 else "tools/laporan/isi2.md")
+isi = baca(f"tools/laporan/isi{HARI if HARI > 1 else ''}.md")
 isi = re.sub(r"\{\{([A-Z][A-Z0-9]*)(?: ([^}]*(?:\}(?!\})[^}]*)*))?\}\}", lambda m: F[m[1]](m[2] or "") if m[1] in F else m[0], isi)
 G = {k: n for n, k in enumerate(re.findall(r"\{\{GAMBAR ([^|]+)\|", isi), 1)}; nt = 0
 def cap(m):
@@ -198,13 +243,19 @@ for t in body.findall(q("tbl")):
             s = X('<w:spacing w:before="200"/>')[0]; pp.find(q("pStyle")).addnext(s) if pp.find(q("keepNext")) is None else pp.find(q("keepNext")).addnext(s)
 P = lambda t, s, r="": f'<w:p><w:pPr><w:pStyle w:val="{s}"/></w:pPr><w:r><w:rPr>{r}</w:rPr><w:t xml:space="preserve">{t}</w:t></w:r></w:p>'
 fld = lambda c, i="": f'<w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> {c} </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>{i}</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r>'
-sampul = '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="2600"/></w:pPr></w:p>' + P(f"LAPORAN HARI {HARI}", "Sampul", "<w:b/>" + sz(24)) + P(f"Processor Design Bab {BAB[0]} sampai {BAB[-1]}", "Sampul", "<w:b/>" + sz(16)) + P("Dari gerbang logika sampai kata mesin yang memilih operasi ALU" if HARI == 1 else "Dari program counter sampai program yang membaca dan menulis memori", "Sampul", "<w:i/>" + sz(13)) \
-    + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("Disusun oleh", "Sampul") + P("Davina Raisa Azahra", "Sampul", "<w:b/>" + sz(14)) + P("Portofolio PR-03", "Sampul") + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P(f"{29 + HARI} Desember 2026", "Sampul") \
-    + '<w:p><w:pPr><w:pStyle w:val="JudulIsi"/><w:pageBreakBefore/></w:pPr><w:r><w:t>Daftar Isi</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr>' + fld('TOC \\o "1-2" \\h \\z \\u', "Klik kanan, lalu Update Field.") + "</w:p>"
+sampul = '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="2600"/></w:pPr></w:p>' + P(f"LAPORAN HARI {HARI}", "Sampul", "<w:b/>" + sz(24)) + P(f"Processor Design Bab {BAB[0]} sampai {BAB[-1]}", "Sampul", "<w:b/>" + sz(16)) + P({1: "Dari gerbang logika sampai kata mesin yang memilih operasi ALU", 2: "Dari program counter sampai program yang membaca dan menulis memori", 3: "Satu hasil yang sama, tiga cara mengerjakannya"}[HARI], "Sampul", "<w:i/>" + sz(13)) \
+    + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P("Disusun oleh", "Sampul") + P("Davina Raisa Azahra", "Sampul", "<w:b/>" + sz(14)) + P("Portofolio PR-03", "Sampul") + '<w:p><w:pPr><w:pStyle w:val="Sampul"/><w:spacing w:before="1800"/></w:pPr></w:p>' + P(TANGGAL, "Sampul")
+if HARI < 3: sampul += '<w:p><w:pPr><w:pStyle w:val="JudulIsi"/><w:pageBreakBefore/></w:pPr><w:r><w:t>Daftar Isi</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val="TOC1"/></w:pPr>' + fld('TOC \\o "1-2" \\h \\z \\u', "Klik kanan, lalu Update Field.") + "</w:p>"
 for k, e in enumerate(X(sampul)): body.insert(k, e)
+if HARI == 3:
+    butir = next(p.find(q("pPr")).find(q("numPr")).find(q("numId")).get(q("val")) for p in body.findall(q("p")) if p.find(q("pPr")) is not None and p.find(q("pPr")).find(q("numPr")) is not None); tanpa_nomor = False
+    for p in body.findall(q("p")):
+        pp = p.find(q("pPr")); g_ = pp.find(q("pStyle")).get(q("val")) if pp is not None and pp.find(q("pStyle")) is not None else ""
+        if g_ == "Heading1": pp.append(X('<w:jc w:val="center"/>')[0]); tanpa_nomor = teks(p) in ("Pendahuluan", "Penutup")
+        if g_ == "Heading2" and tanpa_nomor: pp.find(q("pStyle")).addnext(X(f'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="{butir}"/></w:numPr>')[0])
 o = body.find(q("sectPr")); body.remove(o) if o is not None else None
 R_ = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-body.append(X('<w:sectPr><w:headerReference w:type="default" r:id="rIdH1"/><w:footerReference w:type="default" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1304" w:left="1418" w:header="709" w:footer="624" w:gutter="0"/><w:titlePg/></w:sectPr>')[0])
+body.append(X('<w:sectPr>' + ('<w:headerReference w:type="default" r:id="rIdH1"/>' if HARI < 3 else "") + '<w:footerReference w:type="default" r:id="rIdF1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1304" w:left="1418" w:header="709" w:footer="624" w:gutter="0"/><w:titlePg/></w:sectPr>')[0])
 hf = lambda t, s: f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:{t} xmlns:w="{W}">{s}</w:{t}>'.encode()
 D["word/header1.xml"] = hf("hdr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/></w:pPr><w:r><w:t>Laporan Hari %d, PR-03</w:t></w:r></w:p>' % HARI)
 D["word/footer1.xml"] = hf("ftr", '<w:p><w:pPr><w:pStyle w:val="Kepala"/><w:jc w:val="center"/></w:pPr>' + fld("PAGE", "1") + "</w:p>")

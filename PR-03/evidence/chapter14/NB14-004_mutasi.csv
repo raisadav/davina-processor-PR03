@@ -1,0 +1,13 @@
+mutan,cacat,pemeriksa pertama,field,harapan dan kenyataan,sesuai prediksi
+M1,valid IF/ID tidak ikut direset,pemeriksa reset,,"occupancy=01000 retire=0 rf_we=0 mem_write=0, semua harus 0",OK
+M2,rd di ID/EX tertahan dari token sebelumnya,pembanding commit,field=rd_we,expected=00000001 actual=00000000,OK
+M3,kendali EX/MEM dilewati: niat tulis dari token yang lebih muda,pembanding commit,field=rd_we,expected=00000001 actual=00000000,OK
+M4,valid MEM/WB terlambat satu siklus,jadwal valid,,expected=00111 actual=00110,OK
+M5,slot WB kosong tetap menulis register,efek tanpa commit,,occupancy=01110 rf_we=1 rd=x5 mem_write=0,OK
+M6,strobe store memakai ukuran token lain,pembanding commit,field=mem_wstrb,expected=00000001 actual=00000003,OK
+M7,identitas commit tertukar dengan token di MEM,pembanding commit,field=pc,expected=00001000 actual=00001004,OK
+M8,status misaligned hilang di EX/MEM,pembanding commit,field=status,expected=00000001 actual=00000010,OK
+M9,rd MEM/WB diambil dari token di EX,pembanding commit,field=rd,expected=00000005 actual=00000009,OK
+M10,rd MEM/WB diambil dari token di ID,pembanding commit,field=rd,expected=00000005 actual=0000000c,OK
+M11,instruksi muda tetap commit sesudah ada yang ditolak,jadwal commit,,expected=0 actual=1 status=10000,OK
+M12,"store dilepas di MEM, satu siklus terlalu cepat",pembanding commit,field=mem_write,expected=00000001 actual=00000000,OK

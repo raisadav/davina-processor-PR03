@@ -1,0 +1,3 @@
+Rujukan: The RISC-V Instruction Set Manual, Volume I: Unprivileged ISA, versi 20260120, RISC-V International.
+Bagian yang dipakai: RV32I Base Integer Instruction Set, format R/I/S/B/U/J, aturan x0, alamat load dan store.
+Isi manual tidak disalin ke paket ini; hanya alamat rujukannya.

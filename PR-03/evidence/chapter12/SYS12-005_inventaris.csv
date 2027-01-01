@@ -1,0 +1,10 @@
+berkas,byte,sha256_16
+cdl/RM_IHPSG13_1P_256x32_c2_bm_bist.cdl,406489,523b7019608e37e7
+doc/RM_IHPSG13_1P_256x32_c2_bm_bist.txt,18931,554dfdb78c5c1ea3
+gds/RM_IHPSG13_1P_256x32_c2_bm_bist.gds,473832,e77a4d177e02541f
+lef/RM_IHPSG13_1P_256x32_c2_bm_bist.lef,130482,2f1e886f5c363d74
+lib/RM_IHPSG13_1P_256x32_c2_bm_bist_fast_1p32V_m55C.lib.gz,6161,d511347bae664b3c
+lib/RM_IHPSG13_1P_256x32_c2_bm_bist_slow_1p08V_125C.lib.gz,6652,9d9a599c0fd09644
+lib/RM_IHPSG13_1P_256x32_c2_bm_bist_typ_1p20V_25C.lib.gz,6425,8de962bf0c70609a
+verilog/RM_IHPSG13_1P_256x32_c2_bm_bist.v,7504,074beaf0e84f5ed4
+verilog/RM_IHPSG13_1P_core_behavioral_bm_bist.v,3951,d0a6258f8e9c93d1

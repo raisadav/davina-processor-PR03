@@ -1,0 +1,5 @@
+program,instruksi,jenis,tua,muda,sebab ditolak,pemilik
+raw-sengaja,"addi x5, x0, 9; add x6, x5, x5; addi x7, x1, 1",RAW,0,1,"x5 ditulis instruksi 0, dibaca instruksi 1, jarak 1",Bab 15
+load-use,"lw x5, 0(x28); add x6, x5, x1",LOAD-USE,0,1,"x5 ditulis instruksi 0, dibaca instruksi 1, jarak 1",Bab 15
+branch-diambil,"beq x1, x1, tujuan; addi x10, x2, 1; addi x11, x3, 1; addi x12, x4, 1; tujuan: addi x13, x5, 1",BELOK,0,1,"beq ke 0x10, 4 instruksi muda terlanjur diambil",Bab 16
+store-lalu-load,"sw x1, 0(x28); lw x10, 0(x28)",PORT MEMORI,0,1,store di WB dan load di MEM memakai port yang sama,Bab 15

@@ -1,0 +1,5 @@
+## Batasan
+
+- Memori menjawab di siklus yang sama. SRAM nyata umumnya tidak begitu, jadi hasil ini bukan klaim waktu.
+- Selama reset, instruksi di PC 0 belum ditahan dari menulis memori. Testbench memberi NOP selama reset. Kebijakan reset inti lengkap ada di Bab 11.
+- Tidak ada cache, bus, FENCE, RVWMO, atau trap.

@@ -1,0 +1,7 @@
+ISA14-005: branch diambil dengan instruksi muda di belakangnya. FAIL di sini diharapkan, pemiliknya Bab 16.
+
+program branch-diambil: beq x1, x1, tujuan; addi x10, x2, 1; addi x11, x3, 1; addi x12, x4, 1; addi x13, x5, 1
+pemeriksa profil: ('BELOK', 0, 1, 'beq ke 0x10, 4 instruksi muda terlanjur diambil', 'Bab 16')
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=GATE3 +prog=build/GATE3/branch-diambil.txt +pipa=evidence/hari3/branch-diambil_pipa.csv
+FAIL t=72 FIRST DIVERGENCE program=branch-diambil baris=1 pc=00000010 insn=00128693 field=pc expected=00000010 actual=00000004
+arti: instruksi di jalur salah ikut commit karena belum ada flush

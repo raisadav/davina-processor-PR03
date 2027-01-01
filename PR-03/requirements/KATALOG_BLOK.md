@@ -99,3 +99,30 @@ Semua memakai tepi naik; reset sinkron aktif tinggi, kecuali `edurv32_dff`.
 | edurv32_mem_path | HDS-MEM-007, 017 sampai 022 | tanpa permintaan | RTL10-004, mem_path_invariants | permintaan tidak ditahan |
 | edurv32_mem_compose | HDS-MEM-023 sampai 027 | tanpa commit | RTL10-005, sva_mem | store menulis register |
 | edurv32_mem_slice | HDS-MEM-001, 024 sampai 029 | PC, register, memori tetap | RTL10-005, MP10 | sebelas mutan Tabel 10.12 |
+
+## Bab 11
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_status_compose | HDS-CORE-017 sampai 027 | dua sumber ilegal digabung menjadi illegal | RTL11-001, 112 kombinasi sah | lima |
+| edurv32_commit_compose | HDS-CORE-015, 016, 028 sampai 030 | tanpa efek | RTL11-002 | empat |
+| edurv32_singlecycle_core | HDS-CORE-001 sampai 040 | berhenti di tempat | RTL11-003, 004, 005, MP11-CORE, sva_core | tiga belas, Tabel 11.14 |
+
+## Bab 13
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_mc_controller | HDS-MC-011 sampai 020, 044, 045 | kode 5 sampai 7: enable mati, commit sebagai illegal | RTL13-001 | empat |
+| edurv32_mc_state | HDS-MC-003 sampai 010, 032 | tidak ada | RTL13-002, 003 | enam |
+| edurv32_mc_commit_gate | HDS-MC-021 sampai 029 | tanpa efek | RTL13-004 | empat |
+| edurv32_multicycle_core | HDS-MC-001 sampai 050 | berhenti di tempat | RTL13-005, RTL13-RILIS, sva_mc | tiga belas, Tabel 13.16 |
+
+## Bab 14
+
+| Blok | Kontrak | Kendali ilegal | Uji dan assertion | Defect wajib |
+|---|---|---|---|---|
+| edurv32_pipe_reg | HDS-PL-016 sampai 019, 031 | tidak ada | RTL14-001 | tiga |
+| edurv32_pl_front | HDS-PL-011, 012, 015, 020 sampai 022 | status diteruskan bersama token | RTL14-002 | empat |
+| edurv32_pl_back | HDS-PL-013 sampai 015, 024, 026, 027, 034 | status diteruskan bersama token | RTL14-003 | empat |
+| edurv32_pl_commit_gate | HDS-PL-005, 006, 008, 025, 028, 029, 035 | tanpa efek | RTL14-004, 1536 kombinasi habis | empat |
+| edurv32_pipeline_core | HDS-PL-001 sampai 050, **hanya untuk program bebas hazard** | berhenti, token muda dibatalkan | RTL14-005, RTL14-RILIS, HDS14-001, sva_pl | dua belas, Tabel 14.23 |

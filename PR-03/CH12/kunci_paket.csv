@@ -1,0 +1,21 @@
+id,lapis,sumber
+D01,1 normatif,rujukan luar
+D02,2 proyek,requirements/HDS.md
+D03,2 proyek,requirements/DECISION_RECORD.md
+D04,2 proyek,"CH10/JAWABAN.md, ditulis Hari 2"
+D05,3 model acuan,CH11/model/arsitektur.py
+D06,3 model acuan,CH14/model/jadwal_pl.py
+D07,4 implementasi,CH11/rtl/edurv32_status_compose.sv
+D08,4 implementasi,CH14/rtl/edurv32_pl_commit_gate.sv
+D09,5 bukti,CH14/assertions/sva_pl.sv
+D10,5 bukti,evidence/chapter11/RTL11-005.log
+D11,5 bukti,evidence/chapter11/MP11-CORE_coverage.csv
+D12,5 bukti,evidence/chapter14/HDS14-001_pipa.csv
+D13,5 bukti,build/CH14/RTL14-005/sintesis.stat
+D14,5 bukti,CH09/uji.py
+D15,5 bukti,evidence/chapter14/ISA14_GNU_SPIKE.log
+D16,2 proyek,dibuat untuk latihan: dokumen tanpa asal-usul
+K1,2 proyek,ADR-PL-002
+K2,2 proyek,HDS-PL-029
+K3,4 implementasi,CH14/rtl/edurv32_pl_commit_gate.sv
+K4,5 bukti,ditanam: siklus 4 seharusnya siklus 5

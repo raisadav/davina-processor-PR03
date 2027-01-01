@@ -1,0 +1,14 @@
+isi,berkas,ada
+manifest sumber beku Bab 4-10,evidence/RINGKASAN.md,True
+arsitektur dan HDS-CORE-001..040,requirements/HDS.md,True
+model langkah independen,CH11/model/arsitektur.py,True
+RTL top-level,CH11/rtl/edurv32_singlecycle_core.sv,True
+model memori instruksi,CH11/tb/edurv32_imem_model.sv,True
+model memori data,CH11/tb/edurv32_dmem_model.sv,True
+"program A, B, C",evidence/chapter11/NB11-003_program.csv,True
+jejak RTL,evidence/chapter11/RTL11-004_dut.csv,True
+assertion,evidence/chapter11/RTL11-005_sva.log,True
+coverage,evidence/chapter11/MP11-CORE_coverage.csv,True
+deteksi cacat dan divergensi pertama,evidence/chapter11/RTL11-005.log,True
+regresi bersih terakhir,evidence/chapter11/MP11-CORE.log,True
+batas cakupan,final/GATE_HARI3.md,True

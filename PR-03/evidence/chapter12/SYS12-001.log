@@ -1,0 +1,10 @@
+== SYS12-001 ==
+ramalan dibekukan: sha256 06defd0a872c8c07b2e0d7c279e9a107ef9c82a5b4adfc6b2d8da3839ff71a02
+$ vvp -n build/CH14/RTL14-005/bersih.vvp +id=SYS12-001 +prog=build/CH12/sys001.txt +pipa=evidence/chapter12/SYS12-001_teramati.csv +jejak=evidence/chapter12/SYS12-001_commit.csv +vcd=evidence/chapter12/SYS12-001.vcd
+VCD info: dumpfile evidence/chapter12/SYS12-001.vcd opened for output.
+1 program, 3 commit, 7 siklus
+siklus dengan isi pipa 0..5: 0 2 2 3 0 0 | reset saat isi pipa 0..5: 0 0 0 0 0 0
+PASS SYS12-001: 3 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 101 (1s)
+beda ramalan dan gelombang: tidak ada
+PASS SYS12-001: 7 siklus x 6 sinyal

@@ -1,0 +1,210 @@
+LATIHAN  : RTL14-003 - Batas EX/MEM dan MEM/WB
+TANGGAL  : 2027-01-01 04:44 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 88ce88024aadc2abee3689e8b7a802b5ad35c814ea553261e7215c5ba9551496  CH14/rtl/edurv32_pipe_pkg.sv
+SHA256   : b525ded47930af4857332d41753f44864ab5e82c4763a8b96ef5f97f692e17c3  CH10/rtl/edurv32_load_unit.sv
+SHA256   : ddbc59355bf2a8c652fa4bd18dbb9344feff26478e0357e764db9715cf05235e  CH10/rtl/edurv32_store_unit.sv
+SHA256   : ed31df80b03d986084bc615b1d195f8fa6b8c6719b4f63c2f3fca1d59681d779  CH10/rtl/edurv32_mem_path.sv
+SHA256   : 458167491f52376bb8189b81b2d032599a9b8f9b01d91377ccfe94dc21e20015  CH11/rtl/edurv32_status_compose.sv
+SHA256   : a034f3ffc2b16f0a242e75e0fd6e88313caeea341380cdabe107c3ebc0226294  CH14/rtl/edurv32_pipe_reg.sv
+SHA256   : 8a0c207de9c8691147656ae32cbd2059afa98ce2a8e343e6647291ff85ee15dd  CH14/rtl/edurv32_pl_back.sv
+SHA256   : 9c513faafdc762d5460acad4b7747ed83c7cce775ab513a30e57da3bc1769efa  CH14/tb/tb_pl_back.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL14-003: 1500 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> rd tertukar dengan token berikutnya | FAIL t=36 MEM/WB rd token pc=62cdb8b4 insn=4ed40775 harap=00000018 dapat=0000000d
+  [OK   ] gelombang -> evidence/chapter14/RTL14-003_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> strobe store memakai ukuran token lain | FAIL t=36 MEM/WB store_wdata token pc=62cdb8b4 insn=4ed40775 harap=0000d254 dapat=4b67d254
+  [OK   ] mutan M3 FAIL -> status target misaligned hilang | FAIL t=1286 MEM/WB status token pc=64721d74 insn=24f37f7c harap=00000001 dapat=00000010
+  [OK   ] mutan M4 FAIL -> load meminta memori walau slot kosong | FAIL t=168 permintaan load harap=0 87b35840 dapat=1 87b35840
+  [OK   ] PASS setelah repair -> PASS RTL14-003: 1500 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH14/model/jadwal_pl.py belakang build/CH14_belakang.txt
+1500 vektor -> build/CH14_belakang.txt
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_pl_back -o build/CH14/RTL14-003/bersih.vvp CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv CH14/rtl/edurv32_pl_back.sv CH14/tb/tb_pl_back.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH14/RTL14-003/bersih.vvp  +vec=build/CH14_belakang.txt
+PASS RTL14-003: 1500 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 15016 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_pl_back CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv CH14/rtl/edurv32_pl_back.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -m slang -p 'read_slang CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv CH14/rtl/edurv32_pl_back.sv --top edurv32_pl_back; hierarchy -check -top edurv32_pl_back; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_pl_back; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH14/RTL14-003/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_pl_back ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      385 wires
+     2338 wire bits
+       70 public wires
+     2023 public wire bits
+       12 ports
+      696 port bits
+      807 cells
+       14   $_ANDNOT_
+       81   $_AND_
+      417   $_DFFE_PN0P_
+       35   $_MUX_
+      212   $_NAND_
+        5   $_NOR_
+        3   $_NOT_
+       10   $_ORNOT_
+       30   $_OR_
+
+== MUTAN M1: rd tertukar dengan token berikutnya ==
+berkas  : edurv32_pl_back.sv
+semula  : mem_wb_d.rd          = ex_mem_o.rd;
+menjadi : mem_wb_d.rd          = ex_mem_i.rd;
+$ iverilog -g2012 -Wall -Itools -s tb_pl_back -o build/CH14/RTL14-003/M1.vvp CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv build/CH14/RTL14-003/M1/edurv32_pl_back.sv CH14/tb/tb_pl_back.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_i[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH14/RTL14-003/M1.vvp  +vec=build/CH14_belakang.txt +vcd=build/CH14/RTL14-003/M1.vcd
+FAIL t=36 MEM/WB rd token pc=62cdb8b4 insn=4ed40775 harap=00000018 dapat=0000000d
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_pl_back.gagal
+[kode keluar 1]
+gelombang: evidence/chapter14/RTL14-003_M1_gelombang.svg
+
+== MUTAN M2: strobe store memakai ukuran token lain ==
+berkas  : edurv32_pl_back.sv
+semula  : .size_i(ex_mem_o.mem_size), .mem_wdata_o(wdata)
+menjadi : .size_i(ex_mem_i.mem_size), .mem_wdata_o(wdata)
+$ iverilog -g2012 -Wall -Itools -s tb_pl_back -o build/CH14/RTL14-003/M2.vvp CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv build/CH14/RTL14-003/M2/edurv32_pl_back.sv CH14/tb/tb_pl_back.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH14/RTL14-003/M2.vvp  +vec=build/CH14_belakang.txt
+FAIL t=36 MEM/WB store_wdata token pc=62cdb8b4 insn=4ed40775 harap=0000d254 dapat=4b67d254
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 36  Scope: tb_pl_back.gagal
+[kode keluar 1]
+
+== MUTAN M3: status target misaligned hilang ==
+berkas  : edurv32_pl_back.sv
+semula  : .target_misaligned_i(ex_mem_o.target_mis)
+menjadi : .target_misaligned_i(1'b0)
+$ iverilog -g2012 -Wall -Itools -s tb_pl_back -o build/CH14/RTL14-003/M3.vvp CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv build/CH14/RTL14-003/M3/edurv32_pl_back.sv CH14/tb/tb_pl_back.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH14/RTL14-003/M3.vvp  +vec=build/CH14_belakang.txt
+FAIL t=1286 MEM/WB status token pc=64721d74 insn=24f37f7c harap=00000001 dapat=00000010
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 1286  Scope: tb_pl_back.gagal
+[kode keluar 1]
+
+== MUTAN M4: load meminta memori walau slot kosong ==
+berkas  : edurv32_pl_back.sv
+semula  : ex_mem_valid_o && read_raw
+menjadi : read_raw
+$ iverilog -g2012 -Wall -Itools -s tb_pl_back -o build/CH14/RTL14-003/M4.vvp CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv build/CH14/RTL14-003/M4/edurv32_pl_back.sv CH14/tb/tb_pl_back.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH14/RTL14-003/M4.vvp  +vec=build/CH14_belakang.txt
+FAIL t=168 permintaan load harap=0 87b35840 dapat=1 87b35840
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 168  Scope: tb_pl_back.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_pl_back -o build/CH14/RTL14-003/repair.vvp CH14/rtl/edurv32_pipe_pkg.sv CH10/rtl/edurv32_load_unit.sv CH10/rtl/edurv32_store_unit.sv CH10/rtl/edurv32_mem_path.sv CH11/rtl/edurv32_status_compose.sv CH14/rtl/edurv32_pipe_reg.sv CH14/rtl/edurv32_pl_back.sv CH14/tb/tb_pl_back.sv
+CH10/rtl/edurv32_mem_path.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_mem_path.sv:20: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'effective_addr_i[31:0]').
+CH10/rtl/edurv32_load_unit.sv:19: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'geser[15:0]').
+CH10/rtl/edurv32_store_unit.sv:17: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+CH10/rtl/edurv32_store_unit.sv:18: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'rs2_data_i[31:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+:0: sorry: constant selects in always_* processes are not fully supported (the process will be sensitive to all bits in 'ex_mem_o[207:0]').
+CH10/rtl/edurv32_mem_path.sv:17: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_load_unit.sv:18: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH10/rtl/edurv32_store_unit.sv:16: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+$ vvp -n build/CH14/RTL14-003/repair.vvp  +vec=build/CH14_belakang.txt
+PASS RTL14-003: 1500 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 15016 (1s)
+[kode keluar 0]

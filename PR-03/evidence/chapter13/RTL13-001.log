@@ -1,0 +1,129 @@
+LATIHAN  : RTL13-001 - Kontroler fase lima state
+TANGGAL  : 2027-01-01 04:41 UTC
+ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
+ALAT     : Verilator 5.054 2026-11-01 rev v5.054
+ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
+ALAT     : Python 3.12.3
+SEED     : tidak memakai angka acak
+SHA256   : 3dd4cd0d1aedab573d2174a0b890dce372e210cade0f16f905d24147aaedeebc  CH13/rtl/edurv32_mc_controller.sv
+SHA256   : 7769310b24edc3ad1c4a7a24606427df2eda224b67b5893384a2590dbd830bd5  CH13/tb/tb_mc_controller.sv
+
+RINGKASAN
+  [OK   ] vektor
+  [OK   ] PASS awal -> PASS RTL13-001: 1203 pemeriksaan, 0 kegagalan
+  [OK   ] lint
+  [OK   ] sintesis
+  [OK   ] mutan M1 FAIL -> LOAD dari EXECUTE ke COMMIT | FAIL t=170 transisi dari EXECUTE: memory=1 ditolak=0 harap=MEMORY dapat=COMMIT
+  [OK   ] gelombang -> evidence/chapter13/RTL13-001_M1_gelombang.svg
+  [OK   ] mutan M2 FAIL -> kode asing memulai instruksi baru diam-diam | FAIL t=12017 kode ilegal 5: enable=000000 internal_illegal=0, harus 000000 dan 1
+  [OK   ] mutan M3 FAIL -> instruksi ditolak tetap ke EXECUTE | FAIL t=300 transisi dari DECODE: memory=0 ditolak=1 harap=COMMIT dapat=EXECUTE
+  [OK   ] mutan M4 FAIL -> MEMORY tidak menunggu | FAIL t=530 transisi dari MEMORY: memory=1 ditolak=0 harap=MEMORY dapat=COMMIT
+  [OK   ] PASS setelah repair -> PASS RTL13-001: 1203 pemeriksaan, 0 kegagalan
+STATUS   : LULUS
+
+== 0. VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH13/model/jadwal_mc.py fsm build/CH13_fsm.txt
+1200 vektor -> build/CH13_fsm.txt
+
+== 1. RTL BERSIH, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_controller -o build/CH13/RTL13-001/bersih.vvp CH13/rtl/edurv32_mc_controller.sv CH13/tb/tb_mc_controller.sv
+CH13/rtl/edurv32_mc_controller.sv:34: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH13/tb/tb_mc_controller.sv:42: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH13/RTL13-001/bersih.vvp  +vec=build/CH13_fsm.txt
+transisi FD=303 DX=155 DC=148 XM=83 XC=72 MM=54 MC=82 CF=302
+PASS RTL13-001: 1203 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 12106 (1s)
+[kode keluar 0]
+
+== 2. LINT ==
+$ verilator --lint-only -Wall -Itools --top-module edurv32_mc_controller CH13/rtl/edurv32_mc_controller.sv
+(tidak ada peringatan)
+
+== 3. SINTESIS GENERIK (cek latch dan loop) ==
+$ yosys -p 'read_verilog -sv CH13/rtl/edurv32_mc_controller.sv; hierarchy -check -top edurv32_mc_controller; proc; check -assert; select -assert-none t:$dlatch t:$adlatch; synth -top edurv32_mc_controller; check -assert; select -assert-none t:$_DLATCH_*; tee -o build/CH13/RTL13-001/sintesis.stat stat'
+7. Printing statistics.
+
+=== edurv32_mc_controller ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       32 wires
+       38 wire bits
+       17 public wires
+       23 public wire bits
+       13 ports
+       15 port bits
+       30 cells
+        4   $_ANDNOT_
+        2   $_AND_
+        3   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+        1   $_MUX_
+        6   $_NAND_
+        4   $_NOR_
+        3   $_NOT_
+        1   $_ORNOT_
+        5   $_OR_
+
+== MUTAN M1: LOAD dari EXECUTE ke COMMIT ==
+berkas  : edurv32_mc_controller.sv
+semula  : state_d = is_memory_i ? ST_MEMORY : ST_COMMIT;
+menjadi : state_d = ST_COMMIT;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_controller -o build/CH13/RTL13-001/M1.vvp build/CH13/RTL13-001/M1/edurv32_mc_controller.sv CH13/tb/tb_mc_controller.sv
+build/CH13/RTL13-001/M1/edurv32_mc_controller.sv:34: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH13/tb/tb_mc_controller.sv:42: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH13/RTL13-001/M1.vvp  +vec=build/CH13_fsm.txt +vcd=build/CH13/RTL13-001/M1.vcd
+FAIL t=170 transisi dari EXECUTE: memory=1 ditolak=0 harap=MEMORY dapat=COMMIT
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 170  Scope: tb_mc_controller.gagal
+[kode keluar 1]
+gelombang: evidence/chapter13/RTL13-001_M1_gelombang.svg
+
+== MUTAN M2: kode asing memulai instruksi baru diam-diam ==
+berkas  : edurv32_mc_controller.sv
+semula  : default:    begin asing = 1'b1; state_d = ST_COMMIT; end
+menjadi : default:    state_d = ST_FETCH;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_controller -o build/CH13/RTL13-001/M2.vvp build/CH13/RTL13-001/M2/edurv32_mc_controller.sv CH13/tb/tb_mc_controller.sv
+build/CH13/RTL13-001/M2/edurv32_mc_controller.sv:34: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH13/tb/tb_mc_controller.sv:42: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH13/RTL13-001/M2.vvp  +vec=build/CH13_fsm.txt
+FAIL t=12017 kode ilegal 5: enable=000000 internal_illegal=0, harus 000000 dan 1
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 12017  Scope: tb_mc_controller.gagal
+[kode keluar 1]
+
+== MUTAN M3: instruksi ditolak tetap ke EXECUTE ==
+berkas  : edurv32_mc_controller.sv
+semula  : early_unhandled_i ? ST_COMMIT : ST_EXECUTE
+menjadi : ST_EXECUTE
+$ iverilog -g2012 -Wall -Itools -s tb_mc_controller -o build/CH13/RTL13-001/M3.vvp build/CH13/RTL13-001/M3/edurv32_mc_controller.sv CH13/tb/tb_mc_controller.sv
+build/CH13/RTL13-001/M3/edurv32_mc_controller.sv:34: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH13/tb/tb_mc_controller.sv:42: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH13/RTL13-001/M3.vvp  +vec=build/CH13_fsm.txt
+FAIL t=300 transisi dari DECODE: memory=0 ditolak=1 harap=COMMIT dapat=EXECUTE
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 300  Scope: tb_mc_controller.gagal
+[kode keluar 1]
+
+== MUTAN M4: MEMORY tidak menunggu ==
+berkas  : edurv32_mc_controller.sv
+semula  : if (mem_complete_i) state_d = ST_COMMIT;
+menjadi : state_d = ST_COMMIT;
+$ iverilog -g2012 -Wall -Itools -s tb_mc_controller -o build/CH13/RTL13-001/M4.vvp build/CH13/RTL13-001/M4/edurv32_mc_controller.sv CH13/tb/tb_mc_controller.sv
+build/CH13/RTL13-001/M4/edurv32_mc_controller.sv:34: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH13/tb/tb_mc_controller.sv:42: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH13/RTL13-001/M4.vvp  +vec=build/CH13_fsm.txt
+FAIL t=530 transisi dari MEMORY: memory=1 ditolak=0 harap=MEMORY dapat=COMMIT
+FATAL: tools/uji.svh:30: berhenti pada kegagalan pertama
+       Time: 530  Scope: tb_mc_controller.gagal
+[kode keluar 1]
+
+== REPAIR: RTL asli dijalankan ulang, harus PASS ==
+$ iverilog -g2012 -Wall -Itools -s tb_mc_controller -o build/CH13/RTL13-001/repair.vvp CH13/rtl/edurv32_mc_controller.sv CH13/tb/tb_mc_controller.sv
+CH13/rtl/edurv32_mc_controller.sv:34: vvp.tgt sorry: Case unique/unique0 qualities are ignored.
+CH13/tb/tb_mc_controller.sv:42: vvp.tgt sorry: procedural continuous assignments are not yet fully supported. The RHS of this assignment will only be evaluated once, at the time the assignment statement is executed.
+$ vvp -n build/CH13/RTL13-001/repair.vvp  +vec=build/CH13_fsm.txt
+transisi FD=303 DX=155 DC=148 XM=83 XC=72 MM=54 MC=82 CF=302
+PASS RTL13-001: 1203 pemeriksaan, 0 kegagalan
+tools/uji.svh:36: $finish called at 12106 (1s)
+[kode keluar 0]

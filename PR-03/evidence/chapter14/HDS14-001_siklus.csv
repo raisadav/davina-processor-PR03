@@ -1,0 +1,8 @@
+siklus,IF,ID,EX,MEM,WB,ditulis di WB
+1,ADDI x5,-,-,-,-,-
+2,XOR x9,ADDI x5,-,-,-,-
+3,ORI x12,XOR x9,ADDI x5,-,-,-
+4,-,ORI x12,XOR x9,ADDI x5,-,-
+5,-,-,ORI x12,XOR x9,ADDI x5,x5 = 0x11
+6,-,-,-,ORI x12,XOR x9,x9 = 0x101
+7,-,-,-,-,ORI x12,x12 = 0xa0b

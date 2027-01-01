@@ -1,8 +1,8 @@
 # Ringkasan bukti
 
-Dibuat `tools/ringkas.py`, 2026-12-31 07:05 UTC.
+Dibuat `tools/ringkas.py`, 2027-01-01 05:02 UTC.
 
-**56/56 latihan RTL lulus, 206 mutan diuji.** Kolom SVA: uji temporal atau invariant di simulator kedua (Verilator).
+**75/75 latihan RTL lulus, 297 mutan diuji.** Kolom SVA: uji temporal atau invariant di simulator kedua (Verilator).
 
 | Latihan | Hasil | Pemeriksaan | Mutan tertangkap | SVA | Bukti |
 |---|---|---|---|---|---|
@@ -62,6 +62,25 @@ Dibuat `tools/ringkas.py`, 2026-12-31 07:05 UTC.
 | RTL10-004 | LULUS | 4224 | 4/4 | - | [log](chapter10/RTL10-004.log) |
 | RTL10-005 | LULUS | 6117 | 11/11 | OK | [log](chapter10/RTL10-005.log) |
 | MP10-PROGRAM | LULUS | 37 | 3/3 | - | [log](chapter10/MP10-PROGRAM.log) |
+| RTL11-001 | LULUS | 112 | 5/5 | - | [log](chapter11/RTL11-001.log) |
+| RTL11-002 | LULUS | 1024 | 4/4 | - | [log](chapter11/RTL11-002.log) |
+| RTL11-003 | LULUS | 8 | 3/3 | - | [log](chapter11/RTL11-003.log) |
+| RTL11-004 | LULUS | 32 | 3/3 | - | [log](chapter11/RTL11-004.log) |
+| RTL11-005 | LULUS | 289 | 13/13 | OK | [log](chapter11/RTL11-005.log) |
+| MP11-CORE | LULUS | 9298 | 3/3 | - | [log](chapter11/MP11-CORE.log) |
+| RTL13-001 | LULUS | 1203 | 4/4 | - | [log](chapter13/RTL13-001.log) |
+| RTL13-002 | LULUS | 1500 | 3/3 | - | [log](chapter13/RTL13-002.log) |
+| RTL13-003 | LULUS | 1500 | 3/3 | - | [log](chapter13/RTL13-003.log) |
+| RTL13-004 | LULUS | 16 | 4/4 | - | [log](chapter13/RTL13-004.log) |
+| RTL13-005 | LULUS | 394 | 13/13 | OK | [log](chapter13/RTL13-005.log) |
+| RTL13-RILIS | LULUS | 9298 | 2/2 | - | [log](chapter13/RTL13-RILIS.log) |
+| RTL14-001 | LULUS | 2000 | 3/3 | - | [log](chapter14/RTL14-001.log) |
+| RTL14-002 | LULUS | 1000 | 4/4 | - | [log](chapter14/RTL14-002.log) |
+| RTL14-003 | LULUS | 1500 | 4/4 | - | [log](chapter14/RTL14-003.log) |
+| RTL14-004 | LULUS | 1536 | 4/4 | - | [log](chapter14/RTL14-004.log) |
+| HDS14-001 | LULUS | 3 | 2/2 | - | [log](chapter14/HDS14-001.log) |
+| RTL14-005 | LULUS | 616 | 12/12 | OK | [log](chapter14/RTL14-005.log) |
+| RTL14-RILIS | LULUS | 6552 | 2/2 | - | [log](chapter14/RTL14-RILIS.log) |
 
 ## SHA-256 RTL
 
@@ -120,3 +139,16 @@ Dibuat `tools/ringkas.py`, 2026-12-31 07:05 UTC.
 | `CH10/rtl/edurv32_mem_path.sv` | `ed31df80b03d986084bc615b1d195f8fa6b8c6719b4f63c2f3fca1d59681d779` |
 | `CH10/rtl/edurv32_mem_slice.sv` | `77b58cb6f5e6ceb47bef74dc915696563c43c9805477e1b93d2d1c3d664a70db` |
 | `CH10/rtl/edurv32_store_unit.sv` | `ddbc59355bf2a8c652fa4bd18dbb9344feff26478e0357e764db9715cf05235e` |
+| `CH11/rtl/edurv32_commit_compose.sv` | `8c8fbd4d5cfb1b94d8acf065b9097d28f99f17d451fccf14047c7a741dd74ca9` |
+| `CH11/rtl/edurv32_singlecycle_core.sv` | `2f5caca04164680221a1dd4871a34c983e8ea9b22be67beddb83fac328a3007d` |
+| `CH11/rtl/edurv32_status_compose.sv` | `458167491f52376bb8189b81b2d032599a9b8f9b01d91377ccfe94dc21e20015` |
+| `CH13/rtl/edurv32_mc_commit_gate.sv` | `6505977ef1e2b0829d62e9a8ea502dd1a3f61df389a881c749a474fd64bf5b6f` |
+| `CH13/rtl/edurv32_mc_controller.sv` | `3dd4cd0d1aedab573d2174a0b890dce372e210cade0f16f905d24147aaedeebc` |
+| `CH13/rtl/edurv32_mc_state.sv` | `c4019bae8d0e900c19649e90128aefd2828fa086d5d3c5736492aad276d8862e` |
+| `CH13/rtl/edurv32_multicycle_core.sv` | `488925bcd9e8ed3c320de01b3c37a331ddb70eaa1a425fcff46f2c270505f7ed` |
+| `CH14/rtl/edurv32_pipe_pkg.sv` | `88ce88024aadc2abee3689e8b7a802b5ad35c814ea553261e7215c5ba9551496` |
+| `CH14/rtl/edurv32_pipe_reg.sv` | `a034f3ffc2b16f0a242e75e0fd6e88313caeea341380cdabe107c3ebc0226294` |
+| `CH14/rtl/edurv32_pipeline_core.sv` | `31d63f2f25b1389200bc84e04cb64d013ecab4141c2580c5100e444820eee95f` |
+| `CH14/rtl/edurv32_pl_back.sv` | `8a0c207de9c8691147656ae32cbd2059afa98ce2a8e343e6647291ff85ee15dd` |
+| `CH14/rtl/edurv32_pl_commit_gate.sv` | `bf6f64be8751c0d0e562186c4f1c6b54ed00428bd4e90360fbca86f9f9891505` |
+| `CH14/rtl/edurv32_pl_front.sv` | `b150a6a7257c117b66d9cdeb37fe3b8e012602370df92e8465302e84788bc9dd` |

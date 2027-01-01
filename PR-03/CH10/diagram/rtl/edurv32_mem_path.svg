@@ -176,7 +176,7 @@
 <polygon fill="none" stroke="black" points="345.59,-333.5 345.59,-371.5 500.59,-371.5 500.59,-333.5 345.59,-333.5"/>
 <text text-anchor="middle" x="358.59" y="-348.8" font-family="Times,serif" font-size="14.00">A</text>
 <polyline fill="none" stroke="black" points="371.59,-333.5 371.59,-371.5 "/>
-<text text-anchor="middle" x="423.09" y="-356.3" font-family="Times,serif" font-size="14.00">$301_CMP0</text>
+<text text-anchor="middle" x="423.09" y="-356.3" font-family="Times,serif" font-size="14.00">$383_CMP0</text>
 <text text-anchor="middle" x="423.09" y="-341.3" font-family="Times,serif" font-size="14.00">$logic_not</text>
 <polyline fill="none" stroke="black" points="474.59,-333.5 474.59,-371.5 "/>
 <text text-anchor="middle" x="487.59" y="-348.8" font-family="Times,serif" font-size="14.00">Y</text>
@@ -195,7 +195,7 @@
 <polyline fill="none" stroke="black" points="345.09,-291.5 372.09,-291.5 "/>
 <text text-anchor="middle" x="358.59" y="-276.3" font-family="Times,serif" font-size="14.00">B</text>
 <polyline fill="none" stroke="black" points="372.09,-268.5 372.09,-314.5 "/>
-<text text-anchor="middle" x="423.59" y="-295.3" font-family="Times,serif" font-size="14.00">$300_CMP0</text>
+<text text-anchor="middle" x="423.59" y="-295.3" font-family="Times,serif" font-size="14.00">$382_CMP0</text>
 <text text-anchor="middle" x="423.59" y="-280.3" font-family="Times,serif" font-size="14.00">$eq</text>
 <polyline fill="none" stroke="black" points="475.09,-268.5 475.09,-314.5 "/>
 <text text-anchor="middle" x="488.09" y="-287.8" font-family="Times,serif" font-size="14.00">Y</text>
@@ -214,7 +214,7 @@
 <polyline fill="none" stroke="black" points="345.09,-226.5 372.09,-226.5 "/>
 <text text-anchor="middle" x="358.59" y="-211.3" font-family="Times,serif" font-size="14.00">B</text>
 <polyline fill="none" stroke="black" points="372.09,-203.5 372.09,-249.5 "/>
-<text text-anchor="middle" x="423.59" y="-230.3" font-family="Times,serif" font-size="14.00">$299_CMP0</text>
+<text text-anchor="middle" x="423.59" y="-230.3" font-family="Times,serif" font-size="14.00">$381_CMP0</text>
 <text text-anchor="middle" x="423.59" y="-215.3" font-family="Times,serif" font-size="14.00">$eq</text>
 <polyline fill="none" stroke="black" points="475.09,-203.5 475.09,-249.5 "/>
 <text text-anchor="middle" x="488.09" y="-222.8" font-family="Times,serif" font-size="14.00">Y</text>
@@ -387,7 +387,7 @@
 <polyline fill="none" stroke="black" points="701.93,-263 728.93,-263 "/>
 <text text-anchor="middle" x="715.43" y="-247.8" font-family="Times,serif" font-size="14.00">S</text>
 <polyline fill="none" stroke="black" points="728.93,-240 728.93,-309 "/>
-<text text-anchor="middle" x="761.43" y="-278.3" font-family="Times,serif" font-size="14.00">$298</text>
+<text text-anchor="middle" x="761.43" y="-278.3" font-family="Times,serif" font-size="14.00">$380</text>
 <text text-anchor="middle" x="761.43" y="-263.3" font-family="Times,serif" font-size="14.00">$pmux</text>
 <polyline fill="none" stroke="black" points="793.93,-240 793.93,-309 "/>
 <text text-anchor="middle" x="806.93" y="-270.8" font-family="Times,serif" font-size="14.00">Y</text>

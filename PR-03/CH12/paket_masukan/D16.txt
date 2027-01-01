@@ -1,0 +1,3 @@
+Catatan rapat belajar, tanpa tanggal dan tanpa penulis.
+Pipeline lima tahap sudah lebih cepat daripada single-cycle.
+Reset PC ke 0x1000 supaya sama dengan contoh di buku.

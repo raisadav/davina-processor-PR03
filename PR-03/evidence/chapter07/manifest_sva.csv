@@ -1,5 +1,7 @@
 latihan,pemeriksaan,hasil,rincian
+RTL7-001,vektor,OK,
 RTL7-001,Verilator+SVA PASS,OK,PASS
 RTL7-001,SVA menangkap M2,OK,[45] %Error: sva_pc.sv:9: Assertion failed in tb_pc.a.a_terima: SVA a_terima: PC bukan next PC tepi sebelumnya
+RTL7-003,vektor,OK,
 RTL7-003,Verilator+SVA PASS,OK,PASS
 RTL7-003,SVA menangkap M8,OK,FAIL t=84 invariant misaligned harus tepat saat redirect ke alamat tak rata: pc=00000200 next=00000222 link=00000204 kelas=010 redirect=1 misaligned=0 illegal=0

@@ -1,0 +1,2 @@
+KUTIPAN ARSITEKTUR, revisi 1.0
+Store menyiapkan alamat, data, dan strobe di tahap MEM. Memori baru boleh berubah ketika token mencapai WB/COMMIT.

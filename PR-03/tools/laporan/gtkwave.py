@@ -59,12 +59,26 @@ A = {
  "09_deferred": ("MP09-PROGRAM", "clk_i pc_o instruction_i supported_o deferred_o rf_we_o next_pc_o commit_o", dict(pc_o=0x54), 46, None),
  "10_program": ("MP10-PROGRAM", "clk_i pc_o instruction_i alu_result_o mem_addr_o mem_read_o mem_write_o mem_wdata_o mem_wstrb_o mem_rdata_i load_data_o wb_data_o commit_o", dict(mem_write_o=1, mem_wstrb_o=2), 76, None),
  "10_misaligned": ("MP10-PROGRAM", "clk_i pc_o instruction_i alu_result_o mem_read_o access_misaligned_o rf_we_o commit_o", dict(pc_o=0x58), 46, None),
+ "11_program": ("RTL11-004", "clk_i rst_ni imem_addr_o imem_rdata_i commit_rd_we_o commit_rd_addr_o commit_rd_data_o commit_valid_o", 0, 76, None),
+ "11_berhenti": ("RTL11-005", "clk_i imem_addr_o imem_rdata_i supported_o deferred_o commit_rd_we_o mem_write_o commit_valid_o", dict(deferred_o=1, rst_ni=1), 56, 0),
+ "13_fase": ("RTL13-005", "clk_i state_o imem_addr_o commit_valid_o commit_rd_we_o commit_rd_addr_o commit_rd_data_o", dict(rst_ni=1), 92, None),
+ "13_store": ("RTL13-005", "clk_i state_o imem_addr_o mem_addr_o mem_write_o mem_wdata_o mem_wstrb_o commit_valid_o", "store", 62, None),
+ "14_golden": ("HDS14-001", "clk_i occupancy_o imem_addr_o retire_o commit_pc_o commit_rd_we_o commit_rd_addr_o commit_rd_data_o", dict(imem_addr_o=0x1000, rst_ni=1), 84, None),
+ "14_store": ("SYS12-001", "clk_i occupancy_o retire_o commit_pc_o commit_rd_we_o commit_rd_addr_o mem_write_o mem_addr_o mem_wdata_o", dict(rst_ni=1), 84, None),
 }
+import glob, gzip
+def siapkan(i):
+    """VCD Hari 3 diambil dari evidence, tidak disimulasikan ulang."""
+    p = f"{K}/{i}.vcd"; os.makedirs(K, exist_ok=True)
+    if not os.path.exists(p):
+        s = (glob.glob(f"{E}/chapter*/{i}_benar.vcd*") + glob.glob(f"{E}/chapter*/{i}.vcd"))[0]
+        open(p, "wb").write((gzip.open if s.endswith(".gz") else open)(s, "rb").read())
+    return p
 LEBAR, LAYAR = 920, 560
 
 def rekam(nama, slot):
     vcd, sin, awal, lama, tanda = A[nama]
-    p = f"{K}/{vcd}.vcd"; top, sig, akhir = baca(p)
+    p = siapkan(vcd); top, sig, akhir = baca(p)
     if nama.startswith("05_") and awal is None:
         cocok = None
         for l in open(f"{E}/chapter05/RTL5-004_vektor.txt"): pass
@@ -74,6 +88,7 @@ def rekam(nama, slot):
             v = {n: next((x for tt, x in reversed(sig[n][2]) if tt <= t), "0") for n in ("we_i", "waddr_i", "raddr1_i", "wdata_i")}
             if v["we_i"] == "1" and v["waddr_i"] == v["raddr1_i"] and int(v["wdata_i"], 2) and (int(v["waddr_i"], 2) == 0) == (r == 0): cocok = t; break
         awal = max(0, cocok - 12); tanda = cocok
+    if awal == "store": awal = next(t for t, v in sig["mem_write_o"][2] if v == "1" and t > 100) - 40
     if isinstance(awal, dict):
         t = cari(sig, awal); awal = max(0, t - 1); tanda = t if tanda == 0 else tanda
     lama = min(lama, max(akhir - awal, 4))
@@ -82,7 +97,9 @@ def rekam(nama, slot):
     g = [f'[dumpfile] "{p}"', f"[timestart] {awal}", f"[size] {LEBAR} {LAYAR}", "[pos] 0 0", f"*{z:.6f} {-1 if tanda is None else tanda}" + " -1" * 26, "[sst_expanded] 0", f"[signals_width] {lw}"]
     for n in s:
         r, w, _ = sig[n]
-        g += ["@28" if w <= 4 and n not in ("operation_i", "alu_operation_o", "count4", "count_o", "state_o", "sel_i", "index_o", "imm_kind_i", "idx", "mem_wstrb_o", "alu_a_sel_i", "wb_sel_i") else "@24" if n in ("count4", "count_o", "state_o", "index_i", "index_o", "sel_i", "idx", "rd_o", "rs1_o", "rs2_o", "waddr_i", "raddr1_i", "raddr2_i", "rs1_addr_i", "rs2_addr_i", "rs1_i", "rs2_i", "rd_i", "field_o", "imm_kind_i", "alu_a_sel_i", "wb_sel_i") else "@22", f"{top}.{n}{r}"]
+        g += ["@28" if w <= 4 and n not in ("operation_i", "alu_operation_o", "count4", "count_o", "state_o", "sel_i", "index_o", "imm_kind_i", "idx", "mem_wstrb_o", "alu_a_sel_i", "wb_sel_i") else "@24" if n in ("count4", "count_o", "state_o", "index_i", "index_o", "sel_i", "idx", "rd_o", "rs1_o", "rs2_o", "waddr_i", "raddr1_i", "raddr2_i", "rs1_addr_i", "rs2_addr_i", "rs1_i", "rs2_i", "rd_i", "commit_rd_addr_o", "field_o", "imm_kind_i", "alu_a_sel_i", "wb_sel_i") else "@22", f"{top}.{n}{r}"]
+        if n == "state_o" and nama[:2] == "13": g[-2:] = ["@2022", f"^1 {K}/fase.txt", f"{top}.{n}{r}"]
+        if n == "occupancy_o": g[-2] = "@28"
     sv = f"{K}/{nama}.gtkw"; open(sv, "w").write("\n".join(g) + "\n")
     L = f":{80 + slot}"; env = dict(os.environ, DISPLAY=L)
     h = subprocess.Popen(["gtkwave", p, sv], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -100,6 +117,7 @@ def rekam(nama, slot):
     return f"{nama} t={awal}..{awal + lama}"
 
 if __name__ == "__main__":
+    os.makedirs(K, exist_ok=True); open(f"{K}/fase.txt", "w").write("0 FETCH\n1 DECODE\n2 EXECUTE\n3 MEMORY\n4 COMMIT\n")
     pilih = sys.argv[1:] or list(A); N = 3
     X = [subprocess.Popen(["Xvfb", f":{80 + i}", "-screen", "0", f"{LEBAR}x{LAYAR}x24"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) for i in range(N)]
     time.sleep(1.5)

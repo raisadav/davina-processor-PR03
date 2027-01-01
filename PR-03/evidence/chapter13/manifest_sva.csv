@@ -1,0 +1,4 @@
+latihan,pemeriksaan,hasil,rincian
+RTL13-005,vektor,OK,
+RTL13-005,Verilator+SVA PASS,OK,PASS
+RTL13-005,SVA menangkap M3,OK,[605] %Error: sva_mc.sv:24: Assertion failed in tb_multicycle_core.a.a_efek_di_commit: SVA a_efek_di_commit: efek arsitektur sebelum COMMIT

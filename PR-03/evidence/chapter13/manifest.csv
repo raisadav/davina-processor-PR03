@@ -1,0 +1,66 @@
+latihan,pemeriksaan,hasil,rincian
+RTL13-001,vektor,OK,
+RTL13-001,PASS awal,OK,"PASS RTL13-001: 1203 pemeriksaan, 0 kegagalan"
+RTL13-001,lint,OK,
+RTL13-001,sintesis,OK,
+RTL13-001,mutan M1 FAIL,OK,LOAD dari EXECUTE ke COMMIT | FAIL t=170 transisi dari EXECUTE: memory=1 ditolak=0 harap=MEMORY dapat=COMMIT
+RTL13-001,gelombang,OK,evidence/chapter13/RTL13-001_M1_gelombang.svg
+RTL13-001,mutan M2 FAIL,OK,"kode asing memulai instruksi baru diam-diam | FAIL t=12017 kode ilegal 5: enable=000000 internal_illegal=0, harus 000000 dan 1"
+RTL13-001,mutan M3 FAIL,OK,instruksi ditolak tetap ke EXECUTE | FAIL t=300 transisi dari DECODE: memory=0 ditolak=1 harap=COMMIT dapat=EXECUTE
+RTL13-001,mutan M4 FAIL,OK,MEMORY tidak menunggu | FAIL t=530 transisi dari MEMORY: memory=1 ditolak=0 harap=MEMORY dapat=COMMIT
+RTL13-001,PASS setelah repair,OK,"PASS RTL13-001: 1203 pemeriksaan, 0 kegagalan"
+RTL13-002,vektor,OK,
+RTL13-002,PASS awal,OK,"PASS RTL13-002: 1500 pemeriksaan, 0 kegagalan"
+RTL13-002,lint,OK,
+RTL13-002,sintesis,OK,
+RTL13-002,mutan M1 FAIL,OK,register instruksi selalu aktif | FAIL t=36 instr_q enable ir/op/ex/mdr=0100 harap=d6a2b3e0 dapat=89b4cd5d
+RTL13-002,gelombang,OK,evidence/chapter13/RTL13-002_M1_gelombang.svg
+RTL13-002,mutan M2 FAIL,OK,operand B tidak ditangkap | FAIL t=36 b_q enable ir/op/ex/mdr=0100 harap=a8a62d2b dapat=00000000
+RTL13-002,mutan M3 FAIL,OK,immediate tertangkap di fase FETCH | FAIL t=26 imm_q enable ir/op/ex/mdr=1000 harap=00000000 dapat=8204b104
+RTL13-002,PASS setelah repair,OK,"PASS RTL13-002: 1500 pemeriksaan, 0 kegagalan"
+RTL13-003,vektor,OK,
+RTL13-003,PASS awal,OK,"PASS RTL13-003: 1500 pemeriksaan, 0 kegagalan"
+RTL13-003,lint,OK,
+RTL13-003,sintesis,OK,
+RTL13-003,mutan M1 FAIL,OK,enable EXECUTE hilang | FAIL t=46 exec_q enable ir/op/ex/mdr=0010 harap=f17ca269 dapat=00000000
+RTL13-003,gelombang,OK,evidence/chapter13/RTL13-003_M1_gelombang.svg
+RTL13-003,mutan M2 FAIL,OK,MDR menangkap di fase EXECUTE | FAIL t=46 mdr_q enable ir/op/ex/mdr=0010 harap=00000000 dapat=57c3cca5
+RTL13-003,mutan M3 FAIL,OK,syarat cabang tidak disimpan | FAIL t=46 cond_q enable ir/op/ex/mdr=0010 harap=00000001 dapat=00000000
+RTL13-003,PASS setelah repair,OK,"PASS RTL13-003: 1500 pemeriksaan, 0 kegagalan"
+RTL13-004,vektor,OK,
+RTL13-004,PASS awal,OK,"PASS RTL13-004: 16 pemeriksaan, 0 kegagalan"
+RTL13-004,lint,OK,
+RTL13-004,sintesis,OK,
+RTL13-004,mutan M1 FAIL,OK,store menulis sebelum COMMIT | FAIL t=55 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=0 store=1 -> rf_we=0 mem_write=1 pc_we=0
+RTL13-004,gelombang,OK,evidence/chapter13/RTL13-004_M1_gelombang.svg
+RTL13-004,mutan M2 FAIL,OK,register ditulis sebelum COMMIT | FAIL t=65 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=1 store=0 -> rf_we=1 mem_write=0 pc_we=0
+RTL13-004,mutan M3 FAIL,OK,status akhir diabaikan | FAIL t=85 assertion a_ditolak COMMIT=1 accept=0 rf=0 store=0 -> rf_we=0 mem_write=0 pc_we=1
+RTL13-004,mutan M4 FAIL,OK,PC maju di semua fase | FAIL t=45 assertion a_sebelum_commit fase COMMIT=0 accept=1 rf=0 store=0 -> rf_we=0 mem_write=0 pc_we=1
+RTL13-004,PASS setelah repair,OK,"PASS RTL13-004: 16 pemeriksaan, 0 kegagalan"
+RTL13-005,vektor,OK,
+RTL13-005,PASS awal,OK,"PASS RTL13-005: 394 pemeriksaan, 0 kegagalan"
+RTL13-005,lint,OK,
+RTL13-005,sintesis,OK,
+RTL13-005,mutan M1 FAIL,OK,PC diperbarui di FETCH | FAIL t=26 PC DINI program=A baris=0 insn=00500093 sesudah FETCH: 00000000 menjadi 00000004
+RTL13-005,mutan M2 FAIL,OK,register ditulis di EXECUTE | FAIL t=86 REGISTER DINI program=A baris=1 insn=00700113 sesudah EXECUTE: x2 00000000 menjadi 00000005
+RTL13-005,mutan M3 FAIL,OK,store menulis di MEMORY | FAIL t=602 EFEK DINI program=B baris=3 insn=0020a023 state=MEMORY rf_we=0 mem_write=1 pc_we=0
+RTL13-005,gelombang,OK,evidence/chapter13/RTL13-005_M3_gelombang.svg
+RTL13-005,mutan M4 FAIL,OK,register instruksi selalu menangkap | FAIL t=36 TIDAK DITAHAN program=A baris=0 instr_q berubah sesudah DECODE: 00500093 menjadi ffafff6c
+RTL13-005,mutan M5 FAIL,OK,operand B tidak ditangkap | FAIL t=122 REGISTER SEMENTARA program=A baris=2 pc=00000008 insn=002081b3 state=EXECUTE field=b_q expected=00000007 actual=00000000
+RTL13-005,mutan M6 FAIL,OK,register hasil EXECUTE tidak aktif | FAIL t=52 REGISTER SEMENTARA program=A baris=0 pc=00000000 insn=00500093 state=COMMIT field=exec_q expected=00000005 actual=00000000
+RTL13-005,mutan M7 FAIL,OK,load melewati MEMORY | FAIL t=652 JADWAL program=B baris=4 siklus_ke=4 pc=00000010 insn=00008183 expected=MEMORY actual=COMMIT
+RTL13-005,mutan M8 FAIL,OK,MDR menangkap setiap siklus | FAIL t=666 TIDAK DITAHAN program=B baris=4 mdr_q berubah sesudah COMMIT: 11223344 menjadi 00000000
+RTL13-005,mutan M9 FAIL,OK,branch membelokkan PC di EXECUTE | FAIL t=1206 PC DINI program=C baris=2 insn=fe009ee3 sesudah EXECUTE: 00000008 menjadi 00000004
+RTL13-005,mutan M10 FAIL,OK,instruksi deferred memajukan PC | FAIL t=246 FIRST DIVERGENCE program=A baris=5 pc=00000014 insn=00100073 field=next_pc expected=00000014 actual=00000018
+RTL13-005,mutan M11 FAIL,OK,kontroler mengirim memori langsung ke COMMIT | FAIL t=602 JADWAL program=B baris=3 siklus_ke=4 pc=0000000c insn=0020a023 expected=MEMORY actual=COMMIT
+RTL13-005,mutan M12 FAIL,OK,kode state asing kembali ke FETCH diam-diam | FAIL t=336 GANGGUAN kode=5 tidak dilaporkan: state=FETCH illegal=0 retire=0 supported=0
+RTL13-005,mutan M13 FAIL,OK,default buku: COMMIT tanpa tanda illegal | FAIL t=336 GANGGUAN kode=5 tidak dilaporkan: state=COMMIT illegal=0 retire=1 supported=0
+RTL13-005,PASS setelah repair,OK,"PASS RTL13-005: 394 pemeriksaan, 0 kegagalan"
+RTL13-RILIS,vektor,OK,
+RTL13-RILIS,PASS awal,OK,"PASS RTL13-RILIS: 9298 pemeriksaan, 0 kegagalan"
+RTL13-RILIS,lint,OK,
+RTL13-RILIS,sintesis,OK,
+RTL13-RILIS,mutan M1 FAIL,OK,operand B tidak ditangkap | FAIL t=122 REGISTER SEMENTARA program=A baris=2 pc=00000008 insn=002081b3 state=EXECUTE field=b_q expected=00000007 actual=00000000
+RTL13-RILIS,gelombang,OK,evidence/chapter13/RTL13-RILIS_M1_gelombang.svg
+RTL13-RILIS,mutan M2 FAIL,OK,MDR menangkap setiap siklus | FAIL t=546 TIDAK DITAHAN program=B baris=4 mdr_q berubah sesudah COMMIT: 11223344 menjadi 00000000
+RTL13-RILIS,PASS setelah repair,OK,"PASS RTL13-RILIS: 9298 pemeriksaan, 0 kegagalan"

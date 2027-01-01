@@ -1,0 +1,3 @@
+HARAPAN UJI, revisi 0.9
+Program: SW sebagai token pertama, fetch di siklus 1.
+Harapan: mem_write = 1 pada siklus 4.

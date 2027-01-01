@@ -1,5 +1,5 @@
 LATIHAN  : RTL6-002 - Pembangkit immediate I/S/B/U/J
-TANGGAL  : 2026-12-31 07:04 UTC
+TANGGAL  : 2027-01-01 04:42 UTC
 ALAT     : Icarus Verilog version 14.0 (devel) (s20260301-1515-g8e688c34-dirty)
 ALAT     : Verilator 5.054 2026-11-01 rev v5.054
 ALAT     : Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/bin/c++ 13.3.0)
@@ -10,19 +10,24 @@ SHA256   : 1da010ce36dc0e8a7b6e452d51b52a141dabf47c090ffc631571c0770d03dcf7  CH0
 SHA256   : 73ab6519b69bf5897a427cd49275d9da4ecfe018c4201817229d5fff022622f7  CH06/tb/tb_imm_gen.sv
 
 RINGKASAN
+  [OK   ] vektor
   [OK   ] Verilator+SVA PASS -> PASS
   [OK   ] SVA menangkap M3 -> FAIL t=875 invariant bit 0 immediate B/J harus nol: instr=818ee163 jenis=2 imm=fffff801
 STATUS   : LULUS
 
 
+== VEKTOR DARI MODEL INDEPENDEN ==
+$ python3 CH06/model/decode_model.py imm build/sva/RTL6-002_vektor.txt 6002 200
+1166 vektor -> build/sva/RTL6-002_vektor.txt (seed 6002)
+
 == SIMULATOR KEDUA + ASSERTION TEMPORAL (Verilator) ==
 $ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_imm_gen --prefix Vsim --Mdir /tmp/verilator/RTL6-002_bersih -o sim CH06/rtl/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
-$ /tmp/verilator/RTL6-002_bersih/sim +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv 
+$ /tmp/verilator/RTL6-002_bersih/sim +seed=6002 +vec=build/sva/RTL6-002_vektor.txt +csv=build/sva/RTL6-002_hasil.csv 
 PASS RTL6-002: 1166 pemeriksaan, 0 kegagalan
 [kode keluar 0]
 -- mutan M3 dengan pemeriksaan testbench dimatikan (+hanya_sva) --
 $ verilator --binary --timing --assert -Wno-fatal -Wno-lint -Wno-style -j 1 -MAKEFLAGS 'OPT_FAST=-O0 OPT_SLOW=-O0 OPT_GLOBAL=-O0' -Itools --top-module tb_imm_gen --prefix Vsim --Mdir /tmp/verilator/RTL6-002_M3 -o sim build/CH06/RTL6-002_sva/M3/edurv32_imm_gen.sv CH06/assertions/decode_invariants.sv CH06/tb/tb_imm_gen.sv
-$ /tmp/verilator/RTL6-002_M3/sim +seed=6002 +vec=evidence/chapter06/RTL6-002_vektor.txt +csv=evidence/chapter06/RTL6-002_hasil.csv +hanya_sva
+$ /tmp/verilator/RTL6-002_M3/sim +seed=6002 +vec=build/sva/RTL6-002_vektor.txt +csv=build/sva/RTL6-002_hasil.csv +hanya_sva
 FAIL t=875 invariant bit 0 immediate B/J harus nol: instr=818ee163 jenis=2 imm=fffff801
 [875] %Fatal: decode_invariants.sv:11: Assertion failed in tb_imm_gen.inv.langgar: invariant decode dilanggar
 %Error: CH06/assertions/decode_invariants.sv:11: Verilog $stop

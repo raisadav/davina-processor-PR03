@@ -16,5 +16,5 @@ satu() {
   echo "$h | $(stat -c%s "$kerja/$id/b.vcd") byte | $(cd "$bab"; ls ${id}_benar.*)"; rm -rf "$kerja/$id"
 }
 export -f satu; export kerja
-ls ${POLA:-evidence/chapter*/*.log} | xargs grep -lE '^\$ vvp -n .*/bersih\.vvp' | xargs -P 2 -I{} bash -c 'satu {}' | sort; [ "${PIPESTATUS[2]}" = 0 ] || gagal=1
+ls ${POLA:-evidence/chapter*/*.log} | xargs grep -lE '^\$ iverilog .*/bersih\.vvp ' | xargs grep -lE '^\$ vvp -n .*/bersih\.vvp' | xargs -P 2 -I{} bash -c 'satu {}' | sort; [ "${PIPESTATUS[3]}" = 0 ] || gagal=1
 exit $gagal

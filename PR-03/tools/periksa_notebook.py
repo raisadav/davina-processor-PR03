@@ -9,8 +9,10 @@ if len(sys.argv) == 2:
             exec(compile("".join(c["source"]), f"{p.name} sel {i}", "exec"), g)
     sys.exit()
 buruk = 0
-for p in sorted(A.glob("CH*/notebook/*.ipynb")):
-    r = subprocess.run([sys.executable, __file__, str(p)], capture_output=True, text=True)
+from concurrent.futures import ThreadPoolExecutor
+P = sorted(A.glob("CH*/notebook/*.ipynb"))                             # tiap notebook hanya menulis berkas babnya sendiri, jadi aman bersamaan
+with ThreadPoolExecutor(4) as t: R = list(t.map(lambda p: subprocess.run([sys.executable, __file__, str(p)], capture_output=True, text=True), P))
+for p, r in zip(P, R):
     akhir = [l for l in r.stdout.splitlines() if " NB " in l][-1:] or ["FAIL " + p.name + "\n" + r.stderr[-600:]]
     print(akhir[0]); buruk += r.returncode != 0
 sys.exit(bool(buruk))

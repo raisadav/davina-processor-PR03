@@ -1,0 +1,45 @@
+def langkah(k, w):
+    """Ubah keadaan k dengan instruksi w, kembalikan satu baris jejak. Instruksi yang tidak diterima menahan semua state."""
+    jenis, nama = decode(w)
+    rd, rs1, rs2, f3 = w >> 7 & 31, w >> 15 & 31, w >> 20 & 31, w >> 12 & 7
+    a, b, pc = k.x[rs1], k.x[rs2], k.pc
+    h = dict(pc=pc, w=w, nama=nama, jenis=jenis, status=SUPPORTED, next=u32(pc + 4), rd_we=0, rd=0, data=0, baca=0, tulis=0, addr=0, strb=0, wdata=0, a=a, b=b, taken=None, ea=None)
+
+    def tahan(s):
+        h.update(status=s, next=pc)
+        return h
+    if jenis in (DEFERRED, ILLEGAL): return tahan(jenis)
+    hasil, tujuan = None, None
+    if jenis == "ALU_R": hasil = ALU[nama](a, b)
+    elif jenis == "ALU_I": hasil = ALU[{"slti": "slt", "sltiu": "sltu", "slli": "sll", "srli": "srl", "srai": "sra"}.get(nama, nama[:-1])](a, rs2 if f3 in (1, 5) else u32(immediate(w, "I")))
+    elif jenis == "LUI": hasil = immediate(w, "U")
+    elif jenis == "AUIPC": hasil = pc + immediate(w, "U")
+    elif jenis == "BRANCH":
+        h["taken"] = int(B[f3][1](a, b))
+        if h["taken"]: tujuan = u32(pc + immediate(w, "B"))
+    elif jenis == "JAL": hasil, tujuan = pc + 4, u32(pc + immediate(w, "J"))
+    elif jenis == "JALR": hasil, tujuan = pc + 4, u32(a + immediate(w, "I")) // 2 * 2
+    if tujuan is not None:
+        h["target"] = tujuan
+        if tujuan % 4: return tahan(TARGET)
+        h["next"] = tujuan
+    if jenis in ("LOAD", "STORE"):
+        ea, n = u32(a + immediate(w, "I" if jenis == "LOAD" else "S")), (L if jenis == "LOAD" else S)[f3][1]
+        h["ea"] = ea
+        if ea % n: return tahan(ACCESS)
+        h["addr"] = ea // 4 * 4
+        if jenis == "LOAD":
+            h["baca"] = 1
+            hasil = int.from_bytes(bytes(k.m[(ea + i) % UKURAN] for i in range(n)), "little", signed=L[f3][2])
+        else:
+            h["tulis"] = 1
+            for i in range(n):                                          # byte ke-i dari rs2 masuk ke alamat ea+i
+                byte, j = b >> 8 * i & 255, (ea + i) % 4
+                k.m[(ea + i) % UKURAN] = byte
+                h["strb"] |= 1 << j; h["wdata"] |= byte << 8 * j
+    if hasil is not None and rd:
+        k.x[rd] = u32(hasil); h.update(rd_we=1, rd=rd, data=u32(hasil))
+    k.pc = h["next"]
+    return h
+
+

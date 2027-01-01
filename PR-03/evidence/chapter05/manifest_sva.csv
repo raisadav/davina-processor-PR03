@@ -1,5 +1,7 @@
 latihan,pemeriksaan,hasil,rincian
+RTL5-003,vektor,OK,
 RTL5-003,Verilator+SVA PASS,OK,PASS
 RTL5-003,SVA menangkap M1,OK,[345] %Error: sva_regfile.sv:13: Assertion failed in tb_rf_x0.a.a_x0_port1: SVA a_x0_port1: x0 tidak nol di port 1
+RTL5-004,vektor,OK,
 RTL5-004,Verilator+SVA PASS,OK,PASS
 RTL5-004,SVA menangkap M1,OK,[345] %Error: sva_regfile.sv:13: Assertion failed in tb_regfile.a.a_x0_port1: SVA a_x0_port1: x0 tidak nol di port 1

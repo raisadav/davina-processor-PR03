@@ -1,0 +1,4 @@
+latihan,pemeriksaan,hasil,rincian
+RTL11-005,vektor,OK,
+RTL11-005,Verilator+SVA PASS,OK,PASS
+RTL11-005,SVA menangkap M7,OK,[805] %Error: sva_core.sv:28: Assertion failed in tb_singlecycle_core.a.a_store_no_rf: SVA a_store_no_rf: store menulis register

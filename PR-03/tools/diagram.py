@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Diagram logika Bab 0-10. Jalankan di container dari akar PR-03.
+"""Diagram logika Bab 0-14. Jalankan di container dari akar PR-03.
 
 CHxx/diagram/*.svg        : diagram konsep, sumbernya teks DOT di berkas ini
 CHxx/diagram/rtl/*.svg    : rangkaian tiap modul, dibuat Yosys langsung dari RTL
@@ -61,7 +61,27 @@ G = {
 "CH10/diagram/jalur_memori": d(port("r|rs1, imm","d|rs2_data","m|port memori\naddr, read, write,\nwdata, wstrb","q|mem_rdata_i") +
     'e[label="ALU ADD\nalamat efektif"];p[label="cek rata dan\npermintaan"];s[label="unit store\ngeser data, strobe"];l[label="unit load\nambil byte, perluas"];w[label="mux commit\ntahap kedua"%s];b[label="writeback Bab 8\n(ALU, PC+4, imm)"];g[label="register file"%s];r->e->p->m;d->s->m;e->s[label="offset",style=dashed];e->l[label="offset",style=dashed];q->l->w[label="load"];b->w[label="selain load"];w->g;p->w[label="diterima",style=dashed];' % (MUX, REG)),
 "CH10/diagram/jalur_byte": 'digraph{rankdir=LR;node[shape=plaintext,fontname="Liberation Sans",fontsize=14];t[label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="8"><TR><TD BGCOLOR="#EEEEEE">alamat</TD><TD>0x2003</TD><TD>0x2002</TD><TD>0x2001</TD><TD>0x2000</TD></TR><TR><TD BGCOLOR="#EEEEEE">bit word</TD><TD>[31:24]</TD><TD>[23:16]</TD><TD>[15:8]</TD><TD>[7:0]</TD></TR><TR><TD BGCOLOR="#EEEEEE">isi A1B2C3D4</TD><TD BGCOLOR="#EAF1FB">A1</TD><TD BGCOLOR="#EAF1FB">B2</TD><TD BGCOLOR="#EAF1FB">C3</TD><TD BGCOLOR="#EAF1FB">D4</TD></TR><TR><TD BGCOLOR="#EEEEEE">strobe SB</TD><TD>1000</TD><TD>0100</TD><TD>0010</TD><TD>0001</TD></TR><TR><TD BGCOLOR="#EEEEEE">strobe SH</TD><TD COLSPAN="2">1100</TD><TD COLSPAN="2">0011</TD></TR><TR><TD BGCOLOR="#EEEEEE">strobe SW</TD><TD COLSPAN="4">1111</TD></TR></TABLE>>];}',
+"CH11/diagram/inti": d('node[fontsize=16,margin=".14,.08"];edge[fontsize=13];nodesep=.35;ranksep=.34;' + port("w|memori instruksi","m|memori data") +
+    'q[label="PC (Bab 7)"%s];f[label="field, immediate, kontrol\n(Bab 6, 9, 10)"];g[label="register file\n(Bab 5)"%s];a[label="datapath dan ALU\n(Bab 4, 8)"];c[label="alur kontrol\n(Bab 7)"];p[label="jalur memori\n(Bab 10)"];s[label="penyusun status (Bab 11)",fillcolor="#FFE6CC",color="#C55A11"];k[label="penyusun commit (Bab 11)",fillcolor="#FFE6CC",color="#C55A11"];'
+    '{rank=same;q;w;f}{rank=same;c;a;p;m}q->w[label="alamat"];w->f[label="instruksi"];f->g[label="rs1, rs2"];f->a[label="selector",style=dashed];g->c;g->a;c->a[style=invis];a->p[label="alamat"];p->m;c->s[label="target rata?",style=dashed];f->s[label="status",style=dashed];p->s[label="alamat rata?",style=dashed];s->k[label="boleh?"];z[label="register, memori, dan PC\nboleh berubah",shape=plaintext,style="",fillcolor=none];{rank=same;k;z}k->z[label="izin",color="#C55A11"];' % (REG, REG), "TB"),
+"CH13/diagram/fsm_fase": d('node[shape=ellipse];F[label="FETCH"];D[label="DECODE"];X[label="EXECUTE"];M[label="MEMORY"];C[label="COMMIT\nsatu-satunya\ntempat efek",fillcolor="#FFE6CC",color="#C55A11"];Z[label="kode 5, 6, 7",style="filled,dashed",fillcolor="#FBE5E1",color="#B03A2E"];F->D;D->X[label="didukung"];D->C[label="sudah pasti ditolak"];X->M[label="load, store"];X->C[label="lainnya"];M->C[label="data siap"];C->F[label="instruksi berikutnya",constraint=false];Z->C[label="lapor illegal",style=dashed];'),
+"CH13/diagram/register_sementara": d('ranksep=.22;node[margin=".09,.07"];' + port("w|memori\\ninstruksi","m|memori\\ndata","s|PC,\\nregister,\\nmemori") +
+    'i[label="FETCH\ninstr_q\ninstr_pc_q"%s];o[label="DECODE\na_q, b_q\nimm_q"%s];e[label="EXECUTE\nexec_q\ncond_q\nnext_pc_q"%s];r[label="MEMORY\nmdr_q"%s];c[label="COMMIT\ngerbang\ncommit",fillcolor="#FFE6CC",color="#C55A11"];w->i->o->e->m->r->c;e->c;c->s[color="#C55A11"];' % (REG, REG, REG, REG)),
+"CH14/diagram/pipa": d('ranksep=.14;node[margin=".08,.06"];edge[arrowsize=.6];IF;ID;EX;MEM;WB[label="WB\ncommit",fillcolor="#FFE6CC",color="#C55A11"];a[label="IF/ID\nvalid\npc, insn"%s];b[label="ID/EX\nvalid\noperand\nrd"%s];c[label="EX/MEM\nvalid\nhasil\nrd"%s];e[label="MEM/WB\nvalid\ndata\nrd"%s];s[label="register,\nmemori",shape=plaintext,style="",fillcolor=none];IF->a->ID->b->EX->c->MEM->e->WB->s;IF,ID,EX,MEM[width=.5];' % (REG, REG, REG, REG)),
+"CH14/diagram/tiga_inti": None,
 }
+def garis_waktu():
+    """Tiga instruksi ALU yang sama di tiga organisasi: kotak oranye adalah siklus commit."""
+    W = {"F": "#EAF1FB", "D": "#EAF1FB", "X": "#EAF1FB", "C": "#F8CBAD", "S": "#F8CBAD", "IF": "#EAF1FB", "ID": "#EAF1FB", "EX": "#EAF1FB", "MEM": "#EAF1FB", "WB": "#F8CBAD"}
+    sel = lambda t: f'<TD WIDTH="44" BGCOLOR="{W.get(t, "#FFFFFF")}">{t or " "}</TD>'
+    b = ['<TR><TD COLSPAN="2" BGCOLOR="#EEEEEE">siklus</TD>' + "".join(f'<TD BGCOLOR="#EEEEEE">{c}</TD>' for c in range(1, 13)) + "</TR>"]
+    for nama, awal, isi in (("single-cycle", lambda k: k, ["S"]), ("multi-cycle", lambda k: 4 * k, list("FDXC")), ("pipeline", lambda k: k, ["IF", "ID", "EX", "MEM", "WB"])):
+        for k in range(3):
+            r = [""] * 12
+            for j, x in enumerate(isi): r[awal(k) + j] = x
+            b.append("<TR>" + (f'<TD ROWSPAN="3" BGCOLOR="#EEEEEE">{nama}</TD>' if k == 0 else "") + f"<TD>I{k + 1}</TD>" + "".join(sel(x) for x in r) + "</TR>")
+    return 'digraph{node[shape=plaintext,fontname="Liberation Sans",fontsize=14];t[label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7">' + "".join(b) + "</TABLE>>];}"
+G["CH14/diagram/tiga_inti"] = garis_waktu()
 for nama, dot in G.items():
     os.makedirs(os.path.dirname(nama), exist_ok=True)
     subprocess.run(["dot", "-Tsvg", "-o", nama + ".svg"], input=dot, text=True, check=True)
@@ -86,12 +106,18 @@ def datapath():
     jalur("M245,300V262", K); teks(251, 297, "rf_we dan"); teks(251, 315, "tidak ilegal"); o.append("</svg>"); return "\n".join(o)
 os.makedirs("CH08/diagram", exist_ok=True); open("CH08/diagram/datapath.svg", "w", encoding="utf-8", newline="\n").write(datapath())
 
-rtl = sorted(glob.glob("CH[01][0-9]/rtl/*.sv")); ys = ["read_verilog -sv " + " ".join(rtl), "design -save semua"]; n = 0
-for f in rtl:
-    m = re.search(r"^module\s+(\w+)", open(f).read(), re.M)[1]; o = f.split("/")[0] + "/diagram/rtl"
-    os.makedirs(o, exist_ok=True); n += 1
-    ys += ["design -load semua", f"hierarchy -top {m}", "proc", "opt", f"show -format svg -viewer none -prefix {o}/{m} {m}"]
-r = subprocess.run(["yosys", "-q", "-p", "; ".join(ys)], capture_output=True, text=True)
+# Modul Bab 14 memakai package dan struct, jadi dibaca slang; bab lain memakai pembaca bawaan Yosys.
+MODUL = {f: m[1] for f in sorted(glob.glob("CH[01][0-9]/rtl/*.sv")) if (m := re.search(r"^module\s+(\w+)", open(f).read(), re.M))}
+SLANG = [f for f in MODUL if f.startswith("CH14/")]; PKG = glob.glob("CH14/rtl/*_pkg.sv")
+def gambar(daftar, baca, plugin=()):
+    ys = []
+    for f in daftar:
+        m = MODUL[f]; o = f.split("/")[0] + "/diagram/rtl"; os.makedirs(o, exist_ok=True)
+        ys += ["design -reset", baca(m), f"hierarchy -top {m}", "proc", "opt", f"show -format svg -viewer none -prefix {o}/{m} {m}"]
+    return subprocess.Popen(["yosys", "-q", *plugin, "-p", "; ".join(ys)], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+biasa = [f for f in MODUL if f not in SLANG]; semua = " ".join(biasa)
+P = [gambar(biasa[k::2], lambda m: f"read_verilog -sv {semua}") for k in (0, 1)] + [gambar(SLANG, lambda m: f"read_slang {' '.join(PKG + biasa + SLANG)} --top {m} --keep-hierarchy", ("-m", "slang"))]
+galat = "".join(p.communicate()[1][-600:] for p in P)
 for s in glob.glob("CH[01][0-9]/diagram/rtl/*.dot"): os.remove(s)
-ada = len(glob.glob("CH[01][0-9]/diagram/rtl/*.svg")); print(r.stderr[-800:], f"{len(G) + 1} diagram konsep, {ada}/{n} rangkaian dari RTL")
-sys.exit(r.returncode or ada != n)
+ada = sum(os.path.exists(f"{f.split('/')[0]}/diagram/rtl/{m}.svg") for f, m in MODUL.items()); print(galat, f"{len(G) + 1} diagram konsep, {ada}/{len(MODUL)} rangkaian dari RTL")
+sys.exit(any(p.returncode for p in P) or ada != len(MODUL))

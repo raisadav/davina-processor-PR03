@@ -1,0 +1,2 @@
+KUTIPAN HDS, revisi 1.0
+HDS-PL-029: store TIDAK BOLEH menulis memori sebelum batas commit yang terkendali. Batas commit = tahap WB.

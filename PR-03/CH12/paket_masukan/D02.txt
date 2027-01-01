@@ -1,0 +1,30 @@
+### HDS-CORE (Bab 11), `edurv32_singlecycle_core`
+
+| ID | Requirement |
+|---|---|
+| HDS-CORE-001, 002 | alamat instruksi = PC; kata datang di siklus yang sama |
+| HDS-CORE-003, 004 | reset PC 0; x0 tetap milik register file |
+| HDS-CORE-005 sampai 008 | field, immediate, kontrol, dan selector dari blok beku Bab 6, 8, 9; LOAD/STORE dipetakan dari status deferred Bab 9 |
+| HDS-CORE-009, 016 | selector writeback kode 3 tetap cadangan; data load lewat mux commit tahap kedua |
+| HDS-CORE-010, 011 | alamat efektif = rs1 + immediate memakai ALU yang sama |
+| HDS-CORE-012, 013 | alur kendali Bab 7 dan port memori Bab 10 tidak berubah |
+| HDS-CORE-014, 015 | load ke x0 tetap membaca; store tidak menulis register |
+| HDS-CORE-017, 018 | FENCE, ECALL, EBREAK deferred; kata tak dikenal illegal |
+| HDS-CORE-019, 020 | diterima hanya bila supported dan tanpa status lain; PC maju ke calon Bab 7 |
+| HDS-CORE-021 | instruksi yang tidak tertangani menahan PC (berhenti di tempat) |
+| HDS-CORE-022 | instruksi yang tidak tertangani menahan tulis register |
+| HDS-CORE-023 | instruksi yang tidak tertangani menahan tulis memori |
+| HDS-CORE-024, 025 | data misaligned dan target misaligned dilaporkan terpisah dari illegal dan deferred |
+| HDS-CORE-026, 027 | lima status saling meniadakan; kendali internal yang ilegal dilaporkan illegal |
+| HDS-CORE-028 sampai 030 | commit load, non-memori, dan store masing-masing hanya punya efeknya sendiri |
+| HDS-CORE-031 sampai 034 | jejak: PC, instruksi, register, memori; semuanya pasti |
+| HDS-CORE-035 sampai 037 | model independen; bandingkan divergensi pertama; cacat sengaja harus tertangkap |
+| HDS-CORE-038 sampai 040 | memori zero-wait; batas klaim; blok beku tidak disunting |
+
+### HDS-MC (Bab 13), `edurv32_multicycle_core`
+
+| ID | Requirement |
+|---|---|
+| HDS-MC-001, 002 | hasil arsitektur sama dengan Bab 11; hanya satu instruksi aktif |
+| HDS-MC-003 sampai 006, 010 | FETCH menangkap instruksi dan PC-nya; keduanya stabil sampai COMMIT; decode memakai tangkapan itu |
+| HDS-MC-007 sampai 009 | DECODE menangkap operand dan immediate; register sementara bukan register arsitektur |
